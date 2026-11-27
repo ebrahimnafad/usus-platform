@@ -8,6 +8,7 @@ import type {
   EnglishLibraryId,
   EnglishUnit,
   MasterCurriculumTaxonomy,
+  ResolvedCardTaxonomyLinks,
   TaxonomyCategory,
   TaxonomyItem,
   TeachingCard,
@@ -91,6 +92,39 @@ export function getTeachingCard(
   cardId: string
 ): TeachingCard | undefined {
   return getEnglishUnit(unitId)?.cards.find((card) => card.card_id === cardId);
+}
+
+/**
+ * Resolves a Teaching Card's `taxonomy_refs` into deduplicated
+ * `prerequisites`, `linked_structures`, and `expands_to` taxonomy items.
+ */
+export function resolveCardTaxonomyLinks(
+  card: TeachingCard
+): ResolvedCardTaxonomyLinks {
+  const collect = (
+    field: "prerequisites" | "linked_structures" | "expands_to"
+  ): TaxonomyItem[] => {
+    const seen = new Set<string>();
+    const resolved: TaxonomyItem[] = [];
+    for (const refId of card.taxonomy_refs) {
+      const source = taxonomyItemById.get(refId);
+      if (!source) continue;
+      for (const targetId of source[field]) {
+        if (seen.has(targetId)) continue;
+        const target = taxonomyItemById.get(targetId);
+        if (!target) continue;
+        seen.add(targetId);
+        resolved.push(target);
+      }
+    }
+    return resolved;
+  };
+
+  return {
+    prerequisites: collect("prerequisites"),
+    linked_structures: collect("linked_structures"),
+    expands_to: collect("expands_to"),
+  };
 }
 
 function collectDanglingRefs(
@@ -238,6 +272,36 @@ function validateUnits(
         errors.push(
           `Card "${card.card_id}": card back must be 100% English (found Arabic script)`
         );
+      }
+    }
+
+    if (unit.pacing) {
+      const introduced = new Set<string>();
+      for (const session of unit.pacing) {
+        collectDanglingRefs(
+          session.new_card_ids,
+          cardIds,
+          `Unit "${unit.unit_id}" pacing session ${session.session}`,
+          "new_card_ids",
+          errors
+        );
+        collectDanglingRefs(
+          session.review_card_ids,
+          cardIds,
+          `Unit "${unit.unit_id}" pacing session ${session.session}`,
+          "review_card_ids",
+          errors
+        );
+        for (const id of session.new_card_ids) {
+          introduced.add(id);
+        }
+      }
+      for (const cardId of cardIds) {
+        if (!introduced.has(cardId)) {
+          errors.push(
+            `Unit "${unit.unit_id}": pacing does not introduce card "${cardId}"`
+          );
+        }
       }
     }
   }

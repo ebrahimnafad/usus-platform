@@ -88,6 +88,21 @@ export interface TeachingCard {
   teacher_sheet: TeachingCardTeacherSheet;
 }
 
+export interface UnitPacingSession {
+  session: number;
+  title: string;
+  title_ar: string;
+  new_card_ids: string[];
+  review_card_ids: string[];
+  focus_ar: string;
+}
+
+export interface ResolvedCardTaxonomyLinks {
+  prerequisites: TaxonomyItem[];
+  linked_structures: TaxonomyItem[];
+  expands_to: TaxonomyItem[];
+}
+
 export interface EnglishUnit {
   unit_id: string;
   level: AcquisitionLevelId;
@@ -95,6 +110,7 @@ export interface EnglishUnit {
   card_size: string;
   print_layout: string;
   teacher_sheet_size: string;
+  pacing?: UnitPacingSession[];
   cards: TeachingCard[];
 }
 
