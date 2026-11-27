@@ -313,3 +313,41 @@ _Avoid_: Vocalization marks, vowel signs, harakat (as the umbrella term)
 **Text Evidence Snippet**:
 An exact, verbatim substring of a Story's text cited by a QAR Question to anchor the student's answer directly in the passage.
 _Avoid_: Proof quote, citation, evidence line
+
+### Spoken English Acquisition
+
+**Teaching Card**:
+A double-sided A6 printable card (4 cards per A4 print sheet), 100% in English, with a text-free illustration and card ID on the front and a compact English teaching prompt plus QR code on the back, used by a proficient teacher in oral interaction with pre-literacy children (ages 3–6).
+_Avoid_: Flashcard, vocabulary card (as the umbrella term), worksheet
+
+**Teacher Sheet**:
+An A4 companion document (one per Unit, anchored per card) linked from a Teaching Card's QR code, containing proper American English pronunciation models, audio links, detailed teaching instructions, and pedagogical notes.
+_Avoid_: Teacher guide, lesson plan, answer key
+
+**Vocabulary Card**:
+A Teaching Card introducing concrete nouns and everyday objects/attributes (such as animals, food, colors, shapes, or numbers) within a spoken dialogue context.
+_Avoid_: Word card, flashcard
+
+**Action & Concept Card**:
+A Teaching Card targeting verbs, relational concepts, opposite adjectives, or spatial prepositions through physical movement and visual contrast.
+_Avoid_: Verb card, concept flashcard
+
+**Situation Card**:
+A Teaching Card anchored to a specific real-life setting or daily routine (such as mealtime or bedtime) that bundles its scene-specific functional phrases and prompts.
+_Avoid_: Scenario card, roleplay card
+
+**Grammar Pattern Card**:
+A Teaching Card focused on practicing a recurring sentence structure or substitution pattern (such as `He is...` / `I want...`) through oral modeling without explicit grammar rules.
+_Avoid_: Grammar rule card, drill card
+
+**Conversation Card**:
+A Teaching Card dedicated to open multi-turn back-and-forth exchanges and follow-up questions across topics, independent of a single physical routine.
+_Avoid_: Dialogue card, situation card
+
+**Master Curriculum Taxonomy**:
+The backend classification graph (authored as structured JSON with a Markdown summary) organizing all Vocabulary, Language Structure, and Communication items and their typed relations (`prerequisites`, `linked_structures`, `expands_to`) from which sequenced Units draw.
+_Avoid_: Word list, syllabus, scope and sequence
+
+**Acquisition Level**:
+One of three sequential proficiency tiers in the Spoken English curriculum (Foundation, Guided Expression, Spontaneous Conversation) organizing Teaching Cards into ordered Units from zero-English beginner to spontaneous speech.
+_Avoid_: Grade, Reading Level, stage
