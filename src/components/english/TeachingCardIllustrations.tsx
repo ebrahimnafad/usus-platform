@@ -192,24 +192,86 @@ function FlatChildHead({
   );
 }
 
-const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
-  "L1-U1-01": () => (
+type PilotUnit1CardId =
+  | "L1-U1-01"
+  | "L1-U1-02"
+  | "L1-U1-03"
+  | "L1-U1-04"
+  | "L1-U1-05"
+  | "L1-U1-06"
+  | "L1-U1-07"
+  | "L1-U1-08"
+  | "L1-U1-09"
+  | "L1-U1-10"
+  | "L1-U1-11"
+  | "L1-U1-12";
+
+function SceneFrame({
+  bgColor,
+  children,
+}: {
+  bgColor: string;
+  children: React.ReactNode;
+}) {
+  return (
     <g>
-      <rect width="210" height="240" rx="18" fill="#FFFBEB" />
+      <rect width="210" height="240" rx="18" fill={bgColor} />
+      {children}
+    </g>
+  );
+}
+
+function FlatChildFigure({
+  x,
+  y,
+  shirtColor,
+  headCx,
+  headCy,
+  hairColor,
+  torsoWidth = 36,
+  torsoHeight = 54,
+  torsoRx = 14,
+}: {
+  x: number;
+  y: number;
+  shirtColor: string;
+  headCx: number;
+  headCy: number;
+  hairColor?: string;
+  torsoWidth?: number;
+  torsoHeight?: number;
+  torsoRx?: number;
+}) {
+  return (
+    <>
+      <rect
+        x={x}
+        y={y}
+        width={torsoWidth}
+        height={torsoHeight}
+        rx={torsoRx}
+        fill={shirtColor}
+      />
+      <FlatChildHead cx={headCx} cy={headCy} hairColor={hairColor} />
+    </>
+  );
+}
+
+const SCENE_RENDERERS: Record<PilotUnit1CardId, () => React.ReactElement> = {
+  "L1-U1-01": () => (
+    <SceneFrame bgColor="#FFFBEB">
       <circle cx="105" cy="120" r="76" fill="#FEF3C7" opacity="0.65" />
       <FlatApple cx={105} cy={126} scale={1.35} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-02": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#F0F9FF" />
+    <SceneFrame bgColor="#F0F9FF">
       <circle cx="105" cy="122" r="76" fill="#E0F2FE" opacity="0.8" />
       <FlatWaterCup cx={105} cy={126} scale={1.25} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-03": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#FFFBEB" />
+    <SceneFrame bgColor="#FFFBEB">
       <ellipse cx="105" cy="186" rx="46" ry="9" fill="#CBD5E1" opacity="0.7" />
       <path
         d="M66 154 Q105 170 144 154"
@@ -219,26 +281,32 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         fill="none"
       />
       <FlatStripedBall cx={105} cy={104} r={48} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-04": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#F8FAFC" />
+    <SceneFrame bgColor="#F8FAFC">
       <circle cx="105" cy="120" r="78" fill="#EEF2FF" />
       <FlatPictureBook cx={105} cy={122} scale={1.15} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-05": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#F0F9FF" />
+    <SceneFrame bgColor="#F0F9FF">
       {/* Bright star */}
       <polygon
         points="162,46 168,62 185,62 171,72 176,88 162,78 148,88 153,72 139,62 156,62"
         fill="#FACC15"
       />
       {/* Friendly child */}
-      <rect x="64" y="132" width="44" height="58" rx="16" fill="#38BDF8" />
-      <FlatChildHead cx={86} cy={108} />
+      <FlatChildFigure
+        x={64}
+        y={132}
+        torsoWidth={44}
+        torsoHeight={58}
+        torsoRx={16}
+        shirtColor="#38BDF8"
+        headCx={86}
+        headCy={108}
+      />
       {/* Hand cupping above eyes */}
       <path
         d="M66 142 Q50 100 78 86"
@@ -255,11 +323,10 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeLinecap="round"
       />
       <circle cx="147" cy="99" r="5" fill="#FDBA74" />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-06": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#F8FAFC" />
+    <SceneFrame bgColor="#F8FAFC">
       <line
         x1="105"
         y1="28"
@@ -273,8 +340,16 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
       <rect x="34" y="146" width="38" height="8" rx="3" fill="#92400E" />
       <rect x="38" y="154" width="6" height="28" fill="#78350F" />
       <rect x="62" y="154" width="6" height="28" fill="#78350F" />
-      <rect x="38" y="122" width="28" height="28" rx="10" fill="#10B981" />
-      <FlatChildHead cx={52} cy={100} />
+      <FlatChildFigure
+        x={38}
+        y={122}
+        torsoWidth={28}
+        torsoHeight={28}
+        torsoRx={10}
+        shirtColor="#10B981"
+        headCx={52}
+        headCy={100}
+      />
       <path
         d="M52 44 L52 66 M44 58 L52 68 L60 58"
         stroke="#0284C7"
@@ -284,10 +359,18 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         fill="none"
       />
       {/* Right: standing child + up arrow */}
-      <rect x="142" y="120" width="30" height="44" rx="12" fill="#10B981" />
+      <FlatChildFigure
+        x={142}
+        y={120}
+        torsoWidth={30}
+        torsoHeight={44}
+        torsoRx={12}
+        shirtColor="#10B981"
+        headCx={157}
+        headCy={96}
+      />
       <rect x="146" y="162" width="8" height="24" rx="4" fill="#1E293B" />
       <rect x="160" y="162" width="8" height="24" rx="4" fill="#1E293B" />
-      <FlatChildHead cx={157} cy={96} />
       <path
         d="M157 68 L157 44 M149 52 L157 42 L165 52"
         stroke="#D97706"
@@ -296,11 +379,10 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeLinejoin="round"
         fill="none"
       />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-07": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#FFFBEB" />
+    <SceneFrame bgColor="#FFFBEB">
       {/* Giant red ball */}
       <ellipse cx="76" cy="184" rx="50" ry="9" fill="#E2E8F0" />
       <circle cx="76" cy="124" r="56" fill="#EF4444" />
@@ -309,14 +391,21 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
       <ellipse cx="164" cy="184" rx="16" ry="4" fill="#E2E8F0" />
       <circle cx="164" cy="164" r="16" fill="#EF4444" />
       <circle cx="158" cy="158" r="4" fill="#FCA5A5" opacity="0.55" />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-08": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#F5F3FF" />
+    <SceneFrame bgColor="#F5F3FF">
       {/* Child hugging ball */}
-      <rect x="52" y="118" width="48" height="64" rx="18" fill="#8B5CF6" />
-      <FlatChildHead cx={76} cy={92} />
+      <FlatChildFigure
+        x={52}
+        y={118}
+        torsoWidth={48}
+        torsoHeight={64}
+        torsoRx={18}
+        shirtColor="#8B5CF6"
+        headCx={76}
+        headCy={92}
+      />
       <FlatStripedBall cx={76} cy={146} r={22} />
       {/* Pointing at nearby book */}
       <path
@@ -326,14 +415,21 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeLinecap="round"
       />
       <FlatPictureBook cx={154} cy={166} scale={0.48} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-09": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#FFFBEB" />
+    <SceneFrame bgColor="#FFFBEB">
       {/* Child reaching */}
-      <rect x="32" y="114" width="44" height="68" rx="16" fill="#F59E0B" />
-      <FlatChildHead cx={54} cy={88} />
+      <FlatChildFigure
+        x={32}
+        y={114}
+        torsoWidth={44}
+        torsoHeight={68}
+        torsoRx={16}
+        shirtColor="#F59E0B"
+        headCx={54}
+        headCy={88}
+      />
       <path
         d="M72 132 L114 126"
         stroke="#FDBA74"
@@ -350,11 +446,10 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
       <rect x="116" y="152" width="74" height="10" rx="5" fill="#94A3B8" />
       <FlatApple cx={138} cy={132} scale={0.45} />
       <FlatStripedBall cx={170} cy={136} r={16} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-10": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#ECFDF5" />
+    <SceneFrame bgColor="#ECFDF5">
       {/* Sunny doorway */}
       <rect
         x="58"
@@ -368,8 +463,13 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
       />
       <circle cx="105" cy="64" r="18" fill="#FACC15" />
       {/* Left waving child */}
-      <rect x="44" y="136" width="36" height="54" rx="14" fill="#3B82F6" />
-      <FlatChildHead cx={62} cy={112} />
+      <FlatChildFigure
+        x={44}
+        y={136}
+        shirtColor="#3B82F6"
+        headCx={62}
+        headCy={112}
+      />
       <path
         d="M44 142 Q26 118 34 96"
         stroke="#FDBA74"
@@ -378,8 +478,14 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         fill="none"
       />
       {/* Right waving child */}
-      <rect x="130" y="136" width="36" height="54" rx="14" fill="#EC4899" />
-      <FlatChildHead cx={148} cy={112} hairColor="#78350F" />
+      <FlatChildFigure
+        x={130}
+        y={136}
+        shirtColor="#EC4899"
+        headCx={148}
+        headCy={112}
+        hairColor="#78350F"
+      />
       <path
         d="M166 142 Q184 118 176 96"
         stroke="#FDBA74"
@@ -387,14 +493,21 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeLinecap="round"
         fill="none"
       />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-11": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#FFF7ED" />
+    <SceneFrame bgColor="#FFF7ED">
       {/* Child at table */}
-      <rect x="44" y="102" width="46" height="52" rx="16" fill="#14B8A6" />
-      <FlatChildHead cx={67} cy={78} />
+      <FlatChildFigure
+        x={44}
+        y={102}
+        torsoWidth={46}
+        torsoHeight={52}
+        torsoRx={16}
+        shirtColor="#14B8A6"
+        headCx={67}
+        headCy={78}
+      />
       {/* Table */}
       <rect x="34" y="148" width="142" height="12" rx="5" fill="#D97706" />
       <rect x="48" y="160" width="10" height="42" fill="#B45309" />
@@ -404,11 +517,10 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
       <FlatApple cx={104} cy={128} scale={0.42} />
       {/* Water cup */}
       <FlatWaterCup cx={148} cy={128} scale={0.45} />
-    </g>
+    </SceneFrame>
   ),
   "L1-U1-12": () => (
-    <g>
-      <rect width="210" height="240" rx="18" fill="#EFF6FF" />
+    <SceneFrame bgColor="#EFF6FF">
       {/* Floor line */}
       <line
         x1="20"
@@ -420,11 +532,24 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeLinecap="round"
       />
       {/* Left child */}
-      <rect x="28" y="130" width="36" height="52" rx="14" fill="#F97316" />
-      <FlatChildHead cx={46} cy={106} />
+      <FlatChildFigure
+        x={28}
+        y={130}
+        torsoHeight={52}
+        shirtColor="#F97316"
+        headCx={46}
+        headCy={106}
+      />
       {/* Right child */}
-      <rect x="146" y="130" width="36" height="52" rx="14" fill="#22C55E" />
-      <FlatChildHead cx={164} cy={106} hairColor="#78350F" />
+      <FlatChildFigure
+        x={146}
+        y={130}
+        torsoHeight={52}
+        shirtColor="#22C55E"
+        headCx={164}
+        headCy={106}
+        hairColor="#78350F"
+      />
       {/* Rolling ball in center */}
       <path
         d="M74 166 L90 166 M120 166 L136 166"
@@ -433,9 +558,13 @@ const SCENE_RENDERERS: Record<string, () => React.ReactElement> = {
         strokeDasharray="4 4"
       />
       <FlatStripedBall cx={105} cy={164} r={20} />
-    </g>
+    </SceneFrame>
   ),
 };
+
+function hasScene(cardId: string): cardId is PilotUnit1CardId {
+  return Object.prototype.hasOwnProperty.call(SCENE_RENDERERS, cardId);
+}
 
 /**
  * Renders a strictly text-free flat-vector SVG illustration for a Teaching Card front.
@@ -444,7 +573,7 @@ export function TeachingCardIllustration({
   cardId,
   className = "h-full w-full",
 }: IllustrationProps): React.ReactElement {
-  const renderScene = SCENE_RENDERERS[cardId];
+  const renderScene = hasScene(cardId) ? SCENE_RENDERERS[cardId] : undefined;
 
   return (
     <svg

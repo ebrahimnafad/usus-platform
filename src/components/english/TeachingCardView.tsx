@@ -155,6 +155,59 @@ export function TeachingCardBackFace({
   );
 }
 
+function CardSideToggle({
+  side,
+  onSelect,
+  ariaLabel,
+  frontLabel,
+  backLabel,
+  size = "sm",
+}: {
+  side: CardFaceSide;
+  onSelect: (next: CardFaceSide) => void;
+  ariaLabel: string;
+  frontLabel: string;
+  backLabel: string;
+  size?: "sm" | "md";
+}): React.ReactElement {
+  const containerPad = size === "sm" ? "p-0.5 text-[11px]" : "p-1 text-xs";
+  const btnPad = size === "sm" ? "px-2.5 py-0.5" : "px-3.5 py-1";
+  const activeShadow = size === "sm" ? "shadow-2xs" : "shadow-xs";
+  const inactiveText =
+    size === "sm"
+      ? "text-slate-500 hover:text-slate-800"
+      : "text-slate-600 hover:text-slate-900";
+
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={`inline-flex rounded-full border border-slate-200 bg-slate-100 font-bold ${containerPad}`}
+    >
+      {(
+        [
+          ["front", frontLabel],
+          ["back", backLabel],
+        ] as const
+      ).map(([targetSide, label]) => (
+        <button
+          key={targetSide}
+          type="button"
+          onClick={() => onSelect(targetSide)}
+          aria-pressed={side === targetSide}
+          className={`rounded-full transition ${btnPad} ${
+            side === targetSide
+              ? `bg-white text-slate-900 ${activeShadow}`
+              : inactiveText
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function TeachingCardView({
   card,
   initialSide = "front",
@@ -172,36 +225,14 @@ export function TeachingCardView({
         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
           {CARD_TYPE_LABELS[card.card_type]}
         </span>
-        <div
-          role="group"
-          aria-label={`Card side for ${card.card_id}`}
-          className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold"
-        >
-          <button
-            type="button"
-            onClick={() => setSide("front")}
-            aria-pressed={side === "front"}
-            className={`rounded-full px-2.5 py-0.5 transition ${
-              side === "front"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            Front
-          </button>
-          <button
-            type="button"
-            onClick={() => setSide("back")}
-            aria-pressed={side === "back"}
-            className={`rounded-full px-2.5 py-0.5 transition ${
-              side === "back"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            Back
-          </button>
-        </div>
+        <CardSideToggle
+          side={side}
+          onSelect={setSide}
+          ariaLabel={`Card side for ${card.card_id}`}
+          frontLabel="Front"
+          backLabel="Back"
+          size="sm"
+        />
       </div>
 
       {side === "front" ? (
@@ -236,36 +267,14 @@ export function UnitCardDeck({
           Inspect each A6 Teaching Card: text-free illustration on Front, 100%
           English prompts + QR on Back.
         </p>
-        <div
-          role="group"
-          aria-label="Unit card face controls"
-          className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-1 text-xs font-bold"
-        >
-          <button
-            type="button"
-            onClick={() => flipAll("front")}
-            aria-pressed={defaultSide === "front"}
-            className={`rounded-full px-3.5 py-1 transition ${
-              defaultSide === "front"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            All Fronts
-          </button>
-          <button
-            type="button"
-            onClick={() => flipAll("back")}
-            aria-pressed={defaultSide === "back"}
-            className={`rounded-full px-3.5 py-1 transition ${
-              defaultSide === "back"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            All Backs
-          </button>
-        </div>
+        <CardSideToggle
+          side={defaultSide}
+          onSelect={flipAll}
+          ariaLabel="Unit card face controls"
+          frontLabel="All Fronts"
+          backLabel="All Backs"
+          size="md"
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
