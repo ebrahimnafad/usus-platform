@@ -3,8 +3,8 @@ import type { EnglishUnit, TeachingCard } from "@/domain/english-types";
 import {
   TeachingCardBackFace,
   TeachingCardFrontFace,
-  type CardFaceSide,
-} from "@/components/english/TeachingCardView";
+} from "@/components/english/TeachingCardFaces";
+import type { CardFaceSide } from "@/components/english/TeachingCardView";
 
 export interface DuplexA6Page {
   sheetNumber: number;
