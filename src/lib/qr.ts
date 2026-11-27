@@ -21,6 +21,12 @@ export interface BuildReadingQuickViewUrlInput {
   view: QuickViewTarget;
 }
 
+export interface BuildEnglishTeacherSheetUrlInput {
+  origin?: string;
+  unitId: string;
+  cardId: string;
+}
+
 /**
  * Resolve the origin for QR target URLs.
  * Pure & SSR-safe: uses `explicitOrigin`, `NEXT_PUBLIC_SITE_URL`, or Vercel's
@@ -83,6 +89,19 @@ export function buildReadingQuickViewUrl({
     view,
   });
   return `${base}/reading/q/${levelId}?${params.toString()}`;
+}
+
+/**
+ * Build the exact destination URL encoded into a Spoken English Teaching Card QR code,
+ * linking directly to its `#<card-id>` anchor on the unit's A4 Teacher Sheet.
+ */
+export function buildEnglishTeacherSheetQrUrl({
+  origin,
+  unitId,
+  cardId,
+}: BuildEnglishTeacherSheetUrlInput): string {
+  const base = resolveQrOrigin(origin);
+  return `${base}/english/unit/${encodeURIComponent(unitId)}/teacher-sheet#${encodeURIComponent(cardId)}`;
 }
 
 export interface QrMatrixSvgData {

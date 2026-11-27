@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CARD_TYPE_LABELS,
   LIBRARY_LABELS,
   getTaxonomyItem,
 } from "@/curriculum/english-catalog";
 import type { TeachingCard } from "@/domain/english-types";
-import { generateQrSvgPath } from "@/lib/qr";
+import { buildEnglishTeacherSheetQrUrl, generateQrSvgPath } from "@/lib/qr";
 import { TeachingCardIllustration } from "@/components/english/TeachingCardIllustrations";
 
 export type CardFaceSide = "front" | "back";
@@ -37,12 +37,24 @@ export function TeachingCardFrontFace({
 
 export function TeachingCardBackFace({
   card,
+  unitId,
+  qrOrigin,
   qrUrl,
 }: {
   card: TeachingCard;
+  unitId?: string;
+  qrOrigin?: string;
   qrUrl?: string;
 }): React.ReactElement {
-  const qrValue = qrUrl ?? card.back.qr_target;
+  const qrValue =
+    qrUrl ??
+    (unitId
+      ? buildEnglishTeacherSheetQrUrl({
+          origin: qrOrigin,
+          unitId,
+          cardId: card.card_id,
+        })
+      : card.back.qr_target);
   const qr = generateQrSvgPath(qrValue);
 
   return (
@@ -210,10 +222,14 @@ function CardSideToggle({
 
 export function TeachingCardView({
   card,
+  unitId,
+  qrOrigin,
   initialSide = "front",
   qrUrl,
 }: {
   card: TeachingCard;
+  unitId?: string;
+  qrOrigin?: string;
   initialSide?: CardFaceSide;
   qrUrl?: string;
 }): React.ReactElement {
@@ -238,7 +254,12 @@ export function TeachingCardView({
       {side === "front" ? (
         <TeachingCardFrontFace card={card} />
       ) : (
-        <TeachingCardBackFace card={card} qrUrl={qrUrl} />
+        <TeachingCardBackFace
+          card={card}
+          unitId={unitId}
+          qrOrigin={qrOrigin}
+          qrUrl={qrUrl}
+        />
       )}
     </div>
   );
@@ -249,11 +270,20 @@ export function TeachingCardView({
  */
 export function UnitCardDeck({
   cards,
+  unitId,
 }: {
   cards: TeachingCard[];
+  unitId?: string;
 }): React.ReactElement {
   const [defaultSide, setDefaultSide] = useState<CardFaceSide>("front");
   const [deckVersion, setDeckVersion] = useState(0);
+  const [qrOrigin, setQrOrigin] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location?.origin) {
+      setQrOrigin(window.location.origin);
+    }
+  }, []);
 
   const flipAll = (nextSide: CardFaceSide) => {
     setDefaultSide(nextSide);
@@ -285,7 +315,12 @@ export function UnitCardDeck({
             data-card-type={card.card_type}
             className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 shadow-xs"
           >
-            <TeachingCardView card={card} initialSide={defaultSide} />
+            <TeachingCardView
+              card={card}
+              unitId={unitId}
+              qrOrigin={qrOrigin}
+              initialSide={defaultSide}
+            />
 
             <div className="mt-3 border-t border-slate-200/70 pt-2.5">
               <div className="mb-1.5 text-[10px] font-bold tracking-wide text-slate-400 uppercase">

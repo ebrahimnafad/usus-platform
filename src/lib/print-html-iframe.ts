@@ -92,7 +92,8 @@ const BW_INK_SAVING_CSS = `
 @media all {
   [data-worksheet-surface="true"],
   .reading-a4-sheet,
-  .english-a4-sheet {
+  .english-a4-sheet,
+  .english-a6-duplex-sheet {
     filter: grayscale(100%) contrast(1.08);
   }
   [data-worksheet-surface="true"] header,
@@ -291,7 +292,8 @@ async function mountPrintIframe({
 html, body, .a4-sheet, .reading-a4-sheet, [data-worksheet-surface="true"], .font-serif {
   font-family: ${fontStack} !important;
 }
-.english-a4-sheet {
+.english-a4-sheet,
+.english-a6-duplex-sheet {
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 `;
