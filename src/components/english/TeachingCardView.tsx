@@ -17,8 +17,9 @@ import {
   TeachingCardFrontFace,
   TeachingCardBackFace,
 } from "@/components/english/TeachingCardFaces";
+import type { CardFaceSide } from "@/components/english/TeachingCardFaces";
 
-export type CardFaceSide = "front" | "back";
+export type { CardFaceSide } from "@/components/english/TeachingCardFaces";
 
 function CardSideToggle({
   side,

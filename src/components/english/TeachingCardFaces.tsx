@@ -8,6 +8,9 @@
 import React from "react";
 import { CARD_TYPE_LABELS } from "@/curriculum/english-catalog";
 import type { TeachingCard } from "@/domain/english-types";
+
+/** Which face of a teaching card is currently shown. */
+export type CardFaceSide = "front" | "back";
 import { buildEnglishTeacherSheetQrUrl, generateQrSvgPath } from "@/lib/qr";
 import { TeachingCardIllustration } from "@/components/english/TeachingCardIllustrations";
 

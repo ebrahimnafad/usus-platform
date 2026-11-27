@@ -17,6 +17,7 @@
     "lint:numerals": "node scripts/check-numerals.cjs",
     "lint:reading": "node scripts/check-reading-catalog.cjs",
     "lint:console": "node scripts/check-console.cjs",
+    "lint:printable": "node scripts/check-printable-client-boundary.cjs",
     "prepare": "husky"
   },
   "dependencies": {

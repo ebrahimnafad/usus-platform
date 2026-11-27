@@ -85,3 +85,23 @@ All side-effect imports for visual models, exercise archetypes, and lesson bluep
 ## 7. Multi-seed domain loops vs. SSR markup loops in tests
 
 - **Keep multi-seed domain invariant loops on `archetype.generate(...)` data**: Domain tests that iterate across `20–40` seeds × multiple difficulty levels should assert against the returned `Exercise` / `data` object directly, reserving `renderToStaticMarkup` / `renderWorksheetSurface` for representative seed checks (`1–4` seeds per mode). Full-SVG SSR serialization inside a 100+ iteration loop causes 30 s test timeouts under parallel suite load.
+
+## 8. Printable components must not cross the `"use client"` boundary
+
+Any file matching `src/components/**/Printable*.tsx` — and any component
+rendered via `renderToStaticMarkup` inside a Route Handler (`app/api/`) —
+must not carry a `"use client"` directive or import from a module that does.
+
+**Why:** Next.js 15 Route Handlers compile to the server bundle. Importing
+a `"use client"` module into `renderToStaticMarkup` raises a 500 at runtime
+that Vitest direct-call tests do not catch (see ADR-0021 and
+`scripts/check-printable-client-boundary.cjs`).
+
+**Pattern:** Extract hook-free sub-components into a `*Faces.tsx` or
+`Printable*.tsx` file with no `"use client"`. The interactive wrapper
+(`*View.tsx`) re-exports them for the client UI.
+
+**Escape hatch:** To allow an intentional exception, append:
+`// check-printable: allow`
+
+**Enforced by:** `npm run lint:printable` (runs in pre-commit hook).

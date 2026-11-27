@@ -4,7 +4,7 @@ import {
   TeachingCardBackFace,
   TeachingCardFrontFace,
 } from "@/components/english/TeachingCardFaces";
-import type { CardFaceSide } from "@/components/english/TeachingCardView";
+import type { CardFaceSide } from "@/components/english/TeachingCardFaces";
 
 export interface DuplexA6Page {
   sheetNumber: number;
