@@ -80,14 +80,34 @@ export function TeachingCardView({
   qrOrigin,
   initialSide = "front",
   qrUrl,
+  imageSrc,
 }: {
   card: TeachingCard;
   unitId?: string;
   qrOrigin?: string;
   initialSide?: CardFaceSide;
   qrUrl?: string;
+  imageSrc?: string;
 }): React.ReactElement {
   const [side, setSide] = useState<CardFaceSide>(initialSide);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const handleCopyPrompt = async () => {
+    const prompt = card.front.image_prompt;
+    if (!prompt) return;
+    try {
+      await navigator.clipboard?.writeText(prompt);
+      setCopied(true);
+    } catch {
+      // Clipboard API may be unavailable in restricted/non-HTTPS contexts.
+    }
+  };
 
   return (
     <div data-teaching-card={card.card_id} className="flex flex-col gap-2.5">
@@ -106,7 +126,7 @@ export function TeachingCardView({
       </div>
 
       {side === "front" ? (
-        <TeachingCardFrontFace card={card} />
+        <TeachingCardFrontFace card={card} imageSrc={imageSrc} />
       ) : (
         <TeachingCardBackFace
           card={card}
@@ -115,6 +135,33 @@ export function TeachingCardView({
           qrUrl={qrUrl}
         />
       )}
+
+      {card.front.image_prompt ? (
+        <div
+          data-image-prompt-panel={card.card_id}
+          className="rounded-xl border border-slate-200/80 bg-white/90 p-2.5 text-left"
+        >
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <span className="text-[10px] font-extrabold tracking-wide text-slate-500 uppercase">
+              3:4 Image Prompt
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyPrompt}
+              aria-label={`Copy image prompt for ${card.card_id}`}
+              className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900 transition hover:bg-amber-100"
+            >
+              {copied ? "Copied!" : "Copy Prompt"}
+            </button>
+          </div>
+          <p
+            data-image-prompt={card.front.image_prompt}
+            className="line-clamp-2 text-[11px] leading-snug text-slate-600"
+          >
+            {card.front.image_prompt}
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -125,9 +172,11 @@ export function TeachingCardView({
 export function UnitCardDeck({
   cards,
   unitId,
+  cardArtMap,
 }: {
   cards: TeachingCard[];
   unitId?: string;
+  cardArtMap?: Record<string, string>;
 }): React.ReactElement {
   const [defaultSide, setDefaultSide] = useState<CardFaceSide>("front");
   const [deckVersion, setDeckVersion] = useState(0);
@@ -174,6 +223,7 @@ export function UnitCardDeck({
               unitId={unitId}
               qrOrigin={qrOrigin}
               initialSide={defaultSide}
+              imageSrc={cardArtMap?.[card.card_id]}
             />
 
             <div className="mt-3 border-t border-slate-200/70 pt-2.5">

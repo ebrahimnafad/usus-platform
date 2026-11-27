@@ -5,6 +5,7 @@ import {
   TeachingCardFrontFace,
 } from "@/components/english/TeachingCardFaces";
 import type { CardFaceSide } from "@/components/english/TeachingCardFaces";
+import { getAvailableEnglishCardArtMap } from "@/lib/english-card-art";
 
 export interface DuplexA6Page {
   sheetNumber: number;
@@ -53,6 +54,7 @@ export function buildDuplexA6Pages(
 export interface PrintableEnglishCardDeckProps {
   unit: EnglishUnit;
   qrOrigin?: string;
+  cardArtMap?: Record<string, string>;
 }
 
 /**
@@ -63,8 +65,11 @@ export interface PrintableEnglishCardDeckProps {
 export function PrintableEnglishCardDeck({
   unit,
   qrOrigin,
+  cardArtMap,
 }: PrintableEnglishCardDeckProps): React.ReactElement {
   const pages = buildDuplexA6Pages(unit.cards);
+  const resolvedArtMap =
+    cardArtMap ?? getAvailableEnglishCardArtMap(unit.cards);
 
   return (
     <div
@@ -122,7 +127,10 @@ export function PrintableEnglishCardDeck({
             >
               {card ? (
                 page.side === "front" ? (
-                  <TeachingCardFrontFace card={card} />
+                  <TeachingCardFrontFace
+                    card={card}
+                    imageSrc={resolvedArtMap[card.card_id]}
+                  />
                 ) : (
                   <TeachingCardBackFace
                     card={card}
@@ -173,8 +181,11 @@ export function buildFoldAndCutA6Pages(
 export function PrintableEnglishFoldDeck({
   unit,
   qrOrigin,
+  cardArtMap,
 }: PrintableEnglishCardDeckProps): React.ReactElement {
   const pages = buildFoldAndCutA6Pages(unit.cards);
+  const resolvedArtMap =
+    cardArtMap ?? getAvailableEnglishCardArtMap(unit.cards);
 
   return (
     <div
@@ -277,7 +288,12 @@ export function PrintableEnglishFoldDeck({
                 className="english-a6-fold-cell"
                 style={{ width: "105mm", height: "148mm" }}
               >
-                {card ? <TeachingCardFrontFace card={card} /> : null}
+                {card ? (
+                  <TeachingCardFrontFace
+                    card={card}
+                    imageSrc={resolvedArtMap[card.card_id]}
+                  />
+                ) : null}
               </div>
               <div
                 data-fold-face="back"

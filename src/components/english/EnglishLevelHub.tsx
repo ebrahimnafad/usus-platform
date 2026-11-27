@@ -12,6 +12,7 @@ import {
 } from "@/curriculum/english-catalog";
 import { UnitCardDeck } from "@/components/english/TeachingCardView";
 import { EnglishTeacherSheetToolbar } from "@/components/english/EnglishTeacherSheetToolbar";
+import { getAvailableEnglishCardArtMap } from "@/lib/english-card-art";
 import type { EnglishUnit } from "@/domain/english-types";
 
 const LEVEL_ACCENTS: Record<string, string> = {
@@ -21,6 +22,7 @@ const LEVEL_ACCENTS: Record<string, string> = {
 };
 
 function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
+  const cardArtMap = getAvailableEnglishCardArtMap(unit.cards);
   return (
     <section
       id={`unit-${unit.unit_id}`}
@@ -71,7 +73,11 @@ function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
         </div>
       </div>
 
-      <UnitCardDeck cards={unit.cards} unitId={unit.unit_id} />
+      <UnitCardDeck
+        cards={unit.cards}
+        unitId={unit.unit_id}
+        cardArtMap={cardArtMap}
+      />
     </section>
   );
 }

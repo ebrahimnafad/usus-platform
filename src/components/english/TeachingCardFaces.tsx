@@ -42,8 +42,10 @@ const CARD_TYPE_STYLES: Record<
 
 export function TeachingCardFrontFace({
   card,
+  imageSrc,
 }: {
   card: TeachingCard;
+  imageSrc?: string;
 }): React.ReactElement {
   return (
     <div
@@ -52,7 +54,16 @@ export function TeachingCardFrontFace({
       className="relative flex aspect-[105/148] w-full flex-col justify-between overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-3 shadow-xs"
     >
       <div className="flex flex-1 items-center justify-center overflow-hidden rounded-xl">
-        <TeachingCardIllustration cardId={card.card_id} />
+        {imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={card.front.illustration_brief}
+            data-card-art="webp"
+            className="h-full w-full rounded-xl object-cover"
+          />
+        ) : (
+          <TeachingCardIllustration cardId={card.card_id} />
+        )}
       </div>
       <div className="mt-2 flex justify-end">
         <span className="rounded-md bg-slate-100/90 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide text-slate-600">

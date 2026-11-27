@@ -55,7 +55,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-01",
-        "illustration_brief": "Clean flat-vector illustration of a single bright red apple with a small green leaf on a soft cream background. No text."
+        "illustration_brief": "Clean flat-vector illustration of a single bright red apple with a small green leaf on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A single plump bright red apple with a small stem and fresh green leaf resting on a subtle warm shadow, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["apple", "red", "an apple"],
@@ -85,7 +86,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-02",
-        "illustration_brief": "Clean flat-vector illustration of a clear cup filled with fresh blue water and a tiny splash droplet. No text."
+        "illustration_brief": "Clean flat-vector illustration of a clear cup filled with fresh blue water and a tiny splash droplet. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A clear rounded cup filled with bright sky-blue water and a tiny joyful water droplet splashing above the rim, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["water", "drink", "cup"],
@@ -115,7 +117,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-03",
-        "illustration_brief": "Clean flat-vector illustration of a colorful striped playground ball bouncing slightly above a subtle shadow. No text."
+        "illustration_brief": "Clean flat-vector illustration of a colorful striped playground ball bouncing slightly above a subtle shadow. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful striped playground ball in coral red, sunny amber, and sky blue bouncing mid-air just above a soft oval shadow, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["ball", "a ball", "bounce"],
@@ -149,7 +152,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-04",
-        "illustration_brief": "Clean flat-vector illustration of an open colorful picture book showing a simple sun and tree graphic (no readable letters). No text."
+        "illustration_brief": "Clean flat-vector illustration of an open colorful picture book showing a simple sun and tree graphic (no readable letters). No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A colorful hardcover picture book lying open, showing a simple golden sun on the left page and a friendly green tree on the right page, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no readable words on the pages, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["book", "a book", "open"],
@@ -179,7 +183,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-05",
-        "illustration_brief": "Clean flat-vector illustration of a friendly child cupping a hand above their eyes looking toward a bright star, and pointing with the other hand. No text."
+        "illustration_brief": "Clean flat-vector illustration of a friendly child cupping a hand above their eyes looking toward a bright star, and pointing with the other hand. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd (a 4-year-old boy with warm olive skin, short curly dark-brown hair, bright amber-yellow t-shirt, and denim shorts) cupping one hand above his eyes looking curiously toward a bright golden star while pointing at it with his other hand, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["look", "point", "see"],
@@ -209,7 +214,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-06",
-        "illustration_brief": "Clean flat-vector split-scene illustration: on the left a child sitting on a small chair with a gentle down arrow; on the right the same child standing up with a gentle up arrow. No text."
+        "illustration_brief": "Clean flat-vector split-scene illustration: on the left a child sitting on a small chair with a gentle down arrow; on the right the same child standing up with a gentle up arrow. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Side-by-side visual contrast of Lina (a 4-year-old girl with warm olive skin, two dark-brown puffs with coral hair ties, sky-blue tunic dress): on the left sitting calmly on a small wooden chair with a subtle soft downward arrow; on the right standing up cheerfully beside the chair with a subtle soft upward arrow, on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["sit down", "stand up"],
@@ -239,7 +245,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-07",
-        "illustration_brief": "Clean flat-vector visual contrast: a giant red ball on the left next to a tiny red ball on the right. No text."
+        "illustration_brief": "Clean flat-vector visual contrast: a giant red ball on the left next to a tiny red ball on the right. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Clear visual size contrast showing a giant bright coral-red ball on the left beside a tiny bright coral-red ball on the right, both resting on soft oval shadows with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["big", "small"],
@@ -273,7 +280,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-08",
-        "illustration_brief": "Clean flat-vector illustration of a child hugging a favorite ball to their chest with a warm smile, while pointing at a book nearby. No text."
+        "illustration_brief": "Clean flat-vector illustration of a child hugging a favorite ball to their chest with a warm smile, while pointing at a book nearby. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd (a 4-year-old boy with warm olive skin, short curly dark-brown hair, bright amber-yellow t-shirt, and denim shorts) happily hugging a striped ball to his chest with one arm while pointing toward a picture book on a low wooden table nearby, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["It is a...", "This is my..."],
@@ -303,7 +311,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-09",
-        "illustration_brief": "Clean flat-vector illustration of a child reaching both hands eagerly toward a tray with a red apple and a ball. No text."
+        "illustration_brief": "Clean flat-vector illustration of a child reaching both hands eagerly toward a tray with a red apple and a ball. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Lina (a 4-year-old girl with warm olive skin, two dark-brown puffs with coral hair ties, sky-blue tunic dress) reaching both hands eagerly and politely toward a wooden tray holding a bright red apple and a colorful ball, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["I want...", "please"],
@@ -333,7 +342,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-10",
-        "illustration_brief": "Clean flat-vector illustration of two smiling children waving hello to each other at a sunny doorway. No text."
+        "illustration_brief": "Clean flat-vector illustration of two smiling children waving hello to each other at a sunny doorway. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd (amber-yellow t-shirt, curly dark-brown hair) and Lina (sky-blue tunic dress, two dark-brown puffs with coral hair ties) smiling warmly and waving hello to each other by a sunny arched doorway, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["Hello!", "Hi!", "Bye-bye!"],
@@ -368,7 +378,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-11",
-        "illustration_brief": "Clean flat-vector illustration of a child sitting at a small table with a red apple on a plate and a cup of water. No text."
+        "illustration_brief": "Clean flat-vector illustration of a child sitting at a small table with a red apple on a plate and a cup of water. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Lina (a 4-year-old girl with warm olive skin, two dark-brown puffs with coral hair ties, sky-blue tunic dress) sitting happily at a small wooden table with a bright red apple on a round plate and a clear cup of sky-blue water in front of her, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["Snack time", "please", "thank you", "more"],
@@ -402,7 +413,8 @@
       "front": {
         "text_free": true,
         "corner_id": "L1-U1-12",
-        "illustration_brief": "Clean flat-vector illustration of two children sitting across from each other rolling a colorful ball back and forth, both smiling. No text."
+        "illustration_brief": "Clean flat-vector illustration of two children sitting across from each other rolling a colorful ball back and forth, both smiling. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd (amber-yellow t-shirt, curly dark-brown hair) and Lina (sky-blue tunic dress, two dark-brown puffs with coral hair ties) sitting cross-legged facing each other on a soft rug, happily rolling a colorful striped ball back and forth with gentle motion arcs, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
       },
       "back": {
         "target_vocabulary": ["Your turn", "My turn", "Thank you"],

@@ -247,6 +247,18 @@ function validateUnits(
           `Card "${card.card_id}": front.corner_id "${card.front.corner_id}" must match card_id`
         );
       }
+      if (card.front.image_prompt !== undefined) {
+        if (card.front.image_prompt.trim().length === 0) {
+          errors.push(
+            `Card "${card.card_id}": front.image_prompt must not be empty`
+          );
+        }
+        if (ARABIC_CHAR_RE.test(card.front.image_prompt)) {
+          errors.push(
+            `Card "${card.card_id}": front.image_prompt must not contain Arabic script`
+          );
+        }
+      }
       if (card.taxonomy_refs.length === 0) {
         errors.push(`Card "${card.card_id}": taxonomy_refs must not be empty`);
       }

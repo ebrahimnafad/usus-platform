@@ -53,6 +53,7 @@ export interface TeachingCardFront {
   text_free: boolean;
   corner_id: string;
   illustration_brief: string;
+  image_prompt?: string;
 }
 
 export interface TeachingCardResponseCues {
