@@ -1,0 +1,972 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Spoken English Acquisition — Master Curriculum Taxonomy",
+  "dialect": "American English",
+  "age_band": "3-6",
+  "acquisition_levels": [
+    {
+      "id": "L1",
+      "name": "Foundation",
+      "focus": "Comprehensible input, listening, pointing, TPR, and 1-word or short chunk responses."
+    },
+    {
+      "id": "L2",
+      "name": "Guided Expression",
+      "focus": "Short functional sentences, daily Q&A, pronoun-verb linking, and guided substitution."
+    },
+    {
+      "id": "L3",
+      "name": "Spontaneous Conversation",
+      "focus": "Full sentences, multi-turn exchanges, follow-up questions, and simple storytelling."
+    }
+  ],
+  "card_types": [
+    "vocabulary",
+    "action_concept",
+    "grammar_pattern",
+    "situation",
+    "conversation"
+  ],
+  "libraries": {
+    "vocabulary": [
+      { "id": "nouns", "name": "Nouns (Core Everyday Objects)" },
+      { "id": "verbs", "name": "Verbs (Actions & States)" },
+      { "id": "adjectives", "name": "Adjectives (Qualities & Opposites)" },
+      { "id": "adverbs", "name": "Adverbs (Manner, Time, Place)" },
+      { "id": "colors_shapes", "name": "Colors & Shapes" },
+      { "id": "numbers", "name": "Numbers (Spoken Quantities 1–20)" },
+      { "id": "animals", "name": "Animals" },
+      { "id": "food_drinks", "name": "Food & Drinks" },
+      { "id": "people_family", "name": "People & Family" },
+      { "id": "body_parts", "name": "Body Parts" },
+      { "id": "home_furniture", "name": "Home & Furniture" },
+      { "id": "transportation", "name": "Transportation" },
+      { "id": "nature_weather", "name": "Nature & Weather" },
+      { "id": "places", "name": "Places" },
+      { "id": "daily_routines", "name": "Daily Routines" },
+      { "id": "feelings_emotions", "name": "Feelings & Emotions" }
+    ],
+    "language_structure": [
+      { "id": "pronouns", "name": "Subject Pronouns" },
+      { "id": "object_pronouns", "name": "Object Pronouns" },
+      { "id": "possessives", "name": "Possessives" },
+      { "id": "demonstratives", "name": "Demonstratives" },
+      { "id": "articles", "name": "Articles" },
+      { "id": "be_verbs", "name": "Be Verbs" },
+      { "id": "auxiliary_verbs", "name": "Auxiliary Verbs" },
+      { "id": "modal_verbs", "name": "Modal Verbs" },
+      { "id": "sentence_structures", "name": "Sentence Structures" },
+      { "id": "questions", "name": "Questions & Question Words" },
+      { "id": "negation", "name": "Negation" },
+      { "id": "prepositions", "name": "Prepositions" },
+      { "id": "singular_plural", "name": "Singular & Plural" },
+      { "id": "conjunctions", "name": "Conjunctions" },
+      { "id": "tenses", "name": "Tenses" },
+      {
+        "id": "comparatives_superlatives",
+        "name": "Comparatives & Superlatives"
+      }
+    ],
+    "communication": [
+      { "id": "greetings_introductions", "name": "Greetings & Introductions" },
+      { "id": "asking_answering", "name": "Asking & Answering" },
+      { "id": "requests_commands", "name": "Requests & Commands" },
+      { "id": "likes_dislikes", "name": "Likes & Dislikes" },
+      { "id": "expressing_feelings", "name": "Expressing Feelings" },
+      { "id": "social_expressions", "name": "Social Expressions" },
+      { "id": "asking_for_help", "name": "Asking for Help" },
+      { "id": "everyday_conversations", "name": "Everyday Conversations" },
+      { "id": "situational_dialogues", "name": "Situational Dialogues" },
+      { "id": "storytelling", "name": "Storytelling" }
+    ]
+  },
+  "items": [
+    {
+      "id": "voc.food.apple",
+      "library": "vocabulary",
+      "category": "food_drinks",
+      "label": "apple",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": ["str.art.a_an", "str.sent.it_is_a"],
+      "expands_to": ["voc.adj.big_small", "com.likes.i_like"]
+    },
+    {
+      "id": "voc.food.water",
+      "library": "vocabulary",
+      "category": "food_drinks",
+      "label": "water",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": ["str.sent.i_want", "com.sit.snack_time"],
+      "expands_to": ["com.req.can_i_have"]
+    },
+    {
+      "id": "voc.noun.ball",
+      "library": "vocabulary",
+      "category": "nouns",
+      "label": "ball",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": [
+        "str.art.a_an",
+        "str.sent.it_is_a",
+        "str.dem.this_that"
+      ],
+      "expands_to": ["voc.adj.big_small", "str.prep.in_on_under"]
+    },
+    {
+      "id": "voc.noun.book",
+      "library": "vocabulary",
+      "category": "nouns",
+      "label": "book",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": [
+        "str.art.a_an",
+        "str.poss.my_your",
+        "str.sent.this_is_my"
+      ],
+      "expands_to": ["str.plur.regular_s", "str.prep.in_on_under"]
+    },
+    {
+      "id": "voc.verb.look_point",
+      "library": "vocabulary",
+      "category": "verbs",
+      "label": "look / point",
+      "level": "L1",
+      "recommended_card_type": "action_concept",
+      "prerequisites": [],
+      "linked_structures": ["com.req.imperative"],
+      "expands_to": ["str.tense.present_continuous"]
+    },
+    {
+      "id": "voc.verb.sit_stand",
+      "library": "vocabulary",
+      "category": "verbs",
+      "label": "sit / stand",
+      "level": "L1",
+      "recommended_card_type": "action_concept",
+      "prerequisites": [],
+      "linked_structures": ["com.req.imperative", "voc.routine.classroom"],
+      "expands_to": ["str.mod.can_can_not", "str.tense.present_continuous"]
+    },
+    {
+      "id": "voc.adj.big_small",
+      "library": "vocabulary",
+      "category": "adjectives",
+      "label": "big / small",
+      "level": "L1",
+      "recommended_card_type": "action_concept",
+      "prerequisites": ["voc.noun.ball"],
+      "linked_structures": ["str.be.is", "str.sent.it_is_a"],
+      "expands_to": ["str.comp.bigger_smaller"]
+    },
+    {
+      "id": "voc.adv.here_there",
+      "library": "vocabulary",
+      "category": "adverbs",
+      "label": "here / there",
+      "level": "L2",
+      "recommended_card_type": "action_concept",
+      "prerequisites": ["str.dem.this_that"],
+      "linked_structures": ["str.be.is", "str.q.where"],
+      "expands_to": ["com.sit.finding_things"]
+    },
+    {
+      "id": "voc.color.red_blue_yellow",
+      "library": "vocabulary",
+      "category": "colors_shapes",
+      "label": "red / blue / yellow",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["voc.noun.ball"],
+      "linked_structures": ["str.be.is", "str.q.what_is_it"],
+      "expands_to": ["com.likes.i_like"]
+    },
+    {
+      "id": "voc.num.one_to_five",
+      "library": "vocabulary",
+      "category": "numbers",
+      "label": "one to five",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": ["str.plur.regular_s", "str.q.how_many"],
+      "expands_to": ["voc.num.six_to_ten"]
+    },
+    {
+      "id": "voc.num.six_to_ten",
+      "library": "vocabulary",
+      "category": "numbers",
+      "label": "six to ten",
+      "level": "L2",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["voc.num.one_to_five"],
+      "linked_structures": ["str.q.how_many", "str.plur.regular_s"],
+      "expands_to": []
+    },
+    {
+      "id": "voc.anim.cat_dog_bird",
+      "library": "vocabulary",
+      "category": "animals",
+      "label": "cat / dog / bird",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["str.sent.it_is_a"],
+      "linked_structures": ["str.pron.it", "str.be.is"],
+      "expands_to": ["com.story.animal_actions"]
+    },
+    {
+      "id": "voc.fam.mom_dad_me",
+      "library": "vocabulary",
+      "category": "people_family",
+      "label": "mom / dad / me",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": [],
+      "linked_structures": ["str.pron.he", "str.pron.she", "str.poss.my_your"],
+      "expands_to": ["com.greet.hello_name"]
+    },
+    {
+      "id": "voc.body.head_hands_eyes",
+      "library": "vocabulary",
+      "category": "body_parts",
+      "label": "head / hands / eyes",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["voc.verb.look_point"],
+      "linked_structures": ["str.poss.my_your", "str.plur.regular_s"],
+      "expands_to": ["com.sit.washing_hands"]
+    },
+    {
+      "id": "voc.home.chair_table_bed",
+      "library": "vocabulary",
+      "category": "home_furniture",
+      "label": "chair / table / bed",
+      "level": "L1",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["voc.verb.sit_stand"],
+      "linked_structures": ["str.prep.in_on_under"],
+      "expands_to": ["com.sit.bedtime"]
+    },
+    {
+      "id": "voc.trans.car_bus_bike",
+      "library": "vocabulary",
+      "category": "transportation",
+      "label": "car / bus / bike",
+      "level": "L2",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["str.sent.it_is_a"],
+      "linked_structures": ["str.prep.in_on_under", "str.tense.present_simple"],
+      "expands_to": ["com.conv.going_places"]
+    },
+    {
+      "id": "voc.nat.sun_rain_tree",
+      "library": "vocabulary",
+      "category": "nature_weather",
+      "label": "sun / rain / tree",
+      "level": "L2",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["str.sent.it_is_a"],
+      "linked_structures": ["str.be.is", "str.q.what_is_it"],
+      "expands_to": ["com.conv.weather_talk"]
+    },
+    {
+      "id": "voc.place.home_park_school",
+      "library": "vocabulary",
+      "category": "places",
+      "label": "home / park / school",
+      "level": "L2",
+      "recommended_card_type": "vocabulary",
+      "prerequisites": ["str.prep.in_on_under"],
+      "linked_structures": ["str.q.where", "str.tense.present_continuous"],
+      "expands_to": ["com.conv.going_places"]
+    },
+    {
+      "id": "voc.routine.classroom",
+      "library": "vocabulary",
+      "category": "daily_routines",
+      "label": "wash hands / clean up / sleep",
+      "level": "L1",
+      "recommended_card_type": "situation",
+      "prerequisites": ["voc.verb.sit_stand"],
+      "linked_structures": ["com.req.imperative"],
+      "expands_to": ["com.sit.bedtime"]
+    },
+    {
+      "id": "voc.feel.happy_sad_hungry",
+      "library": "vocabulary",
+      "category": "feelings_emotions",
+      "label": "happy / sad / hungry",
+      "level": "L1",
+      "recommended_card_type": "action_concept",
+      "prerequisites": [],
+      "linked_structures": ["str.pron.i_you", "str.be.am_are"],
+      "expands_to": ["com.feel.how_are_you"]
+    },
+    {
+      "id": "str.pron.i_you",
+      "library": "language_structure",
+      "category": "pronouns",
+      "label": "I / You",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": [],
+      "linked_structures": [
+        "str.be.am_are",
+        "str.sent.i_want",
+        "str.poss.my_your"
+      ],
+      "expands_to": ["str.pron.he", "str.pron.she"]
+    },
+    {
+      "id": "str.pron.he",
+      "library": "language_structure",
+      "category": "pronouns",
+      "label": "He",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": [
+        "str.be.is",
+        "str.poss.his",
+        "str.obj.him",
+        "str.aux.does"
+      ],
+      "expands_to": ["str.pron.we_they"]
+    },
+    {
+      "id": "str.pron.she",
+      "library": "language_structure",
+      "category": "pronouns",
+      "label": "She",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": [
+        "str.be.is",
+        "str.poss.her",
+        "str.obj.her",
+        "str.aux.does"
+      ],
+      "expands_to": ["str.pron.we_they"]
+    },
+    {
+      "id": "str.pron.it",
+      "library": "language_structure",
+      "category": "pronouns",
+      "label": "It",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": [],
+      "linked_structures": ["str.be.is", "str.sent.it_is_a"],
+      "expands_to": ["str.dem.this_that"]
+    },
+    {
+      "id": "str.pron.we_they",
+      "library": "language_structure",
+      "category": "pronouns",
+      "label": "We / They",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.he", "str.pron.she"],
+      "linked_structures": ["str.be.am_are", "str.obj.us_them", "str.aux.do"],
+      "expands_to": ["com.story.group_actions"]
+    },
+    {
+      "id": "str.obj.me_you",
+      "library": "language_structure",
+      "category": "object_pronouns",
+      "label": "me / you",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": ["com.req.give_me"],
+      "expands_to": ["str.obj.him", "str.obj.her"]
+    },
+    {
+      "id": "str.obj.him",
+      "library": "language_structure",
+      "category": "object_pronouns",
+      "label": "him",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.he", "str.obj.me_you"],
+      "linked_structures": ["str.pron.he"],
+      "expands_to": []
+    },
+    {
+      "id": "str.obj.her",
+      "library": "language_structure",
+      "category": "object_pronouns",
+      "label": "her",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.she", "str.obj.me_you"],
+      "linked_structures": ["str.pron.she"],
+      "expands_to": []
+    },
+    {
+      "id": "str.obj.us_them",
+      "library": "language_structure",
+      "category": "object_pronouns",
+      "label": "us / them",
+      "level": "L3",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.we_they"],
+      "linked_structures": ["str.pron.we_they"],
+      "expands_to": []
+    },
+    {
+      "id": "str.poss.my_your",
+      "library": "language_structure",
+      "category": "possessives",
+      "label": "my / your",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": ["str.sent.this_is_my"],
+      "expands_to": ["str.poss.his", "str.poss.her"]
+    },
+    {
+      "id": "str.poss.his",
+      "library": "language_structure",
+      "category": "possessives",
+      "label": "his",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.he", "str.poss.my_your"],
+      "linked_structures": ["str.pron.he"],
+      "expands_to": []
+    },
+    {
+      "id": "str.poss.her",
+      "library": "language_structure",
+      "category": "possessives",
+      "label": "her",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.she", "str.poss.my_your"],
+      "linked_structures": ["str.pron.she"],
+      "expands_to": []
+    },
+    {
+      "id": "str.dem.this_that",
+      "library": "language_structure",
+      "category": "demonstratives",
+      "label": "This / That",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.it"],
+      "linked_structures": ["str.sent.this_is_my", "str.be.is"],
+      "expands_to": ["str.dem.these_those"]
+    },
+    {
+      "id": "str.dem.these_those",
+      "library": "language_structure",
+      "category": "demonstratives",
+      "label": "These / Those",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.dem.this_that", "str.plur.regular_s"],
+      "linked_structures": ["str.be.am_are"],
+      "expands_to": []
+    },
+    {
+      "id": "str.art.a_an",
+      "library": "language_structure",
+      "category": "articles",
+      "label": "a / an",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": [],
+      "linked_structures": ["str.sent.it_is_a"],
+      "expands_to": ["str.art.the"]
+    },
+    {
+      "id": "str.art.the",
+      "library": "language_structure",
+      "category": "articles",
+      "label": "the",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.art.a_an"],
+      "linked_structures": ["str.prep.in_on_under"],
+      "expands_to": []
+    },
+    {
+      "id": "str.be.am_are",
+      "library": "language_structure",
+      "category": "be_verbs",
+      "label": "am / are",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": [
+        "voc.feel.happy_sad_hungry",
+        "com.feel.how_are_you"
+      ],
+      "expands_to": ["str.tense.present_continuous"]
+    },
+    {
+      "id": "str.be.is",
+      "library": "language_structure",
+      "category": "be_verbs",
+      "label": "is",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.it"],
+      "linked_structures": ["str.sent.it_is_a", "str.pron.he", "str.pron.she"],
+      "expands_to": ["str.neg.is_not"]
+    },
+    {
+      "id": "str.aux.do",
+      "library": "language_structure",
+      "category": "auxiliary_verbs",
+      "label": "do / don't",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": ["com.likes.i_like", "str.neg.do_not"],
+      "expands_to": ["str.aux.does"]
+    },
+    {
+      "id": "str.aux.does",
+      "library": "language_structure",
+      "category": "auxiliary_verbs",
+      "label": "does / doesn't",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.aux.do", "str.pron.he"],
+      "linked_structures": ["str.pron.he", "str.pron.she"],
+      "expands_to": []
+    },
+    {
+      "id": "str.aux.have_has",
+      "library": "language_structure",
+      "category": "auxiliary_verbs",
+      "label": "have / has",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you", "str.pron.he"],
+      "linked_structures": ["str.q.do_you_have"],
+      "expands_to": []
+    },
+    {
+      "id": "str.mod.can_can_not",
+      "library": "language_structure",
+      "category": "modal_verbs",
+      "label": "can / can't",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["voc.verb.sit_stand"],
+      "linked_structures": ["com.req.can_i_have"],
+      "expands_to": ["str.mod.could_would"]
+    },
+    {
+      "id": "str.mod.could_would",
+      "library": "language_structure",
+      "category": "modal_verbs",
+      "label": "could / would / should",
+      "level": "L3",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.mod.can_can_not"],
+      "linked_structures": ["com.help.polite_requests"],
+      "expands_to": []
+    },
+    {
+      "id": "str.sent.it_is_a",
+      "library": "language_structure",
+      "category": "sentence_structures",
+      "label": "It is a [noun].",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": [],
+      "linked_structures": ["str.pron.it", "str.be.is", "str.art.a_an"],
+      "expands_to": ["str.sent.this_is_my", "str.q.what_is_it"]
+    },
+    {
+      "id": "str.sent.this_is_my",
+      "library": "language_structure",
+      "category": "sentence_structures",
+      "label": "This is my [noun].",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.sent.it_is_a"],
+      "linked_structures": ["str.dem.this_that", "str.poss.my_your"],
+      "expands_to": ["com.conv.play_and_share"]
+    },
+    {
+      "id": "str.sent.i_want",
+      "library": "language_structure",
+      "category": "sentence_structures",
+      "label": "I want [noun / more].",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.i_you"],
+      "linked_structures": ["voc.food.water", "com.sit.snack_time"],
+      "expands_to": ["str.neg.do_not", "com.req.can_i_have"]
+    },
+    {
+      "id": "str.q.what_is_it",
+      "library": "language_structure",
+      "category": "questions",
+      "label": "What is it?",
+      "level": "L1",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.sent.it_is_a"],
+      "linked_structures": ["com.ask.naming_objects"],
+      "expands_to": ["str.q.where", "str.q.who"]
+    },
+    {
+      "id": "str.q.where",
+      "library": "language_structure",
+      "category": "questions",
+      "label": "Where is [noun]?",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.q.what_is_it", "str.prep.in_on_under"],
+      "linked_structures": ["voc.adv.here_there"],
+      "expands_to": []
+    },
+    {
+      "id": "str.q.who",
+      "library": "language_structure",
+      "category": "questions",
+      "label": "Who is he/she?",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.pron.he", "str.pron.she"],
+      "linked_structures": ["voc.fam.mom_dad_me"],
+      "expands_to": []
+    },
+    {
+      "id": "str.q.how_many",
+      "library": "language_structure",
+      "category": "questions",
+      "label": "How many?",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["voc.num.one_to_five", "str.plur.regular_s"],
+      "linked_structures": ["voc.num.one_to_five"],
+      "expands_to": []
+    },
+    {
+      "id": "str.q.do_you_have",
+      "library": "language_structure",
+      "category": "questions",
+      "label": "Do you have...?",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.aux.have_has", "str.aux.do"],
+      "linked_structures": ["com.conv.play_and_share"],
+      "expands_to": []
+    },
+    {
+      "id": "str.neg.is_not",
+      "library": "language_structure",
+      "category": "negation",
+      "label": "is not / isn't",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.be.is"],
+      "linked_structures": ["str.be.is"],
+      "expands_to": []
+    },
+    {
+      "id": "str.neg.do_not",
+      "library": "language_structure",
+      "category": "negation",
+      "label": "don't want / don't like",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.sent.i_want", "str.aux.do"],
+      "linked_structures": ["com.likes.i_like"],
+      "expands_to": []
+    },
+    {
+      "id": "str.prep.in_on_under",
+      "library": "language_structure",
+      "category": "prepositions",
+      "label": "in / on / under",
+      "level": "L2",
+      "recommended_card_type": "action_concept",
+      "prerequisites": ["voc.home.chair_table_bed"],
+      "linked_structures": ["str.q.where", "str.art.the"],
+      "expands_to": []
+    },
+    {
+      "id": "str.plur.regular_s",
+      "library": "language_structure",
+      "category": "singular_plural",
+      "label": "Plural -s (books, balls)",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["voc.num.one_to_five", "str.art.a_an"],
+      "linked_structures": ["str.q.how_many", "str.dem.these_those"],
+      "expands_to": []
+    },
+    {
+      "id": "str.conj.and_but",
+      "library": "language_structure",
+      "category": "conjunctions",
+      "label": "and / but / because",
+      "level": "L3",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["com.likes.i_like"],
+      "linked_structures": ["com.story.animal_actions"],
+      "expands_to": []
+    },
+    {
+      "id": "str.tense.present_continuous",
+      "library": "language_structure",
+      "category": "tenses",
+      "label": "am/is/are + -ing",
+      "level": "L2",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.be.am_are", "voc.verb.sit_stand"],
+      "linked_structures": ["voc.place.home_park_school"],
+      "expands_to": ["str.tense.present_simple", "str.tense.past_simple"]
+    },
+    {
+      "id": "str.tense.present_simple",
+      "library": "language_structure",
+      "category": "tenses",
+      "label": "Present Simple (habits)",
+      "level": "L3",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.tense.present_continuous", "str.aux.do"],
+      "linked_structures": ["voc.routine.classroom"],
+      "expands_to": []
+    },
+    {
+      "id": "str.tense.past_simple",
+      "library": "language_structure",
+      "category": "tenses",
+      "label": "Past Simple (yesterday)",
+      "level": "L3",
+      "recommended_card_type": "grammar_pattern",
+      "prerequisites": ["str.tense.present_continuous"],
+      "linked_structures": ["com.story.animal_actions"],
+      "expands_to": []
+    },
+    {
+      "id": "str.comp.bigger_smaller",
+      "library": "language_structure",
+      "category": "comparatives_superlatives",
+      "label": "bigger / smaller / biggest",
+      "level": "L3",
+      "recommended_card_type": "action_concept",
+      "prerequisites": ["voc.adj.big_small"],
+      "linked_structures": ["voc.adj.big_small"],
+      "expands_to": []
+    },
+    {
+      "id": "com.greet.hello_name",
+      "library": "communication",
+      "category": "greetings_introductions",
+      "label": "Hello / Goodbye / My name is...",
+      "level": "L1",
+      "recommended_card_type": "situation",
+      "prerequisites": [],
+      "linked_structures": ["str.poss.my_your", "com.social.please_thank_you"],
+      "expands_to": ["com.feel.how_are_you"]
+    },
+    {
+      "id": "com.ask.naming_objects",
+      "library": "communication",
+      "category": "asking_answering",
+      "label": "What is it? / Yes, it is.",
+      "level": "L1",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["str.q.what_is_it"],
+      "linked_structures": ["str.sent.it_is_a"],
+      "expands_to": ["com.conv.play_and_share"]
+    },
+    {
+      "id": "com.req.imperative",
+      "library": "communication",
+      "category": "requests_commands",
+      "label": "Look! / Sit down / Come here",
+      "level": "L1",
+      "recommended_card_type": "action_concept",
+      "prerequisites": [],
+      "linked_structures": ["voc.verb.look_point", "voc.verb.sit_stand"],
+      "expands_to": ["com.req.can_i_have"]
+    },
+    {
+      "id": "com.req.give_me",
+      "library": "communication",
+      "category": "requests_commands",
+      "label": "Give me..., please.",
+      "level": "L1",
+      "recommended_card_type": "situation",
+      "prerequisites": ["str.obj.me_you", "com.social.please_thank_you"],
+      "linked_structures": ["str.obj.me_you"],
+      "expands_to": ["com.req.can_i_have"]
+    },
+    {
+      "id": "com.req.can_i_have",
+      "library": "communication",
+      "category": "requests_commands",
+      "label": "Can I have...?",
+      "level": "L2",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["str.mod.can_can_not", "str.sent.i_want"],
+      "linked_structures": ["com.social.please_thank_you"],
+      "expands_to": ["com.help.polite_requests"]
+    },
+    {
+      "id": "com.likes.i_like",
+      "library": "communication",
+      "category": "likes_dislikes",
+      "label": "I like... / I don't like...",
+      "level": "L2",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["voc.food.apple", "str.aux.do"],
+      "linked_structures": ["str.neg.do_not", "str.conj.and_but"],
+      "expands_to": []
+    },
+    {
+      "id": "com.feel.how_are_you",
+      "library": "communication",
+      "category": "expressing_feelings",
+      "label": "How are you? / I'm happy!",
+      "level": "L1",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["voc.feel.happy_sad_hungry", "com.greet.hello_name"],
+      "linked_structures": ["str.be.am_are"],
+      "expands_to": []
+    },
+    {
+      "id": "com.social.please_thank_you",
+      "library": "communication",
+      "category": "social_expressions",
+      "label": "Please / Thank you / You're welcome",
+      "level": "L1",
+      "recommended_card_type": "situation",
+      "prerequisites": [],
+      "linked_structures": ["com.sit.snack_time", "com.conv.play_and_share"],
+      "expands_to": []
+    },
+    {
+      "id": "com.help.polite_requests",
+      "library": "communication",
+      "category": "asking_for_help",
+      "label": "Help me, please / I need help",
+      "level": "L2",
+      "recommended_card_type": "situation",
+      "prerequisites": ["com.social.please_thank_you", "str.obj.me_you"],
+      "linked_structures": ["str.mod.could_would"],
+      "expands_to": []
+    },
+    {
+      "id": "com.conv.play_and_share",
+      "library": "communication",
+      "category": "everyday_conversations",
+      "label": "Play & Share (Your turn / My turn)",
+      "level": "L1",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["voc.noun.ball", "str.sent.this_is_my"],
+      "linked_structures": ["str.poss.my_your", "com.social.please_thank_you"],
+      "expands_to": ["str.q.do_you_have"]
+    },
+    {
+      "id": "com.conv.going_places",
+      "library": "communication",
+      "category": "everyday_conversations",
+      "label": "Where are we going?",
+      "level": "L3",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["voc.place.home_park_school", "voc.trans.car_bus_bike"],
+      "linked_structures": ["str.q.where", "str.tense.present_continuous"],
+      "expands_to": []
+    },
+    {
+      "id": "com.conv.weather_talk",
+      "library": "communication",
+      "category": "everyday_conversations",
+      "label": "How's the weather?",
+      "level": "L3",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["voc.nat.sun_rain_tree"],
+      "linked_structures": ["str.be.is"],
+      "expands_to": []
+    },
+    {
+      "id": "com.sit.snack_time",
+      "library": "communication",
+      "category": "situational_dialogues",
+      "label": "Snack Time (Hungry / Thirsty / More)",
+      "level": "L1",
+      "recommended_card_type": "situation",
+      "prerequisites": ["voc.food.apple", "voc.food.water", "str.sent.i_want"],
+      "linked_structures": ["com.social.please_thank_you"],
+      "expands_to": ["com.likes.i_like"]
+    },
+    {
+      "id": "com.sit.washing_hands",
+      "library": "communication",
+      "category": "situational_dialogues",
+      "label": "Washing Hands",
+      "level": "L2",
+      "recommended_card_type": "situation",
+      "prerequisites": ["voc.body.head_hands_eyes", "voc.routine.classroom"],
+      "linked_structures": ["com.req.imperative"],
+      "expands_to": []
+    },
+    {
+      "id": "com.sit.bedtime",
+      "library": "communication",
+      "category": "situational_dialogues",
+      "label": "Bedtime Routine",
+      "level": "L2",
+      "recommended_card_type": "situation",
+      "prerequisites": ["voc.home.chair_table_bed", "voc.routine.classroom"],
+      "linked_structures": ["com.greet.hello_name"],
+      "expands_to": []
+    },
+    {
+      "id": "com.sit.finding_things",
+      "library": "communication",
+      "category": "situational_dialogues",
+      "label": "Finding Lost Toys",
+      "level": "L2",
+      "recommended_card_type": "situation",
+      "prerequisites": ["str.q.where", "voc.adv.here_there"],
+      "linked_structures": ["str.prep.in_on_under"],
+      "expands_to": []
+    },
+    {
+      "id": "com.story.animal_actions",
+      "library": "communication",
+      "category": "storytelling",
+      "label": "Retelling a 3-Step Picture Story",
+      "level": "L3",
+      "recommended_card_type": "conversation",
+      "prerequisites": [
+        "voc.anim.cat_dog_bird",
+        "str.tense.past_simple",
+        "str.conj.and_but"
+      ],
+      "linked_structures": ["str.conj.and_but", "str.tense.past_simple"],
+      "expands_to": []
+    },
+    {
+      "id": "com.story.group_actions",
+      "library": "communication",
+      "category": "storytelling",
+      "label": "Describing What Friends Are Doing",
+      "level": "L3",
+      "recommended_card_type": "conversation",
+      "prerequisites": ["str.pron.we_they", "str.tense.present_continuous"],
+      "linked_structures": ["str.tense.present_continuous"],
+      "expands_to": []
+    }
+  ]
+}

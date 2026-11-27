@@ -1,0 +1,104 @@
+/**
+ * Core domain types for Spoken English Acquisition (/english).
+ * Canonical terminology is defined in GLOSSARY.md and ADR-0021.
+ */
+
+export type AcquisitionLevelId = "L1" | "L2" | "L3";
+
+export type EnglishLibraryId =
+  "vocabulary" | "language_structure" | "communication";
+
+export type EnglishCardType =
+  | "vocabulary"
+  | "action_concept"
+  | "grammar_pattern"
+  | "situation"
+  | "conversation";
+
+export interface AcquisitionLevel {
+  id: AcquisitionLevelId;
+  name: string;
+  focus: string;
+}
+
+export interface TaxonomyCategory {
+  id: string;
+  name: string;
+}
+
+export interface TaxonomyItem {
+  id: string;
+  library: EnglishLibraryId;
+  category: string;
+  label: string;
+  level: AcquisitionLevelId;
+  recommended_card_type: EnglishCardType;
+  prerequisites: string[];
+  linked_structures: string[];
+  expands_to: string[];
+}
+
+export interface MasterCurriculumTaxonomy {
+  schema_version: string;
+  title: string;
+  dialect: string;
+  age_band: string;
+  acquisition_levels: AcquisitionLevel[];
+  card_types: EnglishCardType[];
+  libraries: Record<EnglishLibraryId, TaxonomyCategory[]>;
+  items: TaxonomyItem[];
+}
+
+export interface TeachingCardFront {
+  text_free: boolean;
+  corner_id: string;
+  illustration_brief: string;
+}
+
+export interface TeachingCardResponseCues {
+  silent_or_arabic: string;
+  single_word: string;
+  full_phrase: string;
+}
+
+export interface TeachingCardBack {
+  target_vocabulary: string[];
+  main_dialogue: string;
+  explore_and_discover: string;
+  personal_connection: string;
+  language_expansion: string;
+  response_cues: TeachingCardResponseCues;
+  qr_target: string;
+}
+
+export interface TeachingCardTeacherSheet {
+  ipa_american: string;
+  audio_ref: string;
+  tpr_and_props: string;
+  teaching_notes: string;
+  common_mistakes: string;
+}
+
+export interface TeachingCard {
+  card_id: string;
+  card_type: EnglishCardType;
+  taxonomy_refs: string[];
+  front: TeachingCardFront;
+  back: TeachingCardBack;
+  teacher_sheet: TeachingCardTeacherSheet;
+}
+
+export interface EnglishUnit {
+  unit_id: string;
+  level: AcquisitionLevelId;
+  title: string;
+  card_size: string;
+  print_layout: string;
+  teacher_sheet_size: string;
+  cards: TeachingCard[];
+}
+
+export interface CatalogValidationResult {
+  valid: boolean;
+  errors: string[];
+}

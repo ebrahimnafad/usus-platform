@@ -1,0 +1,387 @@
+{
+  "unit_id": "L1-U1",
+  "level": "L1",
+  "title": "Me & My World",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "cards": [
+    {
+      "card_id": "L1-U1-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.food.apple", "str.art.a_an", "str.sent.it_is_a"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-01",
+        "illustration_brief": "Clean flat-vector illustration of a single bright red apple with a small green leaf on a soft cream background. No text."
+      },
+      "back": {
+        "target_vocabulary": ["apple", "red", "an apple"],
+        "main_dialogue": "Look! An apple. It is a red apple.",
+        "explore_and_discover": "Point to the apple. Is it red?",
+        "personal_connection": "Do you like apples? Yum!",
+        "language_expansion": "It is a red apple. I see an apple.",
+        "response_cues": {
+          "silent_or_arabic": "Point and model warmly: \"Apple! An apple.\"",
+          "single_word": "Recast: \"Yes! It is an apple.\"",
+          "full_phrase": "Praise and ask: \"Is it big or small?\""
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈæp.əl/ · /æn ˈæp.əl/",
+        "audio_ref": "audio/L1-U1-01.mp3",
+        "tpr_and_props": "Hold a real apple or pretend to take a crunchy bite.",
+        "teaching_notes": "Emphasize natural linking in 'an apple' (/ənˈæpəl/) without explaining the a/an rule.",
+        "common_mistakes": "Avoid asking 'What letter does apple start with?' — keep it 100% oral."
+      }
+    },
+    {
+      "card_id": "L1-U1-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.food.water", "str.sent.i_want"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-02",
+        "illustration_brief": "Clean flat-vector illustration of a clear cup filled with fresh blue water and a tiny splash droplet. No text."
+      },
+      "back": {
+        "target_vocabulary": ["water", "drink", "cup"],
+        "main_dialogue": "Water! Drink water. Mmm, good water.",
+        "explore_and_discover": "Where is the water? Show me drinking.",
+        "personal_connection": "Are you thirsty? Want some water?",
+        "language_expansion": "I want water. Drink some water.",
+        "response_cues": {
+          "silent_or_arabic": "Mime drinking from a cup: \"Water! Drink water.\"",
+          "single_word": "Recast: \"Yes, water! I want water.\"",
+          "full_phrase": "Hand a real cup or pretend cup: \"Here you go!\""
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈwɔː.t̬ɚ/",
+        "audio_ref": "audio/L1-U1-02.mp3",
+        "tpr_and_props": "Use a real cup of water; model the American flap-t in 'water'.",
+        "teaching_notes": "Do not use 'a water' — model water as uncountable naturally.",
+        "common_mistakes": "Avoid British /t/ release; keep the American flap /t̬/ natural."
+      }
+    },
+    {
+      "card_id": "L1-U1-03",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.ball", "str.art.a_an", "str.sent.it_is_a"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-03",
+        "illustration_brief": "Clean flat-vector illustration of a colorful striped playground ball bouncing slightly above a subtle shadow. No text."
+      },
+      "back": {
+        "target_vocabulary": ["ball", "a ball", "bounce"],
+        "main_dialogue": "Look! A ball. Bounce, bounce, bounce!",
+        "explore_and_discover": "Point to the ball. Can it bounce?",
+        "personal_connection": "Do you have a ball at home?",
+        "language_expansion": "It is a ball. Roll the ball!",
+        "response_cues": {
+          "silent_or_arabic": "Bounce hands in the air: \"Ball! Bounce the ball.\"",
+          "single_word": "Recast: \"Yes! It is a ball.\"",
+          "full_phrase": "Roll a real ball back and forth: \"Your turn!\""
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bɔːl/ · /ə bɔːl/",
+        "audio_ref": "audio/L1-U1-03.mp3",
+        "tpr_and_props": "Small soft ball to roll or bounce together.",
+        "teaching_notes": "Pair the noun 'ball' with motion ('bounce', 'roll') to anchor meaning physically.",
+        "common_mistakes": "Keep the dark /l/ at the end of 'ball' clear."
+      }
+    },
+    {
+      "card_id": "L1-U1-04",
+      "card_type": "vocabulary",
+      "taxonomy_refs": [
+        "voc.noun.book",
+        "str.poss.my_your",
+        "str.sent.this_is_my"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-04",
+        "illustration_brief": "Clean flat-vector illustration of an open colorful picture book showing a simple sun and tree graphic (no readable letters). No text."
+      },
+      "back": {
+        "target_vocabulary": ["book", "a book", "open"],
+        "main_dialogue": "A book! Open the book. Close the book.",
+        "explore_and_discover": "Point to the book. Is it open?",
+        "personal_connection": "Which book do you like?",
+        "language_expansion": "This is my book. Open your book.",
+        "response_cues": {
+          "silent_or_arabic": "Open and close palms like a book: \"Book! Open.\"",
+          "single_word": "Recast: \"Yes, a book! Open the book.\"",
+          "full_phrase": "Hand a picture book: \"Let's look inside!\""
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bʊk/",
+        "audio_ref": "audio/L1-U1-04.mp3",
+        "tpr_and_props": "A real picture book to open and close.",
+        "teaching_notes": "Model short /ʊ/ in 'book' (distinct from /uː/ in 'boot').",
+        "common_mistakes": "Do not point to printed letters inside the book; focus on pictures."
+      }
+    },
+    {
+      "card_id": "L1-U1-05",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.look_point", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-05",
+        "illustration_brief": "Clean flat-vector illustration of a friendly child cupping a hand above their eyes looking toward a bright star, and pointing with the other hand. No text."
+      },
+      "back": {
+        "target_vocabulary": ["look", "point", "see"],
+        "main_dialogue": "Look! Point to the ball. Good!",
+        "explore_and_discover": "Look at me! Now point to the door.",
+        "personal_connection": "What do you see in this room?",
+        "language_expansion": "Look at the book. I see a ball.",
+        "response_cues": {
+          "silent_or_arabic": "Touch near your eye and point clearly: \"Look! Point!\"",
+          "single_word": "Recast: \"Yes, look! Point to the apple.\"",
+          "full_phrase": "Play a quick 'Point to...' game around the room."
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/lʊk/ · /pɔɪnt/",
+        "audio_ref": "audio/L1-U1-05.mp3",
+        "tpr_and_props": "Point to real objects or earlier cards (apple, ball, book).",
+        "teaching_notes": "This card trains the core comprehension response (pointing) for all future units.",
+        "common_mistakes": "Avoid demanding speech yet; accurate pointing counts as full comprehension."
+      }
+    },
+    {
+      "card_id": "L1-U1-06",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.sit_stand", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-06",
+        "illustration_brief": "Clean flat-vector split-scene illustration: on the left a child sitting on a small chair with a gentle down arrow; on the right the same child standing up with a gentle up arrow. No text."
+      },
+      "back": {
+        "target_vocabulary": ["sit down", "stand up"],
+        "main_dialogue": "Stand up! ... Now sit down. Great!",
+        "explore_and_discover": "Show me 'stand up'. Now 'sit down'.",
+        "personal_connection": "Can you stand up super fast?",
+        "language_expansion": "Sit on the chair. Stand up, please.",
+        "response_cues": {
+          "silent_or_arabic": "Stand and sit with the child while saying the phrase.",
+          "single_word": "Recast: \"Yes! Stand up!\"",
+          "full_phrase": "Let the child be the leader and tell you: 'Sit down!'"
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/sɪt daʊn/ · /stænd ʌp/",
+        "audio_ref": "audio/L1-U1-06.mp3",
+        "tpr_and_props": "A small chair; play a joyful 30-second Simon Says style round.",
+        "teaching_notes": "Natural linking: 'stand_up' (/stændʌp/).",
+        "common_mistakes": "Keep the tone playful, never like a strict command."
+      }
+    },
+    {
+      "card_id": "L1-U1-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.big_small", "str.be.is", "str.sent.it_is_a"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-07",
+        "illustration_brief": "Clean flat-vector visual contrast: a giant red ball on the left next to a tiny red ball on the right. No text."
+      },
+      "back": {
+        "target_vocabulary": ["big", "small"],
+        "main_dialogue": "Whoa, a BIG ball! And a small ball.",
+        "explore_and_discover": "Point to the big ball. Where is the small one?",
+        "personal_connection": "Show me BIG with your arms! Now small.",
+        "language_expansion": "It is big. It is a small apple.",
+        "response_cues": {
+          "silent_or_arabic": "Stretch arms wide for 'big', pinch fingers for 'small'.",
+          "single_word": "Recast: \"Yes! It is big.\"",
+          "full_phrase": "Compare two real objects in the room."
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bɪɡ/ · /smɔːl/",
+        "audio_ref": "audio/L1-U1-07.mp3",
+        "tpr_and_props": "Two objects of contrasting size (e.g., big book vs. small cup).",
+        "teaching_notes": "Always teach 'big' and 'small' together as a perceptual contrast.",
+        "common_mistakes": "Avoid abstract definitions; let size contrast do the teaching."
+      }
+    },
+    {
+      "card_id": "L1-U1-08",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.sent.it_is_a",
+        "str.sent.this_is_my",
+        "str.poss.my_your"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-08",
+        "illustration_brief": "Clean flat-vector illustration of a child hugging a favorite ball to their chest with a warm smile, while pointing at a book nearby. No text."
+      },
+      "back": {
+        "target_vocabulary": ["It is a...", "This is my..."],
+        "main_dialogue": "What is it? It is a ball. This is my ball!",
+        "explore_and_discover": "Touch your book. Say: This is my...",
+        "personal_connection": "Show me something yours: This is my...",
+        "language_expansion": "It is a book. This is my red apple.",
+        "response_cues": {
+          "silent_or_arabic": "Tap your chest for 'my': \"This is my book.\"",
+          "single_word": "Recast: \"Yes, ball! It is a ball.\"",
+          "full_phrase": "Swap objects and practice 'This is my...' vs 'your'."
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ɪt ɪz ə/ · /ðɪs ɪz maɪ/",
+        "audio_ref": "audio/L1-U1-08.mp3",
+        "tpr_and_props": "Use cards 01–04 or real objects belonging to the child.",
+        "teaching_notes": "Model full-sentence substitution without ever naming 'pronoun' or 'possessive'.",
+        "common_mistakes": "Do not correct 'It a ball' harshly; warmly recast 'Yes, it is a ball!'."
+      }
+    },
+    {
+      "card_id": "L1-U1-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.sent.i_want", "str.pron.i_you"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-09",
+        "illustration_brief": "Clean flat-vector illustration of a child reaching both hands eagerly toward a tray with a red apple and a ball. No text."
+      },
+      "back": {
+        "target_vocabulary": ["I want...", "please"],
+        "main_dialogue": "I want an apple, please. Here you go!",
+        "explore_and_discover": "Point to what you want: ball or book?",
+        "personal_connection": "What do you want right now?",
+        "language_expansion": "I want water, please. I want the big ball.",
+        "response_cues": {
+          "silent_or_arabic": "Reach gently and model: \"I want water, please.\"",
+          "single_word": "Recast: \"You want the ball? Say: I want the ball.\"",
+          "full_phrase": "Hand the item immediately to reward communication."
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/aɪ wɑːnt/",
+        "audio_ref": "audio/L1-U1-09.mp3",
+        "tpr_and_props": "Place 2–3 real items (apple, ball, book) out of reach so the child requests one.",
+        "teaching_notes": "Real communicative payoff (getting the object) builds spontaneous speech.",
+        "common_mistakes": "Do not withhold the item if the child only says 'apple' — accept, recast, and give."
+      }
+    },
+    {
+      "card_id": "L1-U1-10",
+      "card_type": "situation",
+      "taxonomy_refs": ["com.greet.hello_name", "com.social.please_thank_you"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-10",
+        "illustration_brief": "Clean flat-vector illustration of two smiling children waving hello to each other at a sunny doorway. No text."
+      },
+      "back": {
+        "target_vocabulary": ["Hello!", "Hi!", "Bye-bye!"],
+        "main_dialogue": "Hello! Hi! Nice to see you. Bye-bye!",
+        "explore_and_discover": "Wave your hand! Say: Hello!",
+        "personal_connection": "Hello! My name is [Teacher]. And you?",
+        "language_expansion": "Good morning! See you soon. Bye-bye!",
+        "response_cues": {
+          "silent_or_arabic": "Wave warmly with a big smile: \"Hello!\"",
+          "single_word": "Wave back: \"Hi, [Name]!\"",
+          "full_phrase": "Do a quick puppet or hand-wave greeting exchange."
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/həˈloʊ/ · /haɪ/ · /ˈbaɪ.baɪ/",
+        "audio_ref": "audio/L1-U1-10.mp3",
+        "tpr_and_props": "Doorway entry/exit ritual or a hand puppet.",
+        "teaching_notes": "Use this at the start and end of every single session.",
+        "common_mistakes": "Keep intonation warm and rising-falling, never robotic."
+      }
+    },
+    {
+      "card_id": "L1-U1-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.snack_time",
+        "com.social.please_thank_you",
+        "voc.food.apple",
+        "voc.food.water"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-11",
+        "illustration_brief": "Clean flat-vector illustration of a child sitting at a small table with a red apple on a plate and a cup of water. No text."
+      },
+      "back": {
+        "target_vocabulary": ["Snack time", "please", "thank you", "more"],
+        "main_dialogue": "Snack time! Apple, please. Thank you!",
+        "explore_and_discover": "Point to the snack. Water or apple?",
+        "personal_connection": "What is your favorite snack?",
+        "language_expansion": "More water, please. You're welcome!",
+        "response_cues": {
+          "silent_or_arabic": "Offer two choices visually: \"Apple or water?\"",
+          "single_word": "Recast: \"Apple, please! Here you go. Thank you!\"",
+          "full_phrase": "Reply naturally: \"You're welcome! Enjoy!\""
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/snæk taɪm/ · /pliːz/ · /ˈθæŋk juː/",
+        "audio_ref": "audio/L1-U1-11.mp3",
+        "tpr_and_props": "Real snack or play-food set (apple slice + cup of water).",
+        "teaching_notes": "Combines cards 01, 02, and 09 into a natural daily routine.",
+        "common_mistakes": "Model 'th' in 'thank you' naturally without drilling pronunciation."
+      }
+    },
+    {
+      "card_id": "L1-U1-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.play_and_share",
+        "com.ask.naming_objects",
+        "voc.noun.ball"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U1-12",
+        "illustration_brief": "Clean flat-vector illustration of two children sitting across from each other rolling a colorful ball back and forth, both smiling. No text."
+      },
+      "back": {
+        "target_vocabulary": ["Your turn", "My turn", "Thank you"],
+        "main_dialogue": "A: Look, a ball! My turn! B: Your turn! A: Thank you!",
+        "explore_and_discover": "Whose turn is it? Point!",
+        "personal_connection": "Let's play together! Ready?",
+        "language_expansion": "Roll the ball! My turn, your turn!",
+        "response_cues": {
+          "silent_or_arabic": "Roll the ball to the child: \"Your turn!\"",
+          "single_word": "Recast: \"Yes, your turn! Roll it back!\"",
+          "full_phrase": "Keep a 3-turn exchange going with 'Thank you!'"
+        },
+        "qr_target": "teacher-sheet-L1-U1#L1-U1-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/jʊr tɜːrn/ · /maɪ tɜːrn/",
+        "audio_ref": "audio/L1-U1-12.mp3",
+        "tpr_and_props": "Roll a real ball back and forth between teacher and child.",
+        "teaching_notes": "Culminating conversation of Unit 1: turns vocabulary + grammar into real back-and-forth play.",
+        "common_mistakes": "Avoid scripted memorization; let turn-taking happen naturally."
+      }
+    }
+  ]
+}

@@ -38,6 +38,12 @@ export default function HomePage(): React.ReactElement {
             >
               الفهم القرائي
             </Link>
+            <Link
+              href="/english"
+              className="rounded-full px-3.5 py-1.5 text-slate-600 transition hover:bg-amber-500/10 hover:text-amber-700"
+            >
+              الإنجليزية
+            </Link>
           </nav>
         </div>
       </div>
@@ -57,8 +63,8 @@ export default function HomePage(): React.ReactElement {
             ؟
           </h1>
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            منصة عربية متكاملة لتمكين المعلمين والطلاب في الرياضيات وبناء مهارات
-            الفهم القرائي وفق أحدث الأساليب التربوية
+            منصة عربية متكاملة لتمكين المعلمين والطلاب في الرياضيات والفهم القرائي
+            واكتساب الإنجليزية وفق أحدث الأساليب التربوية
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
