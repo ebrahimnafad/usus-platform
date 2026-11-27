@@ -3,120 +3,21 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ArrowRightIcon } from "@/components/studio/icons";
 import {
-  CARD_TYPE_LABELS,
   LIBRARY_IDS,
   LIBRARY_LABELS,
   MASTER_TAXONOMY,
   getAcquisitionLevels,
   getAllCategories,
-  getTaxonomyItem,
   getUnitsByLevel,
 } from "@/curriculum/english-catalog";
-import type {
-  EnglishCardType,
-  EnglishUnit,
-  TeachingCard,
-} from "@/domain/english-types";
-
-const CARD_TYPE_STYLES: Record<
-  EnglishCardType,
-  { badge: string; border: string }
-> = {
-  vocabulary: {
-    badge: "bg-amber-100 text-amber-900 border-amber-200",
-    border: "border-amber-200/80",
-  },
-  action_concept: {
-    badge: "bg-sky-100 text-sky-900 border-sky-200",
-    border: "border-sky-200/80",
-  },
-  grammar_pattern: {
-    badge: "bg-violet-100 text-violet-900 border-violet-200",
-    border: "border-violet-200/80",
-  },
-  situation: {
-    badge: "bg-emerald-100 text-emerald-900 border-emerald-200",
-    border: "border-emerald-200/80",
-  },
-  conversation: {
-    badge: "bg-rose-100 text-rose-900 border-rose-200",
-    border: "border-rose-200/80",
-  },
-};
+import { UnitCardDeck } from "@/components/english/TeachingCardView";
+import type { EnglishUnit } from "@/domain/english-types";
 
 const LEVEL_ACCENTS: Record<string, string> = {
   L1: "from-amber-500 to-orange-500",
   L2: "from-sky-500 to-indigo-500",
   L3: "from-emerald-500 to-teal-500",
 };
-
-function TeachingCardSummary({ card }: { card: TeachingCard }) {
-  const style = CARD_TYPE_STYLES[card.card_type];
-  const typeLabel = CARD_TYPE_LABELS[card.card_type];
-
-  return (
-    <article
-      data-card-id={card.card_id}
-      data-card-type={card.card_type}
-      className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${style.border}`}
-    >
-      <div>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-700">
-            {card.card_id}
-          </span>
-          <span
-            className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-extrabold ${style.badge}`}
-          >
-            {typeLabel}
-          </span>
-        </div>
-
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {card.back.target_vocabulary.map((word) => (
-            <span
-              key={word}
-              className="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-950"
-            >
-              {word}
-            </span>
-          ))}
-        </div>
-
-        <p className="mb-4 text-sm leading-relaxed font-semibold text-slate-800">
-          {card.back.main_dialogue}
-        </p>
-      </div>
-
-      <div className="border-t border-slate-100 pt-3">
-        <div className="mb-1.5 text-[11px] font-bold tracking-wide text-slate-400 uppercase">
-          Taxonomy Links
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {card.taxonomy_refs.map((refId) => {
-            const node = getTaxonomyItem(refId);
-            return (
-              <span
-                key={refId}
-                title={
-                  node
-                    ? `${LIBRARY_LABELS[node.library]}: ${node.label}`
-                    : refId
-                }
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
-              >
-                <span className="font-mono text-[10px] text-slate-500">
-                  {refId}
-                </span>
-                {node ? <span>· {node.label}</span> : null}
-              </span>
-            );
-          })}
-        </div>
-      </div>
-    </article>
-  );
-}
 
 function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
   return (
@@ -156,11 +57,7 @@ function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {unit.cards.map((card) => (
-          <TeachingCardSummary key={card.card_id} card={card} />
-        ))}
-      </div>
+      <UnitCardDeck cards={unit.cards} />
     </section>
   );
 }
