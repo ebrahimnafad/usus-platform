@@ -209,6 +209,13 @@
     min-height: auto !important;
   }
 
+  .english-a4-sheet {
+    page: english-teacher-sheet;
+    direction: ltr !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
   /* ── Reading domain: continuation mini-header ──────────────────────── */
   /* The DOM element remains hidden; actual page 2+ continuation headers  */
   /* are rendered cleanly by native @page reading-page margin boxes.     */

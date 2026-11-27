@@ -47,13 +47,21 @@ function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
           </h3>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-center">
-          <b className="block text-lg font-black text-amber-700">
-            {unit.cards.length}
-          </b>
-          <span className="text-xs font-bold text-slate-500">
-            Teaching Cards
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href={`/english/unit/${unit.unit_id}/teacher-sheet`}
+            className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-extrabold text-amber-950 shadow-2xs transition hover:bg-amber-100"
+          >
+            <span>A4 Teacher Sheet</span>
+          </Link>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-center">
+            <b className="block text-lg font-black text-amber-700">
+              {unit.cards.length}
+            </b>
+            <span className="text-xs font-bold text-slate-500">
+              Teaching Cards
+            </span>
+          </div>
         </div>
       </div>
 

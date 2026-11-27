@@ -91,7 +91,8 @@ export interface PrintHtmlInIframeOptions {
 const BW_INK_SAVING_CSS = `
 @media all {
   [data-worksheet-surface="true"],
-  .reading-a4-sheet {
+  .reading-a4-sheet,
+  .english-a4-sheet {
     filter: grayscale(100%) contrast(1.08);
   }
   [data-worksheet-surface="true"] header,
@@ -99,16 +100,20 @@ const BW_INK_SAVING_CSS = `
   [data-worksheet-surface="true"] [data-exercise-id],
   [data-worksheet-surface="true"] [data-strategy-hint="true"],
   .reading-a4-sheet header,
-  .reading-a4-sheet section {
+  .reading-a4-sheet section,
+  .english-a4-sheet header,
+  .english-a4-sheet section {
     background: #ffffff !important;
     background-image: none !important;
   }
   [data-worksheet-surface="true"] header,
-  .reading-a4-sheet header {
+  .reading-a4-sheet header,
+  .english-a4-sheet header {
     border-color: #1e293b !important;
   }
   [data-worksheet-surface="true"] [data-section-id],
-  .reading-a4-sheet section {
+  .reading-a4-sheet section,
+  .english-a4-sheet section {
     border-color: #334155 !important;
   }
   [data-worksheet-surface="true"] [data-section-id] > div:first-child {
@@ -135,7 +140,8 @@ const CAPTURE_PRINT_PARITY_CSS = `
   display: none !important;
 }
 .a4-sheet,
-.reading-a4-sheet {
+.reading-a4-sheet,
+.english-a4-sheet {
   width: 718px !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -284,6 +290,9 @@ async function mountPrintIframe({
   const fontCss = `
 html, body, .a4-sheet, .reading-a4-sheet, [data-worksheet-surface="true"], .font-serif {
   font-family: ${fontStack} !important;
+}
+.english-a4-sheet {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 `;
 
