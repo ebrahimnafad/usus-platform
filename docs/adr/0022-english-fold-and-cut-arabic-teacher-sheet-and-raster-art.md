@@ -1,0 +1,5 @@
+# 2-up A6 fold-and-cut printing, Arabic Teacher Sheet guidance, and raster card artwork
+
+Extending ADR-0021, Teaching Cards default to a single-sided **2-up A6 fold-and-cut** A4 layout (front and back side by side per row with a center fold line and horizontal cut line), while retaining 4-up A6 duplex as a secondary option. Single-sided fold-and-cut eliminates duplex printer alignment drift on home/school printers and doubles card stiffness when folded and laminated, trading half the paper density (2 cards per A4 sheet instead of 4) for reliable physical assembly.
+
+The `Teacher Sheet` presents pedagogical guidance (`tpr_and_props`, `teaching_notes`, `common_mistakes`) in clear Arabic while keeping target English models and American IPA in English, preserving the 100% English-only rule strictly on the physical `Teaching Card` (front and back). Card fronts also support static `3:4` WebP artwork at `public/images/english/<card_id>.webp` generated from a standardized `image_prompt` field (copyable from the card UI), with inline SVG scenes retained as a fallback when no raster asset exists.

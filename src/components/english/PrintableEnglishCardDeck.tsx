@@ -138,3 +138,164 @@ export function PrintableEnglishCardDeck({
     </div>
   );
 }
+
+export interface FoldAndCutA6Page {
+  sheetNumber: number;
+  rows: [TeachingCard | null, TeachingCard | null];
+}
+
+/**
+ * Partition a unit's Teaching Cards into 2-up A4 single-sided fold-and-cut pages.
+ * Each row pairs one card's Front (left 105mm) and Back (right 105mm) so
+ * cutting horizontally and folding along the center spine aligns both faces.
+ */
+export function buildFoldAndCutA6Pages(
+  cards: readonly TeachingCard[]
+): FoldAndCutA6Page[] {
+  const pages: FoldAndCutA6Page[] = [];
+
+  for (let i = 0; i < cards.length; i += 2) {
+    const sheetNumber = Math.floor(i / 2) + 1;
+    pages.push({
+      sheetNumber,
+      rows: [cards[i] ?? null, cards[i + 1] ?? null],
+    });
+  }
+
+  return pages;
+}
+
+/**
+ * Printable 2-up A6 single-sided fold-and-cut deck for a Spoken English unit (ADR-0022).
+ * Renders 2 A6 cards per A4 portrait sheet (210mm × 296mm): Front on the left,
+ * Back on the right, with 4.5mm safe gutters, center fold (⋮) and cut (✂) guides.
+ */
+export function PrintableEnglishFoldDeck({
+  unit,
+  qrOrigin,
+}: PrintableEnglishCardDeckProps): React.ReactElement {
+  const pages = buildFoldAndCutA6Pages(unit.cards);
+
+  return (
+    <div
+      dir="ltr"
+      lang="en"
+      data-english-fold-deck={unit.unit_id}
+      className="english-a6-fold-deck bg-white text-slate-900"
+    >
+      <style>{`
+        @page english-a6-fold {
+          size: A4 portrait;
+          margin: 0;
+        }
+        .english-a6-fold-sheet {
+          page: english-a6-fold;
+          position: relative;
+          width: 210mm;
+          height: 296mm;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          margin: 0 auto;
+          background: #ffffff;
+        }
+        .english-a6-fold-row {
+          position: relative;
+          width: 210mm;
+          height: 148mm;
+          box-sizing: border-box;
+          display: grid;
+          grid-template-columns: 105mm 105mm;
+        }
+        .english-a6-fold-cell {
+          width: 105mm;
+          height: 148mm;
+          box-sizing: border-box;
+          padding: 4.5mm;
+          overflow: hidden;
+        }
+        .english-a6-fold-cell > [data-card-face] {
+          height: 100%;
+          width: 100%;
+          aspect-ratio: auto;
+        }
+        .english-a6-fold-spine {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 105mm;
+          width: 0;
+          border-left: 0.3mm dashed #94a3b8;
+          pointer-events: none;
+        }
+        .english-a6-cut-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 148mm;
+          height: 0;
+          border-top: 0.3mm dashed #94a3b8;
+          pointer-events: none;
+        }
+      `}</style>
+
+      {pages.map((page) => (
+        <section
+          key={page.sheetNumber}
+          data-fold-sheet={page.sheetNumber}
+          aria-label={`Fold Sheet ${page.sheetNumber}`}
+          className="print-unit-sheet english-a6-fold-sheet"
+        >
+          <div
+            data-fold-guide="true"
+            aria-hidden="true"
+            className="english-a6-fold-spine"
+          >
+            <span className="absolute top-1.5 -left-2 rounded bg-white px-0.5 text-[9px] font-bold text-slate-400">
+              &#8942;
+            </span>
+          </div>
+          <div
+            data-cut-guide="true"
+            aria-hidden="true"
+            className="english-a6-cut-line"
+          >
+            <span className="absolute -top-2.5 left-2 rounded bg-white px-0.5 text-[10px] text-slate-400">
+              &#9986;
+            </span>
+          </div>
+
+          {page.rows.map((card, rowIndex) => (
+            <div
+              key={`${page.sheetNumber}-row-${rowIndex}`}
+              data-fold-row={rowIndex}
+              data-card-id={card?.card_id ?? undefined}
+              className="english-a6-fold-row"
+            >
+              <div
+                data-fold-face="front"
+                className="english-a6-fold-cell"
+                style={{ width: "105mm", height: "148mm" }}
+              >
+                {card ? <TeachingCardFrontFace card={card} /> : null}
+              </div>
+              <div
+                data-fold-face="back"
+                className="english-a6-fold-cell"
+                style={{ width: "105mm", height: "148mm" }}
+              >
+                {card ? (
+                  <TeachingCardBackFace
+                    card={card}
+                    unitId={unit.unit_id}
+                    qrOrigin={qrOrigin}
+                  />
+                ) : null}
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}

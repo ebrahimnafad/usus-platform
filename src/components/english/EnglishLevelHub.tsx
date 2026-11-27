@@ -51,8 +51,8 @@ function UnitCardBrowser({ unit }: { unit: EnglishUnit }) {
         <div className="flex flex-wrap items-center gap-3">
           <EnglishTeacherSheetToolbar
             unit={unit}
-            defaultLayout="cards-4up-a6"
-            buttonLabelAr="Print 4-up A6 / PDF"
+            defaultLayout="cards-2up-fold"
+            buttonLabelAr="Print A6 Cards / PDF"
           />
           <Link
             href={`/english/unit/${unit.unit_id}/teacher-sheet`}

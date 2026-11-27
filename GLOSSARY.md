@@ -317,11 +317,11 @@ _Avoid_: Proof quote, citation, evidence line
 ### Spoken English Acquisition
 
 **Teaching Card**:
-A double-sided A6 printable card (4 cards per A4 print sheet), 100% in English, with a text-free illustration and card ID on the front and a compact English teaching prompt plus QR code on the back, used by a proficient teacher in oral interaction with pre-literacy children (ages 3–6).
+A double-sided A6 printable card (printed 2-up fold-and-cut by default or 4-up duplex on A4), 100% in English, with a text-free illustration and card ID on the front and a compact English teaching prompt plus QR code on the back, used by a proficient teacher in oral interaction with pre-literacy children (ages 3–6).
 _Avoid_: Flashcard, vocabulary card (as the umbrella term), worksheet
 
 **Teacher Sheet**:
-An A4 companion document (one per Unit, anchored per card) linked from a Teaching Card's QR code, containing proper American English pronunciation models, audio links, detailed teaching instructions, and pedagogical notes.
+An A4 companion document (one per Unit, anchored per card) linked from a Teaching Card's QR code, containing American English pronunciation models (IPA and audio links) alongside Arabic pedagogical instructions, TPR guidance, and common-mistake notes.
 _Avoid_: Teacher guide, lesson plan, answer key
 
 **Vocabulary Card**:

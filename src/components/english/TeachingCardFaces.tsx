@@ -7,12 +7,38 @@
  */
 import React from "react";
 import { CARD_TYPE_LABELS } from "@/curriculum/english-catalog";
-import type { TeachingCard } from "@/domain/english-types";
+import type { EnglishCardType, TeachingCard } from "@/domain/english-types";
 
 /** Which face of a teaching card is currently shown. */
 export type CardFaceSide = "front" | "back";
 import { buildEnglishTeacherSheetQrUrl, generateQrSvgPath } from "@/lib/qr";
 import { TeachingCardIllustration } from "@/components/english/TeachingCardIllustrations";
+
+const CARD_TYPE_STYLES: Record<
+  EnglishCardType,
+  { strip: string; badge: string }
+> = {
+  vocabulary: {
+    strip: "bg-amber-400",
+    badge: "bg-amber-100 text-amber-900",
+  },
+  action_concept: {
+    strip: "bg-sky-500",
+    badge: "bg-sky-100 text-sky-900",
+  },
+  grammar_pattern: {
+    strip: "bg-violet-500",
+    badge: "bg-violet-100 text-violet-900",
+  },
+  situation: {
+    strip: "bg-emerald-500",
+    badge: "bg-emerald-100 text-emerald-900",
+  },
+  conversation: {
+    strip: "bg-rose-500",
+    badge: "bg-rose-100 text-rose-900",
+  },
+};
 
 export function TeachingCardFrontFace({
   card,
@@ -58,6 +84,7 @@ export function TeachingCardBackFace({
         })
       : card.back.qr_target);
   const qr = generateQrSvgPath(qrValue);
+  const typeStyle = CARD_TYPE_STYLES[card.card_type];
 
   return (
     <div
@@ -65,14 +92,22 @@ export function TeachingCardBackFace({
       lang="en"
       data-card-face="back"
       data-card-id={card.card_id}
-      className="flex aspect-[105/148] w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-xs"
+      className="relative flex aspect-[105/148] w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 pt-4 text-left shadow-xs"
     >
+      <div
+        data-card-type-accent={card.card_type}
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-1.5 ${typeStyle.strip}`}
+      />
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
           <span className="font-mono text-[11px] font-bold text-slate-700">
             {card.card_id}
           </span>
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+          <span
+            data-card-type-badge={typeStyle.badge}
+            className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${typeStyle.badge}`}
+          >
             {CARD_TYPE_LABELS[card.card_type]}
           </span>
         </div>
