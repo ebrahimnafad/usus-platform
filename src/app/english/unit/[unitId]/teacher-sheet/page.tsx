@@ -7,6 +7,8 @@ import { ArrowRightIcon } from "@/components/studio/icons";
 import { ENGLISH_UNITS, getEnglishUnit } from "@/curriculum/english-catalog";
 import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEnglishTeacherSheet";
 import { EnglishTeacherSheetToolbar } from "@/components/english/EnglishTeacherSheetToolbar";
+import { EnglishTeacherAudioPlayer } from "@/components/english/EnglishTeacherAudioPlayer";
+import { resolveEnglishAudioUrl } from "@/lib/english-audio";
 
 interface PageProps {
   params: Promise<{ unitId: string }>;
@@ -89,7 +91,17 @@ export default async function EnglishTeacherSheetPage({
 
       {/* ── Printable A4 Teacher Sheet ── */}
       <main className="px-3 pt-6 sm:px-6 print:p-0">
-        <PrintableEnglishTeacherSheet unit={unit} />
+        <PrintableEnglishTeacherSheet
+          unit={unit}
+          renderCardAudio={(card) => (
+            <EnglishTeacherAudioPlayer
+              cardId={card.card_id}
+              audioRef={card.teacher_sheet.audio_ref}
+              audioSrc={resolveEnglishAudioUrl(card.teacher_sheet.audio_ref)}
+              mainDialogue={card.back.main_dialogue}
+            />
+          )}
+        />
       </main>
     </div>
   );

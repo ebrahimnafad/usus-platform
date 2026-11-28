@@ -5,10 +5,19 @@ import {
   getAcquisitionLevel,
   resolveCardTaxonomyLinks,
 } from "@/curriculum/english-catalog";
-import type { EnglishUnit, TaxonomyItem } from "@/domain/english-types";
+import type {
+  EnglishUnit,
+  TaxonomyItem,
+  TeachingCard,
+} from "@/domain/english-types";
 
 export interface PrintableEnglishTeacherSheetProps {
   unit: EnglishUnit;
+  /**
+   * Optional interactive audio player renderer injected by the page route so
+   * PrintableEnglishTeacherSheet stays Server-only for /api/english-print-html.
+   */
+  renderCardAudio?: (card: TeachingCard) => React.ReactNode;
 }
 
 const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
@@ -67,6 +76,7 @@ const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
  */
 export function PrintableEnglishTeacherSheet({
   unit,
+  renderCardAudio,
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
   const level = getAcquisitionLevel(unit.level);
 
@@ -267,6 +277,8 @@ export function PrintableEnglishTeacherSheet({
                   </code>
                 </div>
               </div>
+
+              {renderCardAudio?.(card)}
 
               <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
                 <div className="rounded-lg bg-amber-50/70 px-3 py-2">
