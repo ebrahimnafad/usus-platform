@@ -280,7 +280,7 @@ async function mountPrintIframe({
   iframe.style.border = "0";
 
   const headStyles = collectHeadStylesHtml();
-  const printFontsLink = `<link rel="stylesheet" href="${printFontsConfig.stylesheetHref}" />`;
+  const printFontsLink = `<link rel="stylesheet" crossorigin="anonymous" href="${printFontsConfig.stylesheetHref}" />`;
   const baseHref =
     typeof window !== "undefined" && window.location?.href
       ? `<base href="${window.location.href.replace(/"/g, "&quot;")}" />`
@@ -431,6 +431,45 @@ export async function printHtmlInIframe(
 }
 
 /**
+ * Captures an element to a canvas via `html-to-image`, retrying with
+ * `skipFonts: true` if a cross-origin stylesheet triggers a `SecurityError`
+ * when reading `CSSStyleSheet.cssRules`.
+ */
+export async function captureTargetCanvas(
+  toCanvasFn: (
+    node: HTMLElement,
+    options?: {
+      pixelRatio?: number;
+      backgroundColor?: string;
+      skipFonts?: boolean;
+    }
+  ) => Promise<HTMLCanvasElement>,
+  target: HTMLElement,
+  pixelRatio: number
+): Promise<HTMLCanvasElement> {
+  try {
+    return await toCanvasFn(target, {
+      pixelRatio,
+      backgroundColor: "#ffffff",
+    });
+  } catch (error) {
+    const isCssRulesSecurityError =
+      error instanceof Error &&
+      (error.name === "SecurityError" ||
+        error.message.includes("cssRules") ||
+        error.message.includes("CSSStyleSheet"));
+    if (!isCssRulesSecurityError) {
+      throw error;
+    }
+    return await toCanvasFn(target, {
+      pixelRatio,
+      backgroundColor: "#ffffff",
+      skipFonts: true,
+    });
+  }
+}
+
+/**
  * Render printable A4 HTML client-side into a real PDF `File` object so the
  * Share button can attach an actual `.pdf` via the Web Share API (`files`).
  */
@@ -490,10 +529,7 @@ export async function renderHtmlToPdfFile(
         };
       });
 
-      const canvas = await toCanvas(target, {
-        pixelRatio,
-        backgroundColor: "#ffffff",
-      });
+      const canvas = await captureTargetCanvas(toCanvas, target, pixelRatio);
 
       const maxSliceHeightPx = Math.round(canvas.width * contentRatio);
       const slices = computeSmartPageSlices(

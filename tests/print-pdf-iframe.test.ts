@@ -245,3 +245,31 @@ describe("computeSmartPageSlices — break-inside avoidance", () => {
     ]);
   });
 });
+
+describe("captureTargetCanvas — cross-origin stylesheet SecurityError fallback", () => {
+  it("retries with skipFonts: true when toCanvas throws a cssRules SecurityError", async () => {
+    const { captureTargetCanvas } = await import("@/lib/print-html-iframe");
+    const fakeCanvas = {} as HTMLCanvasElement;
+    const fakeTarget = {} as HTMLElement;
+    const calls: Array<{ skipFonts?: boolean }> = [];
+
+    const mockToCanvas = async (
+      _node: HTMLElement,
+      options?: { skipFonts?: boolean }
+    ) => {
+      calls.push({ skipFonts: options?.skipFonts });
+      if (!options?.skipFonts) {
+        const err = new Error(
+          "Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules"
+        );
+        err.name = "SecurityError";
+        throw err;
+      }
+      return fakeCanvas;
+    };
+
+    const result = await captureTargetCanvas(mockToCanvas, fakeTarget, 2);
+    expect(result).toBe(fakeCanvas);
+    expect(calls).toEqual([{ skipFonts: undefined }, { skipFonts: true }]);
+  });
+});
