@@ -289,10 +289,9 @@ async function mountPrintIframe({
   const captureCss = visibleForCapture ? CAPTURE_PRINT_PARITY_CSS : "";
   const fontStack = resolvePrintFontStack(fontFamily);
   const fontCss = `
-html, body, .a4-sheet, .reading-a4-sheet, [data-worksheet-surface="true"], .font-serif {
+html, body, .a4-sheet, .reading-a4-sheet, .english-a4-sheet, [data-worksheet-surface="true"], .font-serif {
   font-family: ${fontStack} !important;
 }
-.english-a4-sheet,
 .english-a6-duplex-sheet {
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
 }

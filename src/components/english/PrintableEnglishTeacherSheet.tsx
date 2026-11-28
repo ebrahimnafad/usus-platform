@@ -10,6 +10,8 @@ import type {
   TaxonomyItem,
   TeachingCard,
 } from "@/domain/english-types";
+import { BidiText, LtrIsolate } from "@/components/english/bidi-text";
+import { formatEasternNumber } from "@/lib/numerals";
 
 export interface PrintableEnglishTeacherSheetProps {
   unit: EnglishUnit;
@@ -20,6 +22,43 @@ export interface PrintableEnglishTeacherSheetProps {
   renderCardAudio?: (card: TeachingCard) => React.ReactNode;
 }
 
+const PAGE_1_CARD_LIMIT = 2;
+const SUBSEQUENT_PAGE_CARD_LIMIT = 4;
+
+interface TeacherSheetPage {
+  pageNumber: number;
+  cards: ReadonlyArray<{ card: TeachingCard; cardNumber: number }>;
+}
+
+function paginateTeacherSheetCards(
+  cards: readonly TeachingCard[]
+): TeacherSheetPage[] {
+  const indexed = cards.map((card, idx) => ({ card, cardNumber: idx + 1 }));
+  const pages: TeacherSheetPage[] = [
+    {
+      pageNumber: 1,
+      cards: indexed.slice(0, PAGE_1_CARD_LIMIT),
+    },
+  ];
+
+  for (
+    let i = PAGE_1_CARD_LIMIT;
+    i < indexed.length;
+    i += SUBSEQUENT_PAGE_CARD_LIMIT
+  ) {
+    pages.push({
+      pageNumber: pages.length + 1,
+      cards: indexed.slice(i, i + SUBSEQUENT_PAGE_CARD_LIMIT),
+    });
+  }
+
+  return pages;
+}
+
+function formatPageCounter(pageNumber: number, totalPages: number): string {
+  return `صفحة ${formatEasternNumber(pageNumber)} من ${formatEasternNumber(totalPages)}`;
+}
+
 const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
   key: "tpr_and_props" | "teaching_notes" | "common_mistakes";
   label: string;
@@ -28,21 +67,21 @@ const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
 }> = [
   {
     key: "tpr_and_props",
-    label: "TPR & Props · الحركة والوسائل",
-    boxClass: "bg-sky-50/70",
-    labelClass: "text-sky-800",
+    label: "الحركة والوسائل · TPR & Props",
+    boxClass: "border border-[#E6DFC8] bg-[#F7F3E3]",
+    labelClass: "text-[#8A5A19]",
   },
   {
     key: "teaching_notes",
-    label: "Teaching Notes · ملاحظات التدريس",
-    boxClass: "bg-emerald-50/70",
-    labelClass: "text-emerald-800",
+    label: "كيف تُقدّمينها؟ · Teaching Notes",
+    boxClass: "border border-[#D7E3D4] bg-[#F2F7F0]",
+    labelClass: "text-[#2E6240]",
   },
   {
     key: "common_mistakes",
-    label: "Common Mistakes · أخطاء شائعة",
-    boxClass: "bg-rose-50/70",
-    labelClass: "text-rose-800",
+    label: "تجنّبي · Common Mistakes",
+    boxClass: "border border-[#EBD5D2] bg-[#FDF3F2]",
+    labelClass: "text-[#9B3B35]",
   },
 ];
 
@@ -54,303 +93,390 @@ const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
   {
     key: "prerequisites",
     label: "Prerequisites",
-    pillClass: "border-slate-200 bg-slate-100 text-slate-800",
+    pillClass: "border-[#DDD6C1] bg-[#F5F1E4] text-[#24292F]",
   },
   {
     key: "linked_structures",
     label: "Linked Structures",
-    pillClass: "border-amber-200 bg-amber-50 text-amber-900",
+    pillClass: "border-[#E6CFA3] bg-[#FCF5E5] text-[#7A4E14]",
   },
   {
     key: "expands_to",
     label: "Expands To",
-    pillClass: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    pillClass: "border-[#C8DFC8] bg-[#EEF6EE] text-[#265836]",
   },
 ];
 
 /**
- * Printable A4 Teacher Sheet for a Spoken English unit (ADR-0021).
- * Renders all unit cards in sequence under `#<card-id>` anchors with
- * American English IPA, audio references, TPR/props, teaching notes,
- * and common mistakes.
+ * Printable A4 Teacher Sheet (`دليل المعلمة`) for a Spoken English unit.
+ * Renders an RTL-first (`dir="rtl" lang="ar"`), warm-paper (`#FFFDF6`) A4
+ * multi-page layout with automatic bidi isolation and dynamic pagination:
+ * Page 1 holds the Unit Dashboard + up to 2 cards; subsequent pages hold up to
+ * 4 cards each with running headers/footers and `break-inside: avoid`.
  */
 export function PrintableEnglishTeacherSheet({
   unit,
   renderCardAudio,
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
   const level = getAcquisitionLevel(unit.level);
+  const pages = paginateTeacherSheetCards(unit.cards);
+  const totalPages = pages.length;
 
   return (
-    <article
-      dir="ltr"
-      lang="en"
+    <div
+      dir="rtl"
+      lang="ar"
       data-english-teacher-sheet={unit.unit_id}
-      className="a4-sheet english-a4-sheet mx-auto box-border bg-white px-7 py-6 text-left text-slate-900 shadow-sm print:px-0 print:py-0 print:shadow-none"
-      style={{ width: "210mm" }}
+      className="space-y-6 text-[#24292F] print:space-y-0"
     >
       <style>{`
         @page english-teacher-sheet {
           size: A4 portrait;
-          margin: 12mm 12mm 14mm 12mm;
+          margin: 10mm 11mm 12mm 11mm;
+        }
+        @media print {
+          .print-unit-sheet + .print-unit-sheet {
+            break-before: page;
+            page-break-before: always;
+          }
         }
       `}</style>
 
-      {/* ── Sheet Header ── */}
-      <header className="mb-5 border-b-2 border-amber-500 pb-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-              <span className="rounded-full bg-amber-500 px-2.5 py-0.5 font-mono text-white">
-                {unit.unit_id}
-              </span>
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-950">
-                {unit.level} · {level?.name ?? unit.level}
-              </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
-                Teacher Sheet · {unit.teacher_sheet_size}
-              </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
-                {MASTER_TAXONOMY.dialect}
-              </span>
-            </div>
-            <h1 className="text-2xl font-black tracking-tight text-slate-950">
-              {unit.title} — Teacher Sheet
-            </h1>
-            <p className="mt-0.5 text-xs font-medium text-slate-600">
-              QR-linked pronunciation, audio references, TPR &amp; prop setup,
-              and pedagogical notes for all {unit.cards.length} Teaching Cards.
-            </p>
-          </div>
+      {pages.map((page) => {
+        const isFirstPage = page.pageNumber === 1;
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-right">
-            <div className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">
-              Ages {MASTER_TAXONOMY.age_band}
-            </div>
-            <div className="text-sm font-black text-amber-700">
-              {unit.cards.length} Cards
-            </div>
-          </div>
-        </div>
-
-        {/* Quick-jump anchor index */}
-        <nav
-          aria-label="Card anchors"
-          className="no-print mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-2.5"
-        >
-          {unit.cards.map((card) => (
-            <a
-              key={card.card_id}
-              href={`#${card.card_id}`}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 transition hover:border-amber-400 hover:bg-amber-50 hover:text-amber-900"
-            >
-              #{card.card_id}
-            </a>
-          ))}
-        </nav>
-      </header>
-
-      {/* ── Unit Pacing & Spiral Review ── */}
-      {unit.pacing && unit.pacing.length > 0 && (
-        <section
-          data-unit-pacing="true"
-          aria-labelledby="unit-pacing-heading"
-          className="mb-5 break-inside-avoid rounded-xl border border-amber-200 bg-amber-50/40 p-3.5"
-        >
-          <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-amber-200/70 pb-2">
-            <h2
-              id="unit-pacing-heading"
-              className="text-sm font-black tracking-tight text-slate-900"
-            >
-              Unit Pacing &amp; Spiral Review
-            </h2>
-            <span
-              dir="rtl"
-              lang="ar"
-              className="text-xs font-bold text-amber-900"
-            >
-              توزيع جلسات الوحدة والمراجعة الحلزونية ({unit.pacing.length}{" "}
-              جلسات)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {unit.pacing.map((session) => (
-              <div
-                key={session.session}
-                className="rounded-lg border border-amber-200/80 bg-white p-2.5 text-xs"
-              >
-                <div className="mb-1 flex items-center justify-between gap-2">
-                  <span className="rounded bg-amber-500 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-white">
-                    S{session.session}
-                  </span>
-                  <span
-                    dir="rtl"
-                    lang="ar"
-                    className="font-bold text-slate-900"
-                  >
-                    {session.title_ar}
-                  </span>
-                </div>
-                <div className="mb-1.5 text-[11px] font-semibold text-slate-500">
-                  {session.title}
-                </div>
-                <div className="mb-1 flex flex-wrap items-center gap-1">
-                  <span className="text-[10px] font-extrabold text-slate-600 uppercase">
-                    New:
-                  </span>
-                  {session.new_card_ids.map((id) => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-amber-600"
-                    >
-                      {id}
-                    </a>
-                  ))}
-                </div>
-                <div className="mb-1.5 flex flex-wrap items-center gap-1">
-                  <span className="text-[10px] font-extrabold text-amber-800 uppercase">
-                    Review:
-                  </span>
-                  {session.review_card_ids.length > 0 ? (
-                    session.review_card_ids.map((id) => (
-                      <a
-                        key={id}
-                        href={`#${id}`}
-                        className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-900 hover:bg-amber-100"
-                      >
-                        {id}
-                      </a>
-                    ))
-                  ) : (
-                    <span className="text-[10px] text-slate-400">—</span>
-                  )}
-                </div>
-                <p
-                  dir="rtl"
-                  lang="ar"
-                  className="text-right text-[11px] leading-snug text-slate-700"
-                >
-                  {session.focus_ar}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ── Anchored Card Sections ── */}
-      <div className="space-y-3.5">
-        {unit.cards.map((card, index) => {
-          const taxonomyLinks = resolveCardTaxonomyLinks(card);
-          const hasTaxonomyLinks = TAXONOMY_LINK_GROUPS.some(
-            (group) => taxonomyLinks[group.key].length > 0
-          );
-
-          return (
-            <section
-              key={card.card_id}
-              id={card.card_id}
-              data-teacher-card-id={card.card_id}
-              aria-labelledby={`heading-${card.card_id}`}
-              className="break-inside-avoid scroll-mt-20 rounded-xl border border-slate-200 bg-white p-3.5"
-            >
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs font-extrabold text-white">
-                    {String(index + 1).padStart(2, "0")} · {card.card_id}
-                  </span>
-                  <h2
-                    id={`heading-${card.card_id}`}
-                    className="text-sm font-black text-slate-900"
-                  >
-                    {card.back.target_vocabulary.join(" · ")}
-                  </h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-950">
-                    {CARD_TYPE_LABELS[card.card_type]}
-                  </span>
-                  <code className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
-                    {card.teacher_sheet.audio_ref}
-                  </code>
-                </div>
-              </div>
-
-              {renderCardAudio?.(card)}
-
-              <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
-                <div className="rounded-lg bg-amber-50/70 px-3 py-2">
-                  <div className="text-[10px] font-extrabold tracking-wide text-amber-800 uppercase">
-                    American English IPA
-                  </div>
-                  <div
-                    dir="ltr"
-                    lang="en"
-                    className="mt-0.5 font-mono text-sm font-bold text-slate-900"
-                  >
-                    {card.teacher_sheet.ipa_american}
-                  </div>
-                </div>
-
-                {PEDAGOGICAL_FIELD_GROUPS.map((field) => (
-                  <div
-                    key={field.key}
-                    className={`rounded-lg px-3 py-2 ${field.boxClass}`}
-                  >
-                    <div
-                      className={`text-[10px] font-extrabold tracking-wide uppercase ${field.labelClass}`}
-                    >
-                      {field.label}
-                    </div>
-                    <div
-                      dir="rtl"
-                      lang="ar"
-                      className="mt-0.5 text-right font-medium text-slate-800"
-                    >
-                      {card.teacher_sheet[field.key]}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {hasTaxonomyLinks && (
-                <div
-                  data-card-taxonomy-links={card.card_id}
-                  className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2 text-[11px]"
-                >
-                  {TAXONOMY_LINK_GROUPS.map((group) => {
-                    const items: TaxonomyItem[] = taxonomyLinks[group.key];
-                    if (items.length === 0) return null;
-                    return (
-                      <div
-                        key={group.key}
-                        className="flex flex-wrap items-center gap-1"
-                      >
-                        <span className="font-extrabold text-slate-500">
-                          {group.label}:
-                        </span>
-                        {items.map((item) => (
+        return (
+          <article
+            key={page.pageNumber}
+            dir="rtl"
+            lang="ar"
+            data-teacher-sheet-page={page.pageNumber}
+            className="print-unit-sheet a4-sheet english-a4-sheet mx-auto box-border flex flex-col justify-between border border-[#E5DEC9] bg-[#FFFDF6] px-7 py-6 text-right text-[#24292F] shadow-sm print:border-0 print:px-0 print:py-0 print:shadow-none"
+            style={{
+              width: "210mm",
+              minHeight: "297mm",
+              backgroundColor: "#FFFDF6",
+              color: "#24292F",
+            }}
+          >
+            <div>
+              {isFirstPage ? (
+                <>
+                  {/* ── Page 1 Sheet Header ── */}
+                  <header className="mb-4 border-b-2 border-[#B4782C] pb-3.5">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-extrabold">
                           <span
-                            key={item.id}
-                            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-medium ${group.pillClass}`}
+                            dir="ltr"
+                            className="rounded-full bg-[#B4782C] px-2.5 py-0.5 font-mono text-white"
                           >
-                            <span>{item.label}</span>
-                            <code className="font-mono text-[10px] opacity-75">
-                              {item.id}
-                            </code>
+                            {unit.unit_id}
                           </span>
+                          <span className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2.5 py-0.5 text-[#7A4E14]">
+                            <BidiText
+                              text={`${unit.level} · ${level?.name ?? unit.level}`}
+                            />
+                          </span>
+                          <span className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2.5 py-0.5 text-[#4B525A]">
+                            دليل المعلمة ·{" "}
+                            <BidiText text={unit.teacher_sheet_size} />
+                          </span>
+                          <span className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2.5 py-0.5 text-[#4B525A]">
+                            <BidiText text={MASTER_TAXONOMY.dialect} />
+                          </span>
+                        </div>
+                        <h1 className="text-xl font-black tracking-tight text-[#24292F]">
+                          دليل المعلمة — <LtrIsolate>{unit.title}</LtrIsolate>
+                        </h1>
+                        <p className="mt-0.5 text-xs font-medium text-[#57606A]">
+                          النطق الصوتي، التوجيهات الحركية، وملاحظات التقديم
+                          لجميع البطاقات (
+                          {formatEasternNumber(unit.cards.length)} بطاقة).
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-[#DDD6C1] bg-[#F7F3E7] px-3 py-1.5 text-center">
+                        <div className="text-[10px] font-bold tracking-wide text-[#6E7781]">
+                          الأعمار{" "}
+                          <LtrIsolate>{MASTER_TAXONOMY.age_band}</LtrIsolate>
+                        </div>
+                        <div className="text-sm font-black text-[#9A6018]">
+                          {formatEasternNumber(unit.cards.length)} بطاقة
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Quick-jump anchor index */}
+                    <nav
+                      aria-label="فهرس البطاقات"
+                      className="no-print mt-3 flex flex-wrap gap-1.5 border-t border-[#E8E1CC] pt-2.5"
+                    >
+                      {unit.cards.map((card) => (
+                        <a
+                          key={card.card_id}
+                          href={`#${card.card_id}`}
+                          dir="ltr"
+                          className="rounded-md border border-[#DDD6C1] bg-[#F9F6EC] px-2 py-0.5 font-mono text-[11px] font-bold text-[#24292F] transition hover:border-[#B4782C] hover:bg-[#FBF2DF] hover:text-[#7A4E14]"
+                        >
+                          #{card.card_id}
+                        </a>
+                      ))}
+                    </nav>
+                  </header>
+
+                  {/* ── Unit Pacing & Spiral Review ── */}
+                  {unit.pacing && unit.pacing.length > 0 && (
+                    <section
+                      data-unit-pacing="true"
+                      aria-labelledby="unit-pacing-heading"
+                      className="mb-4 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-3"
+                    >
+                      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-1.5">
+                        <h2
+                          id="unit-pacing-heading"
+                          className="text-sm font-black tracking-tight text-[#24292F]"
+                        >
+                          توزيع جلسات الوحدة والمراجعة الحلزونية (
+                          {formatEasternNumber(unit.pacing.length)} جلسات)
+                        </h2>
+                        <span
+                          dir="ltr"
+                          lang="en"
+                          className="text-[11px] font-bold text-[#7A4E14]"
+                        >
+                          Unit Pacing &amp; Spiral Review
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                        {unit.pacing.map((session) => (
+                          <div
+                            key={session.session}
+                            className="rounded-lg border border-[#E5DEC9] bg-[#FFFDF6] p-2 text-xs"
+                          >
+                            <div className="mb-1 flex items-center justify-between gap-2">
+                              <span className="font-bold text-[#24292F]">
+                                <BidiText text={session.title_ar} />
+                              </span>
+                              <span
+                                dir="ltr"
+                                className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-white"
+                              >
+                                S{session.session}
+                              </span>
+                            </div>
+                            <div
+                              dir="ltr"
+                              className="mb-1.5 text-left text-[11px] font-semibold text-[#6E7781]"
+                            >
+                              {session.title}
+                            </div>
+                            <div className="mb-1 flex flex-wrap items-center gap-1">
+                              <span className="text-[10px] font-extrabold text-[#57606A]">
+                                جديد:
+                              </span>
+                              {session.new_card_ids.map((id) => (
+                                <a
+                                  key={id}
+                                  href={`#${id}`}
+                                  dir="ltr"
+                                  className="rounded bg-[#24292F] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-[#B4782C]"
+                                >
+                                  {id}
+                                </a>
+                              ))}
+                            </div>
+                            <div className="mb-1.5 flex flex-wrap items-center gap-1">
+                              <span className="text-[10px] font-extrabold text-[#8A5A19]">
+                                مراجعة:
+                              </span>
+                              {session.review_card_ids.length > 0 ? (
+                                session.review_card_ids.map((id) => (
+                                  <a
+                                    key={id}
+                                    href={`#${id}`}
+                                    dir="ltr"
+                                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#7A4E14] hover:bg-[#F5E6C4]"
+                                  >
+                                    {id}
+                                  </a>
+                                ))
+                              ) : (
+                                <span className="text-[10px] text-[#8C959F]">
+                                  —
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-right text-[11px] leading-snug text-[#4B525A]">
+                              <BidiText text={session.focus_ar} />
+                            </p>
+                          </div>
                         ))}
                       </div>
-                    );
-                  })}
-                </div>
+                    </section>
+                  )}
+                </>
+              ) : (
+                /* ── Pages 2+ Running Header ── */
+                <header
+                  data-teacher-sheet-running-header="true"
+                  className="mb-3.5 flex items-center justify-between border-b border-[#DDD6C1] pb-2 text-xs text-[#57606A]"
+                >
+                  <div className="flex items-center gap-2 font-bold text-[#24292F]">
+                    <span
+                      dir="ltr"
+                      className="rounded bg-[#B4782C] px-2 py-0.5 font-mono text-[11px] font-extrabold text-white"
+                    >
+                      {unit.unit_id}
+                    </span>
+                    <span>دليل المعلمة</span>
+                    <span className="text-[#8C959F]">·</span>
+                    <LtrIsolate>{unit.title}</LtrIsolate>
+                  </div>
+                  <div className="font-semibold">
+                    {formatPageCounter(page.pageNumber, totalPages)}
+                  </div>
+                </header>
               )}
-            </section>
-          );
-        })}
-      </div>
-    </article>
+
+              {/* ── Cards on this A4 Page ── */}
+              <div className="space-y-3">
+                {page.cards.map(({ card, cardNumber }) => {
+                  const taxonomyLinks = resolveCardTaxonomyLinks(card);
+                  const hasTaxonomyLinks = TAXONOMY_LINK_GROUPS.some(
+                    (group) => taxonomyLinks[group.key].length > 0
+                  );
+
+                  return (
+                    <section
+                      key={card.card_id}
+                      id={card.card_id}
+                      data-teacher-card-id={card.card_id}
+                      aria-labelledby={`heading-${card.card_id}`}
+                      className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] p-3"
+                    >
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#EEE8D6] pb-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            dir="ltr"
+                            className="rounded-md bg-[#24292F] px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                          >
+                            {String(cardNumber).padStart(2, "0")} ·{" "}
+                            {card.card_id}
+                          </span>
+                          <h2
+                            id={`heading-${card.card_id}`}
+                            dir="ltr"
+                            className="text-sm font-black text-[#24292F]"
+                          >
+                            {card.back.target_vocabulary.join(" · ")}
+                          </h2>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            dir="ltr"
+                            className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7A4E14]"
+                          >
+                            {CARD_TYPE_LABELS[card.card_type]}
+                          </span>
+                          <code
+                            dir="ltr"
+                            className="rounded border border-[#DDD6C1] bg-[#F5F1E4] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#4B525A]"
+                          >
+                            {card.teacher_sheet.audio_ref}
+                          </code>
+                        </div>
+                      </div>
+
+                      {renderCardAudio?.(card)}
+
+                      <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
+                        <div className="rounded-lg border border-[#E5D3B3] bg-[#FBF6E8] px-3 py-2">
+                          <div className="text-[10px] font-extrabold tracking-wide text-[#8A5A19]">
+                            النطق الأمريكي ·{" "}
+                            <LtrIsolate>American English IPA</LtrIsolate>
+                          </div>
+                          <div
+                            dir="ltr"
+                            lang="en"
+                            className="mt-0.5 text-left font-mono text-sm font-bold text-[#24292F]"
+                          >
+                            {card.teacher_sheet.ipa_american}
+                          </div>
+                        </div>
+
+                        {PEDAGOGICAL_FIELD_GROUPS.map((field) => (
+                          <div
+                            key={field.key}
+                            className={`rounded-lg px-3 py-2 ${field.boxClass}`}
+                          >
+                            <div
+                              className={`text-[10px] font-extrabold tracking-wide ${field.labelClass}`}
+                            >
+                              {field.label}
+                            </div>
+                            <div className="mt-0.5 text-right font-medium text-[#24292F]">
+                              <BidiText text={card.teacher_sheet[field.key]} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {hasTaxonomyLinks && (
+                        <div
+                          data-card-taxonomy-links={card.card_id}
+                          dir="ltr"
+                          className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#EEE8D6] pt-2 text-[11px]"
+                        >
+                          {TAXONOMY_LINK_GROUPS.map((group) => {
+                            const items: TaxonomyItem[] =
+                              taxonomyLinks[group.key];
+                            if (items.length === 0) return null;
+                            return (
+                              <div
+                                key={group.key}
+                                className="flex flex-wrap items-center gap-1"
+                              >
+                                <span className="font-extrabold text-[#57606A]">
+                                  {group.label}:
+                                </span>
+                                {items.map((item) => (
+                                  <span
+                                    key={item.id}
+                                    className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-medium ${group.pillClass}`}
+                                  >
+                                    <span>{item.label}</span>
+                                    <code className="font-mono text-[10px] opacity-75">
+                                      {item.id}
+                                    </code>
+                                  </span>
+                                ))}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ── Running Footer ── */}
+            <footer
+              data-teacher-sheet-running-footer="true"
+              className="mt-3 flex items-center justify-between border-t border-[#E5DEC9] pt-2 text-[11px] font-medium text-[#6E7781]"
+            >
+              <span>
+                أُسُس · دليل المعلمة · <LtrIsolate>{unit.unit_id}</LtrIsolate>
+              </span>
+              <span>{formatPageCounter(page.pageNumber, totalPages)}</span>
+            </footer>
+          </article>
+        );
+      })}
+    </div>
   );
 }

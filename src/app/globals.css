@@ -211,9 +211,11 @@
 
   .english-a4-sheet {
     page: english-teacher-sheet;
-    direction: ltr !important;
+    direction: rtl !important;
     width: 100% !important;
     min-height: auto !important;
+    background-color: #fffdf6 !important;
+    color: #24292f !important;
   }
 
   /* ── Reading domain: continuation mini-header ──────────────────────── */

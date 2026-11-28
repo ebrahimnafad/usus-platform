@@ -16,6 +16,10 @@ function decodeHtmlEntities(html: string): string {
     .replace(/&amp;/g, "&");
 }
 
+function stripHtmlTags(html: string): string {
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ""));
+}
+
 describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print/PDF", () => {
   describe("PrintableEnglishTeacherSheet", () => {
     it("renders all 12 Pilot Unit 1 cards in sequence with #<card-id> anchors, A4 margin rules, and full teacher_sheet metadata", () => {
@@ -46,10 +50,96 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
         expect(html).toContain(`data-teacher-card-id="${card.card_id}"`);
         expect(html).toContain(card.teacher_sheet.ipa_american);
         expect(html).toContain(card.teacher_sheet.audio_ref);
-        expect(html).toContain(card.teacher_sheet.tpr_and_props);
-        expect(html).toContain(card.teacher_sheet.teaching_notes);
-        expect(html).toContain(card.teacher_sheet.common_mistakes);
+
+        const plainText = stripHtmlTags(rawHtml);
+        expect(plainText).toContain(card.teacher_sheet.tpr_and_props);
+        expect(plainText).toContain(card.teacher_sheet.teaching_notes);
+        expect(plainText).toContain(card.teacher_sheet.common_mistakes);
       }
+    });
+
+    it("renders with RTL dir='rtl' lang='ar', warm-paper (#FFFDF6) A4 canvas, charcoal ink (#24292F), and bidi-isolated English/IPA runs", () => {
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+        })
+      );
+
+      expect(rawHtml).toMatch(
+        /data-english-teacher-sheet="L1-U1"[^>]*dir="rtl"|dir="rtl"[^>]*data-english-teacher-sheet="L1-U1"/
+      );
+      expect(rawHtml).toMatch(
+        /data-english-teacher-sheet="L1-U1"[^>]*lang="ar"|lang="ar"[^>]*data-english-teacher-sheet="L1-U1"/
+      );
+      expect(rawHtml.toUpperCase()).toContain("#FFFDF6");
+      expect(rawHtml.toUpperCase()).toContain("#24292F");
+
+      // Inline English & /IPA/ runs in Arabic guidance must be isolated in dir="ltr" spans
+      const decodedHtml = decodeHtmlEntities(rawHtml);
+      expect(decodedHtml).toMatch(
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>'an apple'<\/span>/
+      );
+      expect(decodedHtml).toMatch(
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\/ənˈæpəl\/<\/span>/
+      );
+      expect(decodedHtml).toMatch(
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\/t̬\/<\/span>/
+      );
+    });
+
+    it("paginates 12-card Pilot Unit 1 into 4 balanced A4 pages (01-02, 03-06, 07-10, 11-12) with running headers/footers and break-inside-avoid", () => {
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+        })
+      );
+
+      const pageMatches = [
+        ...rawHtml.matchAll(/data-teacher-sheet-page="(\d+)"/g),
+      ].map((m) => Number(m[1]));
+      expect(pageMatches).toEqual([1, 2, 3, 4]);
+
+      // Split by page markers to verify card distribution per page
+      const pageChunks = rawHtml
+        .split(/data-teacher-sheet-page="\d+"/)
+        .slice(1);
+      expect(pageChunks).toHaveLength(4);
+
+      const getCardIds = (chunk: string) =>
+        [...chunk.matchAll(/data-teacher-card-id="(L1-U1-\d+)"/g)].map(
+          (m) => m[1]
+        );
+
+      expect(getCardIds(pageChunks[0])).toEqual(["L1-U1-01", "L1-U1-02"]);
+      expect(getCardIds(pageChunks[1])).toEqual([
+        "L1-U1-03",
+        "L1-U1-04",
+        "L1-U1-05",
+        "L1-U1-06",
+      ]);
+      expect(getCardIds(pageChunks[2])).toEqual([
+        "L1-U1-07",
+        "L1-U1-08",
+        "L1-U1-09",
+        "L1-U1-10",
+      ]);
+      expect(getCardIds(pageChunks[3])).toEqual(["L1-U1-11", "L1-U1-12"]);
+
+      // Page 1 has pacing; Pages 2-4 have running headers; all cards have break-inside-avoid and no overflow-hidden clipping
+      expect(pageChunks[0]).toContain('data-unit-pacing="true"');
+      expect(pageChunks[1]).toContain(
+        'data-teacher-sheet-running-header="true"'
+      );
+      expect(pageChunks[2]).toContain(
+        'data-teacher-sheet-running-header="true"'
+      );
+      expect(pageChunks[3]).toContain(
+        'data-teacher-sheet-running-header="true"'
+      );
+      expect(rawHtml).toContain("break-inside-avoid");
+      expect(rawHtml).not.toMatch(
+        /data-teacher-card-id="[^"]+"[^>]*overflow-hidden/
+      );
     });
   });
 
@@ -84,6 +174,10 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(data.title).toContain("Me & My World");
       expect(data.html).toContain("print-unit-sheet");
       expect(data.html).toContain(`data-english-teacher-sheet="L1-U1"`);
+      const printPageMatches = [
+        ...data.html.matchAll(/data-teacher-sheet-page="(\d+)"/g),
+      ].map((m) => Number(m[1]));
+      expect(printPageMatches).toEqual([1, 2, 3, 4]);
       for (const card of PILOT_UNIT_1.cards) {
         expect(data.html).toContain(`id="${card.card_id}"`);
       }

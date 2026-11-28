@@ -23,6 +23,10 @@ function decodeHtmlEntities(html: string): string {
     .replace(/&amp;/g, "&");
 }
 
+function stripHtmlTags(html: string): string {
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ""));
+}
+
 describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Taxonomy Links", () => {
   describe("Catalog, Arabic Teacher Sheet & Pacing Validation Seam", () => {
     it("authors L1-U1 teacher_sheet pedagogical fields in Arabic while keeping fronts/backs 100% English-only", () => {
@@ -136,9 +140,10 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
 
       expect(html).toContain('data-unit-pacing="true"');
       expect(html).toContain("Unit Pacing &amp; Spiral Review");
+      const plainText = stripHtmlTags(html);
       for (const session of PILOT_UNIT_1.pacing!) {
-        expect(html).toContain(session.title_ar);
-        expect(html).toContain(session.focus_ar);
+        expect(plainText).toContain(session.title_ar);
+        expect(plainText).toContain(session.focus_ar);
         for (const cardId of session.new_card_ids) {
           expect(html).toContain(`href="#${cardId}"`);
         }
@@ -149,18 +154,18 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
     });
 
     it("renders Arabic pedagogical guidance and resolved prerequisites, linked_structures, and expands_to per card section", () => {
-      const html = decodeHtmlEntities(
-        renderToStaticMarkup(
-          React.createElement(PrintableEnglishTeacherSheet, {
-            unit: PILOT_UNIT_1,
-          })
-        )
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+        })
       );
+      const html = decodeHtmlEntities(rawHtml);
+      const plainText = stripHtmlTags(rawHtml);
 
       for (const card of PILOT_UNIT_1.cards) {
-        expect(html).toContain(card.teacher_sheet.tpr_and_props);
-        expect(html).toContain(card.teacher_sheet.teaching_notes);
-        expect(html).toContain(card.teacher_sheet.common_mistakes);
+        expect(plainText).toContain(card.teacher_sheet.tpr_and_props);
+        expect(plainText).toContain(card.teacher_sheet.teaching_notes);
+        expect(plainText).toContain(card.teacher_sheet.common_mistakes);
 
         const resolved = resolveCardTaxonomyLinks(card);
         for (const item of [
