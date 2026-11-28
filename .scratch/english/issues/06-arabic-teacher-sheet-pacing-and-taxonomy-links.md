@@ -4,9 +4,9 @@
 
 **Blocked by:** 03: A4 Teacher Sheet Route with Card Anchors & Print/PDF
 
-**Status:** ready-for-agent
+**Status:** done — commit `4a43278`
 
-- [ ] `L1-U1` `teacher_sheet` pedagogical fields (`tpr_and_props`, `teaching_notes`, `common_mistakes`) are authored in clear Arabic while `Teaching Card` fronts/backs remain 100% English-only
-- [ ] `Teacher Sheet` displays a Unit Pacing & Spiral Review guide (session breakdown + review cards)
-- [ ] Each card section on `Teacher Sheet` renders its resolved `prerequisites`, `linked_structures`, and `expands_to` links
-- [ ] Catalog validation continues to enforce 100% English-only `Teaching Card` backs while permitting Arabic on `teacher_sheet`
+- [x] `L1-U1` `teacher_sheet` pedagogical fields (`tpr_and_props`, `teaching_notes`, `common_mistakes`) are authored in clear Arabic while `Teaching Card` fronts/backs remain 100% English-only
+- [x] `Teacher Sheet` displays a Unit Pacing & Spiral Review guide (session breakdown + review cards)
+- [x] Each card section on `Teacher Sheet` renders its resolved `prerequisites`, `linked_structures`, and `expands_to` links
+- [x] Catalog validation continues to enforce 100% English-only `Teaching Card` backs while permitting Arabic on `teacher_sheet`

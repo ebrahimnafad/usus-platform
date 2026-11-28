@@ -4,8 +4,8 @@
 
 **Blocked by:** 03: A4 Teacher Sheet Route with Card Anchors & Print/PDF
 
-**Status:** ready-for-agent
+**Status:** done — commit `67c5473`
 
-- [ ] Each card section on `Teacher Sheet` includes a clean audio player (hidden in A4 print CSS) wired to `audio_ref`
-- [ ] Audio clips cover the card's full `Main Dialogue` (not just isolated words) in natural American English
-- [ ] Pilot audio assets for `L1-U1` play reliably in the browser from the anchored `Teacher Sheet` route
+- [x] Each card section on `Teacher Sheet` includes a clean audio player (hidden in A4 print CSS) wired to `audio_ref`
+- [x] Audio clips cover the card's full `Main Dialogue` (not just isolated words) in natural American English
+- [x] Pilot audio assets for `L1-U1` play reliably in the browser from the anchored `Teacher Sheet` route
