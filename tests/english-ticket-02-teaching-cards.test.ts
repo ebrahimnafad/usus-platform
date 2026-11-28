@@ -96,7 +96,13 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
 
       for (const card of PILOT_UNIT_1.cards) {
         expect(html).toContain(`data-teaching-card="${card.card_id}"`);
-        expect(html).toContain(`data-illustration-id="${card.card_id}"`);
+        const hasWebp = html.includes(
+          `src="/images/english/${card.card_id}.webp"`
+        );
+        const hasSvgFallback = html.includes(
+          `data-illustration-id="${card.card_id}"`
+        );
+        expect(hasWebp || hasSvgFallback).toBe(true);
       }
       expect(html).toContain("All Fronts");
       expect(html).toContain("All Backs");

@@ -4,9 +4,9 @@
 
 **Blocked by:** 02: Double-Sided Teaching Card View & Text-Free SVG Fronts
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] `TeachingCardFront` supports `image_prompt` and all 12 cards of `L1-U1` include a ready-to-copy, style-consistent `3:4` prompt
-- [ ] `TeachingCardView` displays the `image_prompt` with a one-click copy button (kept off the physical printed card)
-- [ ] Card front renderer loads `/images/english/<card_id>.webp` when available and falls back cleanly to the inline SVG scene
-- [ ] Documentation records the `3:4` WebP target (~900×1200, ~60–120 KB) and storage convention under `public/images/english/`
+- [x] `TeachingCardFront` supports `image_prompt` and all 12 cards of `L1-U1` include a ready-to-copy, style-consistent `3:4` prompt
+- [x] `TeachingCardView` displays the `image_prompt` with a one-click copy button (kept off the physical printed card)
+- [x] Card front renderer loads `/images/english/<card_id>.webp` when available and falls back cleanly to the inline SVG scene
+- [x] Documentation records the `3:4` WebP target (~900×1200, ~60–120 KB) and storage convention under `public/images/english/`
