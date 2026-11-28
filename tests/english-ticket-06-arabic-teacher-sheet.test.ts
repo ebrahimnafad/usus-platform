@@ -91,6 +91,50 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
       expect(result.errors.some((e) => e.includes("L1-U1-99"))).toBe(true);
     });
 
+    it("defines 6 consolidated unit_props for L1-U1 and validates unit_props fields in validateEnglishCatalog", () => {
+      expect(PILOT_UNIT_1.unit_props).toBeDefined();
+      expect(PILOT_UNIT_1.unit_props).toHaveLength(6);
+      for (const prop of PILOT_UNIT_1.unit_props!) {
+        expect(prop.icon.trim().length).toBeGreaterThan(0);
+        expect(ARABIC_RE.test(prop.label_ar)).toBe(true);
+        expect(prop.label_en.trim().length).toBeGreaterThan(0);
+        expect(ARABIC_RE.test(prop.label_en)).toBe(false);
+      }
+
+      const emptyLabelUnits = structuredClone(ENGLISH_UNITS);
+      emptyLabelUnits[0].unit_props![0].label_ar = "   ";
+      const emptyResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        emptyLabelUnits
+      );
+      expect(emptyResult.valid).toBe(false);
+      expect(emptyResult.errors.some((e) => e.includes("unit_props"))).toBe(
+        true
+      );
+
+      const arabicInEnUnits = structuredClone(ENGLISH_UNITS);
+      arabicInEnUnits[0].unit_props![0].label_en = "تفاحة";
+      const arabicInEnResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        arabicInEnUnits
+      );
+      expect(arabicInEnResult.valid).toBe(false);
+      expect(
+        arabicInEnResult.errors.some((e) => e.includes("unit_props"))
+      ).toBe(true);
+
+      const englishOnlyArUnits = structuredClone(ENGLISH_UNITS);
+      englishOnlyArUnits[0].unit_props![0].label_ar = "Red apple";
+      const englishOnlyArResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        englishOnlyArUnits
+      );
+      expect(englishOnlyArResult.valid).toBe(false);
+      expect(
+        englishOnlyArResult.errors.some((e) => e.includes("unit_props"))
+      ).toBe(true);
+    });
+
     it("resolves deduplicated prerequisites, linked_structures, and expands_to taxonomy items for each card", () => {
       // L1-U1-11 (Snack time) references com.sit.snack_time which has prerequisites:
       // voc.food.apple, voc.food.water, str.sent.i_want
@@ -150,6 +194,29 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
         for (const reviewId of session.review_card_ids) {
           expect(html).toContain(reviewId);
         }
+      }
+    });
+
+    it("renders the Unit Prop Box (صندوق وسائل الوحدة) with printable checkboxes in the 6th slot of Page 1's pacing grid", () => {
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+        })
+      );
+      const html = decodeHtmlEntities(rawHtml);
+      const plainText = stripHtmlTags(rawHtml);
+
+      expect(html).toContain('data-unit-prop-box="true"');
+      expect(plainText).toContain("صندوق وسائل الوحدة");
+      expect(plainText).toContain("Unit Prop Box");
+
+      const checkboxes = html.match(/data-prop-checkbox="true"/g) ?? [];
+      expect(checkboxes).toHaveLength(PILOT_UNIT_1.unit_props!.length);
+
+      for (const prop of PILOT_UNIT_1.unit_props!) {
+        expect(plainText).toContain(prop.icon);
+        expect(plainText).toContain(prop.label_ar);
+        expect(plainText).toContain(prop.label_en);
       }
     });
 

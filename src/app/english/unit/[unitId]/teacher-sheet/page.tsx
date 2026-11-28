@@ -12,6 +12,7 @@ import { resolveEnglishAudioUrl } from "@/lib/english-audio";
 
 interface PageProps {
   params: Promise<{ unitId: string }>;
+  searchParams?: Promise<{ mode?: string }>;
 }
 
 export async function generateStaticParams(): Promise<
@@ -36,8 +37,11 @@ export async function generateMetadata({
 
 export default async function EnglishTeacherSheetPage({
   params,
+  searchParams,
 }: PageProps): Promise<React.ReactElement> {
   const { unitId } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const dashboardOnly = resolvedSearchParams?.mode === "dashboard";
   const unit = getEnglishUnit(unitId);
   if (!unit) {
     notFound();
@@ -77,7 +81,11 @@ export default async function EnglishTeacherSheetPage({
           </div>
 
           <div className="flex items-center gap-2">
-            <EnglishTeacherSheetToolbar unit={unit} />
+            <EnglishTeacherSheetToolbar
+              unit={unit}
+              showViewModeToggle
+              teacherSheetMode={dashboardOnly ? "dashboard" : "full"}
+            />
             <Link
               href="/english"
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50"
@@ -93,6 +101,7 @@ export default async function EnglishTeacherSheetPage({
       <main className="px-3 pt-6 sm:px-6 print:p-0">
         <PrintableEnglishTeacherSheet
           unit={unit}
+          dashboardOnly={dashboardOnly}
           renderCardAudio={(card) => (
             <EnglishTeacherAudioPlayer
               cardId={card.card_id}

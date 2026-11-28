@@ -316,6 +316,26 @@ function validateUnits(
         }
       }
     }
+
+    if (unit.unit_props !== undefined) {
+      for (let i = 0; i < unit.unit_props.length; i++) {
+        const prop = unit.unit_props[i];
+        const prefix = `Unit "${unit.unit_id}" unit_props[${i}]`;
+        if (prop.icon.trim().length === 0) {
+          errors.push(`${prefix}: icon must not be empty`);
+        }
+        if (prop.label_ar.trim().length === 0) {
+          errors.push(`${prefix}: label_ar must not be empty`);
+        } else if (!ARABIC_CHAR_RE.test(prop.label_ar)) {
+          errors.push(`${prefix}: label_ar must contain Arabic script`);
+        }
+        if (prop.label_en.trim().length === 0) {
+          errors.push(`${prefix}: label_en must not be empty`);
+        } else if (ARABIC_CHAR_RE.test(prop.label_en)) {
+          errors.push(`${prefix}: label_en must not contain Arabic script`);
+        }
+      }
+    }
   }
 }
 

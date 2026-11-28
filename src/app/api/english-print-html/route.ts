@@ -22,7 +22,8 @@ const PRINT_LAYOUT_BUILDERS: Record<
     render: (
       unit: EnglishUnit,
       qrOrigin: string,
-      renderToStaticMarkup: (el: React.ReactElement) => string
+      renderToStaticMarkup: (el: React.ReactElement) => string,
+      options?: { dashboardOnly?: boolean }
     ) => string;
   }
 > = {
@@ -43,10 +44,13 @@ const PRINT_LAYOUT_BUILDERS: Record<
   },
   "teacher-sheet": {
     title: (unit) => `أُسُس - Teacher Sheet - ${unit.unit_id} - ${unit.title}`,
-    render: (unit, _qrOrigin, renderToStaticMarkup) =>
+    render: (unit, _qrOrigin, renderToStaticMarkup, options) =>
       wrapPrintSheetsHtml([
         renderToStaticMarkup(
-          React.createElement(PrintableEnglishTeacherSheet, { unit })
+          React.createElement(PrintableEnglishTeacherSheet, {
+            unit,
+            dashboardOnly: options?.dashboardOnly ?? false,
+          })
         ),
       ]),
   },
@@ -77,9 +81,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
+  const dashboardOnly =
+    request.nextUrl.searchParams.get("mode") === "dashboard";
   const builder = PRINT_LAYOUT_BUILDERS[layout];
   return NextResponse.json({
-    html: builder.render(unit, qrOrigin, renderToStaticMarkup),
+    html: builder.render(unit, qrOrigin, renderToStaticMarkup, {
+      dashboardOnly,
+    }),
     title: builder.title(unit),
   });
 }

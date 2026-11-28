@@ -104,6 +104,12 @@ export interface ResolvedCardTaxonomyLinks {
   expands_to: TaxonomyItem[];
 }
 
+export interface UnitPropItem {
+  icon: string;
+  label_ar: string;
+  label_en: string;
+}
+
 export interface EnglishUnit {
   unit_id: string;
   level: AcquisitionLevelId;
@@ -112,6 +118,7 @@ export interface EnglishUnit {
   print_layout: string;
   teacher_sheet_size: string;
   pacing?: UnitPacingSession[];
+  unit_props?: UnitPropItem[];
   cards: TeachingCard[];
 }
 

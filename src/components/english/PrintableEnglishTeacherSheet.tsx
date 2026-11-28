@@ -16,6 +16,11 @@ import { formatEasternNumber } from "@/lib/numerals";
 export interface PrintableEnglishTeacherSheetProps {
   unit: EnglishUnit;
   /**
+   * When true, renders only Page 1 (Unit Dashboard, Unit Prop Box, and first
+   * two cards) for quick pre-class prep or 1-page printing.
+   */
+  dashboardOnly?: boolean;
+  /**
    * Optional interactive audio player renderer injected by the page route so
    * PrintableEnglishTeacherSheet stays Server-only for /api/english-print-html.
    */
@@ -116,10 +121,12 @@ const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
  */
 export function PrintableEnglishTeacherSheet({
   unit,
+  dashboardOnly = false,
   renderCardAudio,
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
   const level = getAcquisitionLevel(unit.level);
-  const pages = paginateTeacherSheetCards(unit.cards);
+  const allPages = paginateTeacherSheetCards(unit.cards);
+  const pages = dashboardOnly ? allPages.slice(0, 1) : allPages;
   const totalPages = pages.length;
 
   return (
@@ -127,6 +134,7 @@ export function PrintableEnglishTeacherSheet({
       dir="rtl"
       lang="ar"
       data-english-teacher-sheet={unit.unit_id}
+      data-teacher-sheet-mode={dashboardOnly ? "dashboard" : "full"}
       className="space-y-6 text-[#24292F] print:space-y-0"
     >
       <style>{`
@@ -313,6 +321,53 @@ export function PrintableEnglishTeacherSheet({
                             </p>
                           </div>
                         ))}
+
+                        {unit.unit_props && unit.unit_props.length > 0 && (
+                          <div
+                            data-unit-prop-box="true"
+                            className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-2 text-xs"
+                          >
+                            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-1">
+                              <span className="font-extrabold text-[#7A4E14]">
+                                صندوق وسائل الوحدة
+                              </span>
+                              <span
+                                dir="ltr"
+                                lang="en"
+                                className="rounded bg-[#8A5A19] px-1.5 py-0.5 text-[10px] font-extrabold text-white"
+                              >
+                                Unit Prop Box
+                              </span>
+                            </div>
+                            <ul className="space-y-1">
+                              {unit.unit_props.map((prop, idx) => (
+                                <li
+                                  key={`${prop.label_en}-${idx}`}
+                                  className="flex items-center justify-between gap-1.5 text-[11px] leading-tight text-[#24292F]"
+                                >
+                                  <span className="flex items-center gap-1.5">
+                                    <span
+                                      data-prop-checkbox="true"
+                                      aria-hidden="true"
+                                      className="inline-block size-3 shrink-0 rounded-[3px] border border-[#8A5A19] bg-white"
+                                    />
+                                    <span aria-hidden="true">{prop.icon}</span>
+                                    <span className="font-semibold">
+                                      <BidiText text={prop.label_ar} />
+                                    </span>
+                                  </span>
+                                  <span
+                                    dir="ltr"
+                                    lang="en"
+                                    className="text-[10px] font-medium text-[#6E7781]"
+                                  >
+                                    {prop.label_en}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
                     </section>
                   )}

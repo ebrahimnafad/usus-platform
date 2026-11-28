@@ -47,6 +47,38 @@
       "focus_ar": "دمج مفردات الوحدة وتراكيبها في موقف الوجبة الخفيفة (Snack time) ولعبة تبادل الكرة (My turn / Your turn)."
     }
   ],
+  "unit_props": [
+    {
+      "icon": "🍎",
+      "label_ar": "تفاحة حمراء (أو مجسم)",
+      "label_en": "Red apple"
+    },
+    {
+      "icon": "🥤",
+      "label_ar": "كوب ماء",
+      "label_en": "Cup of water"
+    },
+    {
+      "icon": "⚽",
+      "label_ar": "كرة صغيرة لينة",
+      "label_en": "Soft ball"
+    },
+    {
+      "icon": "📖",
+      "label_ar": "كتاب مصور",
+      "label_en": "Picture book"
+    },
+    {
+      "icon": "🪑",
+      "label_ar": "كرسي صغير",
+      "label_en": "Small chair"
+    },
+    {
+      "icon": "🧸",
+      "label_ar": "دمية يد للتحية",
+      "label_en": "Hand puppet"
+    }
+  ],
   "cards": [
     {
       "card_id": "L1-U1-01",

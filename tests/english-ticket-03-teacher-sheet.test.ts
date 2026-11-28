@@ -141,6 +141,24 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
         /data-teacher-card-id="[^"]+"[^>]*overflow-hidden/
       );
     });
+
+    it("supports dashboardOnly mode rendering only Page 1 (Unit Dashboard & Prop Box) while omitting Pages 2–4", () => {
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+          dashboardOnly: true,
+        })
+      );
+
+      const pageMatches = [
+        ...rawHtml.matchAll(/data-teacher-sheet-page="(\d+)"/g),
+      ].map((m) => Number(m[1]));
+      expect(pageMatches).toEqual([1]);
+      expect(rawHtml).toContain('data-unit-pacing="true"');
+      expect(rawHtml).toContain('data-unit-prop-box="true"');
+      expect(rawHtml).toContain('data-teacher-card-id="L1-U1-01"');
+      expect(rawHtml).not.toContain('data-teacher-card-id="L1-U1-03"');
+    });
   });
 
   describe("Teacher Sheet Route & /english Hub Link", () => {
@@ -189,12 +207,38 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(missingRes.status).toBe(404);
     });
 
+    it("honors mode=dashboard on /english/unit/L1-U1/teacher-sheet and /api/english-print-html", async () => {
+      const pageEl = await EnglishTeacherSheetPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+        searchParams: Promise.resolve({ mode: "dashboard" }),
+      });
+      const routeHtml = decodeHtmlEntities(renderToStaticMarkup(pageEl));
+      const routePages = [
+        ...routeHtml.matchAll(/data-teacher-sheet-page="(\d+)"/g),
+      ].map((m) => Number(m[1]));
+      expect(routePages).toEqual([1]);
+      expect(routeHtml).toContain('data-unit-prop-box="true"');
+
+      const req = new NextRequest(
+        "http://localhost:3000/api/english-print-html?unit=L1-U1&layout=teacher-sheet&mode=dashboard"
+      );
+      const res = await getEnglishPrintHtml(req);
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as { html: string; title: string };
+      const apiPages = [
+        ...data.html.matchAll(/data-teacher-sheet-page="(\d+)"/g),
+      ].map((m) => Number(m[1]));
+      expect(apiPages).toEqual([1]);
+      expect(data.html).toContain('data-unit-prop-box="true"');
+    });
+
     it("renders EnglishTeacherSheetPrintModal using the shared PrintDialogShell", () => {
       const html = renderToStaticMarkup(
         React.createElement(EnglishTeacherSheetPrintModal, {
           isOpen: true,
           onClose: () => {},
           unit: PILOT_UNIT_1,
+          defaultLayout: "teacher-sheet",
         })
       );
 
@@ -202,7 +246,20 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(html).toContain('data-english-print-modal="true"');
       expect(html).toContain('data-english-print-confirm="true"');
       expect(html).toContain('data-english-print-share="true"');
+      expect(html).toContain('data-english-print-sheet-mode="full"');
+      expect(html).toContain('data-english-print-sheet-mode="dashboard"');
       expect(html).toContain("L1-U1");
+    });
+
+    it("renders the Page 1 only (Unit Dashboard) view toggle in the Teacher Sheet toolbar", async () => {
+      const pageEl = await EnglishTeacherSheetPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+      });
+      const routeHtml = decodeHtmlEntities(renderToStaticMarkup(pageEl));
+
+      expect(routeHtml).toContain('data-teacher-sheet-mode-toggle="full"');
+      expect(routeHtml).toContain('data-teacher-sheet-mode-toggle="dashboard"');
+      expect(routeHtml).toContain("صفحة ١ فقط (لوحة الوحدة)");
     });
   });
 });
