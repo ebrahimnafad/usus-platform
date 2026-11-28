@@ -79,14 +79,12 @@ export function TeachingCardView({
   unitId,
   qrOrigin,
   initialSide = "front",
-  qrUrl,
   imageSrc,
 }: {
   card: TeachingCard;
   unitId?: string;
   qrOrigin?: string;
   initialSide?: CardFaceSide;
-  qrUrl?: string;
   imageSrc?: string;
 }): React.ReactElement {
   const [side, setSide] = useState<CardFaceSide>(initialSide);
@@ -128,12 +126,7 @@ export function TeachingCardView({
       {side === "front" ? (
         <TeachingCardFrontFace card={card} imageSrc={imageSrc} />
       ) : (
-        <TeachingCardBackFace
-          card={card}
-          unitId={unitId}
-          qrOrigin={qrOrigin}
-          qrUrl={qrUrl}
-        />
+        <TeachingCardBackFace card={card} unitId={unitId} qrOrigin={qrOrigin} />
       )}
 
       {card.front.image_prompt ? (

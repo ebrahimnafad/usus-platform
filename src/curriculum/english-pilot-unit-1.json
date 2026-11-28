@@ -20,7 +20,7 @@
       "title_ar": "أدوات اللعب والحركة",
       "new_card_ids": ["L1-U1-03", "L1-U1-04", "L1-U1-06"],
       "review_card_ids": ["L1-U1-01", "L1-U1-05"],
-      "focus_ar": "مراجعة سريعة للبطاقتين 01 و05، ثم تقديم ball وbook مع أفعال الحركة sit down / stand up."
+      "focus_ar": "مراجعة سريعة للبطاقتين ٠١ و٠٥، ثم تقديم ball وbook مع أفعال الحركة sit down / stand up."
     },
     {
       "session": 3,
@@ -93,13 +93,26 @@
       "back": {
         "target_vocabulary": ["apple", "red", "an apple"],
         "main_dialogue": "Look! An apple. It is a red apple.",
-        "explore_and_discover": "Point to the apple. Is it red?",
-        "personal_connection": "Do you like apples? Yum!",
-        "language_expansion": "It is a red apple. I see an apple.",
-        "response_cues": {
-          "silent_or_arabic": "Point and model warmly: \"Apple! An apple.\"",
-          "single_word": "Recast: \"Yes! It is an apple.\"",
-          "full_phrase": "Praise and ask: \"Is it big or small?\""
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the apple. Is it red?",
+            "icon": "point"
+          },
+          {
+            "label": "Act it",
+            "prompt": "Pretend to crunch an apple. Yum!",
+            "icon": "apple"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"It is a red apple!\" / \"I see an apple.\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point", "Apple!", "It is an apple."],
+          "silent_tip": "Point to the apple and pretend to take a crunchy bite."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-01"
       },
@@ -109,7 +122,7 @@
         "prop_tag_ar": "تفاحة حقيقية أو تمثيل القضم",
         "tpr_and_props": "أمسكي تفاحة حقيقية أو مثّلي قضمها بصوت مقرمش لجذب انتباه الطفل.",
         "teaching_notes": "أبرزي الوصل الصوتي الطبيعي في عبارة 'an apple' (/ənˈæpəl/) دون أي شرح لقاعدة a/an.",
-        "common_mistakes": "تجنبي سؤال الطفل «بأي حرف تبدأ apple؟» — حافظي على الجلسة شفهية 100%."
+        "common_mistakes": "تجنبي سؤال الطفل «بأي حرف تبدأ apple؟» — حافظي على الجلسة شفهية ١٠٠٪."
       }
     },
     {
@@ -125,13 +138,26 @@
       "back": {
         "target_vocabulary": ["water", "drink", "cup"],
         "main_dialogue": "Water! Drink water. Mmm, good water.",
-        "explore_and_discover": "Where is the water? Show me drinking.",
-        "personal_connection": "Are you thirsty? Want some water?",
-        "language_expansion": "I want water. Drink some water.",
-        "response_cues": {
-          "silent_or_arabic": "Mime drinking from a cup: \"Water! Drink water.\"",
-          "single_word": "Recast: \"Yes, water! I want water.\"",
-          "full_phrase": "Hand a real cup or pretend cup: \"Here you go!\""
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the cup of water.",
+            "icon": "point"
+          },
+          {
+            "label": "Show it",
+            "prompt": "Pretend to drink from a cup!",
+            "icon": "cup"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"Drink water!\" / \"I want water.\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Mime sip", "Water!", "I want water."],
+          "silent_tip": "Hold an imaginary cup to your lips and model \"Water!\""
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-02"
       },
@@ -157,13 +183,26 @@
       "back": {
         "target_vocabulary": ["ball", "a ball", "bounce"],
         "main_dialogue": "Look! A ball. Bounce, bounce, bounce!",
-        "explore_and_discover": "Point to the ball. Can it bounce?",
-        "personal_connection": "Do you have a ball at home?",
-        "language_expansion": "It is a ball. Roll the ball!",
-        "response_cues": {
-          "silent_or_arabic": "Bounce hands in the air: \"Ball! Bounce the ball.\"",
-          "single_word": "Recast: \"Yes! It is a ball.\"",
-          "full_phrase": "Roll a real ball back and forth: \"Your turn!\""
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the ball. Is it bouncing?",
+            "icon": "point"
+          },
+          {
+            "label": "Move",
+            "prompt": "Bounce or roll a real ball together!",
+            "icon": "ball"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"It is a ball!\" / \"Roll the ball!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Bounce hands", "Ball!", "It is a ball."],
+          "silent_tip": "Bounce your hands up and down while saying \"Bounce, bounce!\""
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-03"
       },
@@ -193,13 +232,26 @@
       "back": {
         "target_vocabulary": ["book", "a book", "open"],
         "main_dialogue": "A book! Open the book. Close the book.",
-        "explore_and_discover": "Point to the book. Is it open?",
-        "personal_connection": "Which book do you like?",
-        "language_expansion": "This is my book. Open your book.",
-        "response_cues": {
-          "silent_or_arabic": "Open and close palms like a book: \"Book! Open.\"",
-          "single_word": "Recast: \"Yes, a book! Open the book.\"",
-          "full_phrase": "Hand a picture book: \"Let's look inside!\""
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the book. Is it open?",
+            "icon": "book"
+          },
+          {
+            "label": "Show it",
+            "prompt": "Open and close your hands like a book!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"This is my book!\" / \"Open your book.\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Open palms", "Book!", "This is my book."],
+          "silent_tip": "Open and close your palms together like book covers."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-04"
       },
@@ -225,13 +277,26 @@
       "back": {
         "target_vocabulary": ["look", "point", "see"],
         "main_dialogue": "Look! Point to the ball. Good!",
-        "explore_and_discover": "Look at me! Now point to the door.",
-        "personal_connection": "What do you see in this room?",
-        "language_expansion": "Look at the book. I see a ball.",
-        "response_cues": {
-          "silent_or_arabic": "Touch near your eye and point clearly: \"Look! Point!\"",
-          "single_word": "Recast: \"Yes, look! Point to the apple.\"",
-          "full_phrase": "Play a quick 'Point to...' game around the room."
+        "play_steps": [
+          {
+            "label": "Look",
+            "prompt": "Cup your hand over your eyes. Look!",
+            "icon": "move"
+          },
+          {
+            "label": "Point",
+            "prompt": "Point to the door, then to a toy!",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"Look!\" / \"I see a ball!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point", "Look!", "I see a ball."],
+          "silent_tip": "Touch near your eye and point clearly to an object."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-05"
       },
@@ -257,13 +322,26 @@
       "back": {
         "target_vocabulary": ["sit down", "stand up"],
         "main_dialogue": "Stand up! ... Now sit down. Great!",
-        "explore_and_discover": "Show me 'stand up'. Now 'sit down'.",
-        "personal_connection": "Can you stand up super fast?",
-        "language_expansion": "Sit on the chair. Stand up, please.",
-        "response_cues": {
-          "silent_or_arabic": "Stand and sit with the child while saying the phrase.",
-          "single_word": "Recast: \"Yes! Stand up!\"",
-          "full_phrase": "Let the child be the leader and tell you: 'Sit down!'"
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to sitting vs. standing.",
+            "icon": "chair"
+          },
+          {
+            "label": "Move",
+            "prompt": "Stand up super fast! Now sit down.",
+            "icon": "move"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Child leads: \"Sit down!\" / \"Stand up!\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Stand / sit", "Stand up!", "Sit on the chair."],
+          "silent_tip": "Stand up and sit down with the child playfully."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-06"
       },
@@ -271,7 +349,7 @@
         "ipa_american": "/sɪt daʊn/ · /stænd ʌp/",
         "audio_ref": "audio/L1-U1-06.mp3",
         "prop_tag_ar": "كرسي صغير (Simon Says)",
-        "tpr_and_props": "كرسي صغير؛ العبي مع الطفل جولة مرحة لمدة 30 ثانية بأسلوب لعبة 'Simon Says'.",
+        "tpr_and_props": "كرسي صغير؛ العبي مع الطفل جولة مرحة لمدة ٣٠ ثانية بأسلوب لعبة 'Simon Says'.",
         "teaching_notes": "احرصي على الوصل الطبيعي بين الكلمتين: 'stand_up' (/stændʌp/).",
         "common_mistakes": "حافظي على نبرة صوت مرحة ومشجعة، ولا تجعليها تبدو كأمر صارم."
       }
@@ -288,14 +366,27 @@
       },
       "back": {
         "target_vocabulary": ["big", "small"],
-        "main_dialogue": "Whoa, a BIG ball! And a small ball.",
-        "explore_and_discover": "Point to the big ball. Where is the small one?",
-        "personal_connection": "Show me BIG with your arms! Now small.",
-        "language_expansion": "It is big. It is a small apple.",
-        "response_cues": {
-          "silent_or_arabic": "Stretch arms wide for 'big', pinch fingers for 'small'.",
-          "single_word": "Recast: \"Yes! It is big.\"",
-          "full_phrase": "Compare two real objects in the room."
+        "main_dialogue": "Whoa! A BIG ball! And a small ball!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the big ball. Where is the small one?",
+            "icon": "point"
+          },
+          {
+            "label": "Show it",
+            "prompt": "Show me BIG with your arms! Now small!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "\"It's big!\" / \"It's small!\"",
+            "icon": "ball"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Gesture", "Big!", "It's big!"],
+          "silent_tip": "Stretch your arms for big; pinch your fingers for small."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-07"
       },
@@ -324,14 +415,31 @@
       },
       "back": {
         "target_vocabulary": ["It is a...", "This is my..."],
-        "main_dialogue": "What is it? It is a ball. This is my ball!",
-        "explore_and_discover": "Touch your book. Say: This is my...",
-        "personal_connection": "Show me something yours: This is my...",
-        "language_expansion": "It is a book. This is my red apple.",
-        "response_cues": {
-          "silent_or_arabic": "Tap your chest for 'my': \"This is my book.\"",
-          "single_word": "Recast: \"Yes, ball! It is a ball.\"",
-          "full_phrase": "Swap objects and practice 'This is my...' vs 'your'."
+        "pattern_chips": [
+          { "role": "IDENTIFY", "pattern": "It is a..." },
+          { "role": "CLAIM / SHOW", "pattern": "This is my..." }
+        ],
+        "main_dialogue": "\"What is it?\" → \"It is a ball!\" \"This is my ball!\"",
+        "play_steps": [
+          {
+            "label": "Point",
+            "prompt": "Point to your book. \"This is my...\"",
+            "icon": "book"
+          },
+          {
+            "label": "Show",
+            "prompt": "Hold up something you own. \"This is my...\"",
+            "icon": "ball"
+          },
+          {
+            "label": "Switch",
+            "prompt": "The adult points; the child names it. Then switch roles.",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point", "Ball!", "It is a ball."],
+          "silent_tip": "Tap your chest to emphasize \"my\"."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-08"
       },
@@ -339,7 +447,7 @@
         "ipa_american": "/ɪt ɪz ə/ · /ðɪs ɪz maɪ/",
         "audio_ref": "audio/L1-U1-08.mp3",
         "prop_tag_ar": "بطاقات ٠١–٠٤ أو غرض شخصي",
-        "tpr_and_props": "استخدمي البطاقات 01–04 أو أغراضاً حقيقية تخص الطفل نفسه.",
+        "tpr_and_props": "استخدمي البطاقات ٠١–٠٤ أو أغراضاً حقيقية تخص الطفل نفسه.",
         "teaching_notes": "درّبي الطفل على تبديل الكلمات داخل الجملة الكاملة دون ذكر مصطلحات نحوية مثل «ضمير» أو «ملكية».",
         "common_mistakes": "لا تصححي جملة 'It a ball' بحدة؛ بل أعيدي صياغتها بلطف: 'Yes, it is a ball!'."
       }
@@ -356,14 +464,31 @@
       },
       "back": {
         "target_vocabulary": ["I want...", "please"],
+        "pattern_chips": [
+          { "role": "REQUEST", "pattern": "I want..." },
+          { "role": "POLITE", "pattern": "..., please" }
+        ],
         "main_dialogue": "I want an apple, please. Here you go!",
-        "explore_and_discover": "Point to what you want: ball or book?",
-        "personal_connection": "What do you want right now?",
-        "language_expansion": "I want water, please. I want the big ball.",
-        "response_cues": {
-          "silent_or_arabic": "Reach gently and model: \"I want water, please.\"",
-          "single_word": "Recast: \"You want the ball? Say: I want the ball.\"",
-          "full_phrase": "Hand the item immediately to reward communication."
+        "play_steps": [
+          {
+            "label": "Point",
+            "prompt": "Point to what you want: ball or book?",
+            "icon": "point"
+          },
+          {
+            "label": "Ask",
+            "prompt": "Reach out gently: \"I want..., please.\"",
+            "icon": "apple"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Hand the item right away! Then switch roles.",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Reach", "Apple!", "I want an apple."],
+          "silent_tip": "Reach gently toward the item and model \"please.\""
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-09"
       },
@@ -371,7 +496,7 @@
         "ipa_american": "/aɪ wɑːnt/",
         "audio_ref": "audio/L1-U1-09.mp3",
         "prop_tag_ar": "٢–٣ أغراض بعيدة عن اليد",
-        "tpr_and_props": "ضعي 2–3 أغراض حقيقية (apple, ball, book) بعيداً قليلاً عن متناول الطفل ليطلب أحدها.",
+        "tpr_and_props": "ضعي ٢–٣ أغراض حقيقية (apple, ball, book) بعيداً قليلاً عن متناول الطفل ليطلب أحدها.",
         "teaching_notes": "حصول الطفل على الغرض فور طلبه يرسّخ الدافع التواصلي ويبني الكلام التلقائي.",
         "common_mistakes": "لا تحرمي الطفل من الغرض إذا قال 'apple' فقط — اقبلي محاولته وأعيدي صياغتها ثم أعطيه الغرض."
       }
@@ -389,13 +514,26 @@
       "back": {
         "target_vocabulary": ["Hello!", "Hi!", "Bye-bye!"],
         "main_dialogue": "Hello! Hi! Nice to see you. Bye-bye!",
-        "explore_and_discover": "Wave your hand! Say: Hello!",
-        "personal_connection": "Hello! My name is [Teacher]. And you?",
-        "language_expansion": "Good morning! See you soon. Bye-bye!",
-        "response_cues": {
-          "silent_or_arabic": "Wave warmly with a big smile: \"Hello!\"",
-          "single_word": "Wave back: \"Hi, [Name]!\"",
-          "full_phrase": "Do a quick puppet or hand-wave greeting exchange."
+        "play_steps": [
+          {
+            "label": "Wave",
+            "prompt": "Wave your hand with a big smile!",
+            "icon": "wave"
+          },
+          {
+            "label": "Greet",
+            "prompt": "\"Hello! My name is... And you?\"",
+            "icon": "say"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Wave goodbye: \"See you soon. Bye-bye!\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Wave", "Hello!", "Hi, nice to see you!"],
+          "silent_tip": "Wave warmly with a big smile at the doorway."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-10"
       },
@@ -426,13 +564,26 @@
       "back": {
         "target_vocabulary": ["Snack time", "please", "thank you", "more"],
         "main_dialogue": "Snack time! Apple, please. Thank you!",
-        "explore_and_discover": "Point to the snack. Water or apple?",
-        "personal_connection": "What is your favorite snack?",
-        "language_expansion": "More water, please. You're welcome!",
-        "response_cues": {
-          "silent_or_arabic": "Offer two choices visually: \"Apple or water?\"",
-          "single_word": "Recast: \"Apple, please! Here you go. Thank you!\"",
-          "full_phrase": "Reply naturally: \"You're welcome! Enjoy!\""
+        "play_steps": [
+          {
+            "label": "Choose",
+            "prompt": "Point to the snack: water or apple?",
+            "icon": "point"
+          },
+          {
+            "label": "Ask",
+            "prompt": "\"Apple, please.\" / \"More water, please.\"",
+            "icon": "cup"
+          },
+          {
+            "label": "Thank",
+            "prompt": "\"Thank you!\" → \"You're welcome!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point", "Apple!", "Apple, please."],
+          "silent_tip": "Hold up apple and water side by side to offer a choice."
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-11"
       },
@@ -441,7 +592,7 @@
         "audio_ref": "audio/L1-U1-11.mp3",
         "prop_tag_ar": "شريحة تفاح + كوب ماء",
         "tpr_and_props": "وجبة خفيفة حقيقية أو مجسمات طعام (شريحة تفاح + كوب ماء).",
-        "teaching_notes": "تجمع هذه البطاقة بين البطاقات 01 و02 و09 في روتين يومي طبيعي.",
+        "teaching_notes": "تجمع هذه البطاقة بين البطاقات ٠١ و٠٢ و٠٩ في روتين يومي طبيعي.",
         "common_mistakes": "انطقي صوت 'th' في 'thank you' بوضوح وطبيعية دون تحويل الجلسة إلى تدريب نطقي جامد."
       }
     },
@@ -462,13 +613,26 @@
       "back": {
         "target_vocabulary": ["Your turn", "My turn", "Thank you"],
         "main_dialogue": "A: Look, a ball! My turn! B: Your turn! A: Thank you!",
-        "explore_and_discover": "Whose turn is it? Point!",
-        "personal_connection": "Let's play together! Ready?",
-        "language_expansion": "Roll the ball! My turn, your turn!",
-        "response_cues": {
-          "silent_or_arabic": "Roll the ball to the child: \"Your turn!\"",
-          "single_word": "Recast: \"Yes, your turn! Roll it back!\"",
-          "full_phrase": "Keep a 3-turn exchange going with 'Thank you!'"
+        "play_steps": [
+          {
+            "label": "Point",
+            "prompt": "Whose turn is it? Point to yourself or me!",
+            "icon": "point"
+          },
+          {
+            "label": "Roll",
+            "prompt": "Roll the ball back and forth! \"Your turn!\"",
+            "icon": "ball"
+          },
+          {
+            "label": "Switch",
+            "prompt": "\"My turn!\" → \"Your turn!\" → \"Thank you!\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Roll ball", "My turn!", "Your turn! Thank you!"],
+          "silent_tip": "Tap your chest for \"My turn\" and gesture open for \"Your turn.\""
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-12"
       },
@@ -477,7 +641,7 @@
         "audio_ref": "audio/L1-U1-12.mp3",
         "prop_tag_ar": "كرة حقيقية لتبادل الأدوار",
         "tpr_and_props": "دحرجة كرة حقيقية ذهاباً وإياباً بين المعلمة والطفل.",
-        "teaching_notes": "المحادثة الختامية للوحدة 1: تحوّل المفردات والتراكيب إلى لعب تفاعلي حقيقي.",
+        "teaching_notes": "المحادثة الختامية للوحدة ١: تحوّل المفردات والتراكيب إلى لعب تفاعلي حقيقي.",
         "common_mistakes": "تجنبي التحفيظ الآلي للحوار؛ دعي تبادل الأدوار يجري بعفوية."
       }
     }

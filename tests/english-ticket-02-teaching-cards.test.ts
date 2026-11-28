@@ -47,25 +47,29 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
   });
 
   describe("100% English Card Backs", () => {
-    it("renders all 5 prompt sections, 3-tier response cues, QR slot, and zero Arabic text across all 12 cards", () => {
+    it("renders the 4-zone teaching card layout, support ladder, QR slot, and zero Arabic text across all 12 cards", () => {
       for (const card of PILOT_UNIT_1.cards) {
         const html = renderToStaticMarkup(
           React.createElement(TeachingCardBackFace, { card })
         );
 
         expect(html).toContain(`data-card-face="back"`);
-        expect(html).toContain("Target Vocabulary");
-        expect(html).toContain("Main Dialogue");
-        expect(html).toContain("Explore &amp; Discover");
-        expect(html).toContain("Personal Connection");
-        expect(html).toContain("Language Expansion");
+        expect(html).toContain(card.card_id.replace(/-/g, " · "));
 
-        for (const word of card.back.target_vocabulary) {
-          expect(html).toContain(word);
+        if (card.card_type === "grammar_pattern") {
+          expect(html).toContain("TODAY&#x27;S PATTERNS");
+        } else {
+          expect(html).toContain("TODAY&#x27;S WORDS");
+          for (const word of card.back.target_vocabulary) {
+            expect(html).toContain(word);
+          }
         }
-        expect(html).toContain("Silent / Arabic:");
-        expect(html).toContain("Single Word:");
-        expect(html).toContain("Full Phrase:");
+
+        expect(html).toContain("SAY IT");
+        expect(html).toContain("LET&#x27;S PLAY");
+        expect(html).toContain("GROW THE LANGUAGE");
+        expect(html).toContain("Adult Guidance");
+        expect(html).toContain('data-response-cues="true"');
         expect(html).toContain('data-qr-slot="true"');
         expect(html).toContain(`data-qr-target="${card.back.qr_target}"`);
         expect(html).toContain("<svg");
@@ -88,7 +92,7 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
         React.createElement(TeachingCardView, { card, initialSide: "back" })
       );
       expect(backHtml).toContain('data-card-face="back"');
-      expect(backHtml).toContain("Target Vocabulary");
+      expect(backHtml).toContain("TODAY&#x27;S WORDS");
     });
 
     it("renders all 12 Pilot Unit 1 double-sided Teaching Cards inside /english with Front/Back controls", () => {

@@ -11,21 +11,12 @@ import {
   resolveCardTaxonomyLinks,
 } from "@/curriculum/english-catalog";
 import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEnglishTeacherSheet";
+import { TeachingCardBackFace } from "@/components/english/TeachingCardFaces";
 import EnglishTeacherSheetPage from "@/app/english/unit/[unitId]/teacher-sheet/page";
 import { GET as getEnglishPrintHtml } from "@/app/api/english-print-html/route";
+import { decodeHtmlEntities, stripHtmlTags } from "./helpers/html";
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
-
-function decodeHtmlEntities(html: string): string {
-  return html
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&");
-}
-
-function stripHtmlTags(html: string): string {
-  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ""));
-}
 
 describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Taxonomy Links", () => {
   describe("Catalog, Arabic Teacher Sheet & Pacing Validation Seam", () => {
@@ -38,17 +29,121 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
         // American IPA remains in English/IPA notation without Arabic
         expect(ARABIC_RE.test(card.teacher_sheet.ipa_american)).toBe(false);
 
-        // Front & Back remain 100% English-only
+        // Front & Back remain 100% English-only on canonical 4-zone fields
         expect(ARABIC_RE.test(card.front.illustration_brief)).toBe(false);
         expect(ARABIC_RE.test(card.back.main_dialogue)).toBe(false);
-        expect(ARABIC_RE.test(card.back.explore_and_discover)).toBe(false);
-        expect(ARABIC_RE.test(card.back.personal_connection)).toBe(false);
-        expect(ARABIC_RE.test(card.back.language_expansion)).toBe(false);
+        expect(card.back.play_steps).toHaveLength(3);
+        for (const step of card.back.play_steps) {
+          expect(step.label.trim().length).toBeGreaterThan(0);
+          expect(step.prompt.trim().length).toBeGreaterThan(0);
+          expect(ARABIC_RE.test(step.label)).toBe(false);
+          expect(ARABIC_RE.test(step.prompt)).toBe(false);
+        }
+        expect(card.back.support_ladder.steps).toHaveLength(3);
+        for (const rung of card.back.support_ladder.steps) {
+          expect(rung.trim().length).toBeGreaterThan(0);
+          expect(ARABIC_RE.test(rung)).toBe(false);
+        }
+        expect(
+          card.back.support_ladder.silent_tip.trim().length
+        ).toBeGreaterThan(0);
+        expect(ARABIC_RE.test(card.back.support_ladder.silent_tip)).toBe(false);
+        if (card.back.pattern_chips !== undefined) {
+          expect(card.back.pattern_chips.length).toBeGreaterThan(0);
+          for (const chip of card.back.pattern_chips) {
+            expect(ARABIC_RE.test(chip.role)).toBe(false);
+            expect(ARABIC_RE.test(chip.pattern)).toBe(false);
+          }
+        }
+        expect("explore_and_discover" in card.back).toBe(false);
+        expect("personal_connection" in card.back).toBe(false);
+        expect("language_expansion" in card.back).toBe(false);
+        expect("response_cues" in card.back).toBe(false);
       }
 
       const result = validateEnglishCatalog(MASTER_TAXONOMY, ENGLISH_UNITS);
       expect(result.valid).toBe(true);
       expect(result.errors).toEqual([]);
+    });
+
+    it("requires valid play_steps and support_ladder on Teaching Card backs while keeping pattern_chips optional", () => {
+      // Non-grammar cards omit pattern_chips and remain valid; grammar_pattern cards include pattern_chips
+      const nonGrammarCards = PILOT_UNIT_1.cards.filter(
+        (c) => c.card_type !== "grammar_pattern"
+      );
+      const grammarCards = PILOT_UNIT_1.cards.filter(
+        (c) => c.card_type === "grammar_pattern"
+      );
+      expect(
+        nonGrammarCards.every((c) => c.back.pattern_chips === undefined)
+      ).toBe(true);
+      expect(
+        grammarCards.every(
+          (c) =>
+            Array.isArray(c.back.pattern_chips) &&
+            c.back.pattern_chips.length > 0
+        )
+      ).toBe(true);
+
+      // Missing/empty play_steps fails validation
+      const missingPlayStepsUnits = structuredClone(ENGLISH_UNITS);
+      missingPlayStepsUnits[0].cards[0].back.play_steps = [];
+      const missingPlayStepsResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        missingPlayStepsUnits
+      );
+      expect(missingPlayStepsResult.valid).toBe(false);
+      expect(
+        missingPlayStepsResult.errors.some(
+          (e) => e.includes("L1-U1-01") && e.includes("back.play_steps")
+        )
+      ).toBe(true);
+
+      // Malformed play_steps entry fails validation
+      const emptyPlayPromptUnits = structuredClone(ENGLISH_UNITS);
+      emptyPlayPromptUnits[0].cards[0].back.play_steps[1].prompt = "   ";
+      const emptyPlayPromptResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        emptyPlayPromptUnits
+      );
+      expect(emptyPlayPromptResult.valid).toBe(false);
+      expect(
+        emptyPlayPromptResult.errors.some(
+          (e) =>
+            e.includes("L1-U1-01") && e.includes("back.play_steps[1].prompt")
+        )
+      ).toBe(true);
+
+      // Malformed support_ladder fails validation
+      const malformedLadderUnits = structuredClone(ENGLISH_UNITS);
+      malformedLadderUnits[0].cards[0].back.support_ladder.silent_tip = "   ";
+      const malformedLadderResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        malformedLadderUnits
+      );
+      expect(malformedLadderResult.valid).toBe(false);
+      expect(
+        malformedLadderResult.errors.some(
+          (e) =>
+            e.includes("L1-U1-01") &&
+            e.includes("back.support_ladder.silent_tip")
+        )
+      ).toBe(true);
+
+      // TeachingCardBackFace renders directly from canonical play_steps and support_ladder
+      for (const card of PILOT_UNIT_1.cards) {
+        const backHtml = decodeHtmlEntities(
+          renderToStaticMarkup(
+            React.createElement(TeachingCardBackFace, { card })
+          )
+        );
+        for (const step of card.back.play_steps) {
+          expect(backHtml).toContain(step.label);
+          expect(backHtml).toContain(step.prompt);
+        }
+        expect(backHtml).toContain(card.back.support_ladder.steps.join(" → "));
+        expect(backHtml).toContain(card.back.support_ladder.silent_tip);
+      }
     });
 
     it("continues to reject Arabic script on Teaching Card backs while permitting Arabic on teacher_sheet", () => {
@@ -192,6 +287,23 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
         ])
       );
 
+      // Explicit deduplication edge case: voc.food.water and str.sent.i_want both link to
+      // "com.sit.snack_time" and both expand to "com.req.can_i_have" — each must appear once
+      const multiRefResolved = resolveCardTaxonomyLinks({
+        ...card11,
+        taxonomy_refs: ["voc.food.water", "str.sent.i_want"],
+      });
+      expect(
+        multiRefResolved.linked_structures
+          .filter((i: { id: string }) => i.id === "com.sit.snack_time")
+          .map((i: { id: string }) => i.id)
+      ).toEqual(["com.sit.snack_time"]);
+      expect(
+        multiRefResolved.expands_to
+          .filter((i: { id: string }) => i.id === "com.req.can_i_have")
+          .map((i: { id: string }) => i.id)
+      ).toEqual(["com.req.can_i_have"]);
+
       // Every resolved item must exist in MASTER_TAXONOMY and be deduplicated
       for (const group of [
         resolved.prerequisites,
@@ -266,22 +378,39 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
         expect(plainText).toContain(card.teacher_sheet.tpr_and_props);
         expect(plainText).toContain(card.teacher_sheet.teaching_notes);
         expect(plainText).toContain(card.teacher_sheet.common_mistakes);
-
-        const resolved = resolveCardTaxonomyLinks(card);
-        for (const item of [
-          ...resolved.prerequisites,
-          ...resolved.linked_structures,
-          ...resolved.expands_to,
-        ]) {
-          expect(plainText).toContain(item.label);
-        }
       }
 
-      // Spot-check L1-U1-11 taxonomy links section in RTL Arabic labels
-      expect(html).toContain('data-card-taxonomy-links="L1-U1-11"');
-      expect(plainText).toContain("يتطلب:");
-      expect(plainText).toContain("مرتبط بـ:");
-      expect(plainText).toContain("يُمهّد لـ:");
+      // Spot-check L1-U1-01 (apple) and L1-U1-11 (Snack time) taxonomy footers against
+      // independently specified human-readable curriculum labels
+      const card01FooterStart = html.indexOf(
+        'data-card-taxonomy-links="L1-U1-01"'
+      );
+      const card01SectionEnd = html.indexOf("</section>", card01FooterStart);
+      const card01FooterText = stripHtmlTags(
+        html.slice(card01FooterStart, card01SectionEnd)
+      );
+      expect(card01FooterText).toContain("مرتبط بـ:");
+      expect(card01FooterText).toContain("a / an");
+      expect(card01FooterText).toContain("It is a [noun].");
+      expect(card01FooterText).toContain("يُمهّد لـ:");
+      expect(card01FooterText).toContain("I like... / I don't like...");
+      expect(card01FooterText).toContain("big / small");
+
+      const card11FooterStart = html.indexOf(
+        'data-card-taxonomy-links="L1-U1-11"'
+      );
+      const card11SectionEnd = html.indexOf("</section>", card11FooterStart);
+      const card11FooterText = stripHtmlTags(
+        html.slice(card11FooterStart, card11SectionEnd)
+      );
+      expect(card11FooterText).toContain("يتطلب:");
+      expect(card11FooterText).toContain("apple");
+      expect(card11FooterText).toContain("water");
+      expect(card11FooterText).toContain("I want [noun / more].");
+      expect(card11FooterText).toContain("مرتبط بـ:");
+      expect(card11FooterText).toContain("Please / Thank you / You're welcome");
+      expect(card11FooterText).toContain("يُمهّد لـ:");
+      expect(card11FooterText).toContain("Can I have...?");
 
       // Zero raw backend taxonomy slugs anywhere in the rendered Teacher Sheet
       expect(plainText).not.toMatch(/\b(?:voc|str|com)\.[a-z0-9_.]+\b/);

@@ -56,19 +56,40 @@ export interface TeachingCardFront {
   image_prompt?: string;
 }
 
-export interface TeachingCardResponseCues {
-  silent_or_arabic: string;
-  single_word: string;
-  full_phrase: string;
+export interface TeachingCardPatternChip {
+  role: string;
+  pattern: string;
+}
+
+export type TeachingCardStepIcon =
+  | "point"
+  | "move"
+  | "say"
+  | "book"
+  | "ball"
+  | "switch"
+  | "cup"
+  | "apple"
+  | "wave"
+  | "chair";
+
+export interface TeachingCardPlayStep {
+  label: string;
+  prompt: string;
+  icon?: TeachingCardStepIcon;
+}
+
+export interface TeachingCardSupportLadder {
+  steps: [string, string, string];
+  silent_tip: string;
 }
 
 export interface TeachingCardBack {
   target_vocabulary: string[];
+  pattern_chips?: TeachingCardPatternChip[];
   main_dialogue: string;
-  explore_and_discover: string;
-  personal_connection: string;
-  language_expansion: string;
-  response_cues: TeachingCardResponseCues;
+  play_steps: TeachingCardPlayStep[];
+  support_ladder: TeachingCardSupportLadder;
   qr_target: string;
 }
 

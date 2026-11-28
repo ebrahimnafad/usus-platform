@@ -12,6 +12,7 @@ import type {
   TaxonomyCategory,
   TaxonomyItem,
   TeachingCard,
+  TeachingCardStepIcon,
 } from "@/domain/english-types";
 
 export const MASTER_TAXONOMY =
@@ -42,6 +43,19 @@ export const CARD_TYPE_LABELS: Record<EnglishCardType, string> = {
 };
 
 const ARABIC_CHAR_RE = /[\u0600-\u06FF]/;
+
+const VALID_STEP_ICONS: ReadonlySet<string> = new Set<TeachingCardStepIcon>([
+  "point",
+  "move",
+  "say",
+  "book",
+  "ball",
+  "switch",
+  "cup",
+  "apple",
+  "wave",
+  "chair",
+]);
 
 const taxonomyItemById = new Map<string, TaxonomyItem>(
   MASTER_TAXONOMY.items.map((item) => [item.id, item])
@@ -138,6 +152,43 @@ function collectDanglingRefs(
     if (!knownIds.has(ref)) {
       errors.push(`${ownerLabel}: dangling ${fieldLabel} reference "${ref}"`);
     }
+  }
+}
+
+function requireNonEmptyText(
+  value: string,
+  ownerLabel: string,
+  fieldLabel: string,
+  errors: string[]
+): boolean {
+  if (value.trim().length === 0) {
+    errors.push(`${ownerLabel}: ${fieldLabel} must not be empty`);
+    return false;
+  }
+  return true;
+}
+
+function requireArabicText(
+  value: string,
+  ownerLabel: string,
+  fieldLabel: string,
+  errors: string[]
+): void {
+  if (!requireNonEmptyText(value, ownerLabel, fieldLabel, errors)) return;
+  if (!ARABIC_CHAR_RE.test(value)) {
+    errors.push(`${ownerLabel}: ${fieldLabel} must contain Arabic script`);
+  }
+}
+
+function requireEnglishText(
+  value: string,
+  ownerLabel: string,
+  fieldLabel: string,
+  errors: string[]
+): void {
+  if (!requireNonEmptyText(value, ownerLabel, fieldLabel, errors)) return;
+  if (ARABIC_CHAR_RE.test(value)) {
+    errors.push(`${ownerLabel}: ${fieldLabel} must not contain Arabic script`);
   }
 }
 
@@ -248,16 +299,12 @@ function validateUnits(
         );
       }
       if (card.front.image_prompt !== undefined) {
-        if (card.front.image_prompt.trim().length === 0) {
-          errors.push(
-            `Card "${card.card_id}": front.image_prompt must not be empty`
-          );
-        }
-        if (ARABIC_CHAR_RE.test(card.front.image_prompt)) {
-          errors.push(
-            `Card "${card.card_id}": front.image_prompt must not contain Arabic script`
-          );
-        }
+        requireEnglishText(
+          card.front.image_prompt,
+          `Card "${card.card_id}"`,
+          "front.image_prompt",
+          errors
+        );
       }
       if (card.taxonomy_refs.length === 0) {
         errors.push(`Card "${card.card_id}": taxonomy_refs must not be empty`);
@@ -270,32 +317,122 @@ function validateUnits(
         errors
       );
 
+      const cardOwner = `Card "${card.card_id}"`;
+
+      if (card.back.pattern_chips !== undefined) {
+        if (card.back.pattern_chips.length === 0) {
+          errors.push(
+            `${cardOwner}: back.pattern_chips must not be empty when provided`
+          );
+        }
+        for (let i = 0; i < card.back.pattern_chips.length; i++) {
+          const chip = card.back.pattern_chips[i];
+          requireNonEmptyText(
+            chip?.role ?? "",
+            cardOwner,
+            `back.pattern_chips[${i}].role`,
+            errors
+          );
+          requireNonEmptyText(
+            chip?.pattern ?? "",
+            cardOwner,
+            `back.pattern_chips[${i}].pattern`,
+            errors
+          );
+        }
+      }
+
+      if (
+        !Array.isArray(card.back.play_steps) ||
+        card.back.play_steps.length === 0
+      ) {
+        errors.push(
+          `${cardOwner}: back.play_steps must contain at least 1 step`
+        );
+      } else {
+        for (let i = 0; i < card.back.play_steps.length; i++) {
+          const step = card.back.play_steps[i];
+          requireNonEmptyText(
+            step?.label ?? "",
+            cardOwner,
+            `back.play_steps[${i}].label`,
+            errors
+          );
+          requireNonEmptyText(
+            step?.prompt ?? "",
+            cardOwner,
+            `back.play_steps[${i}].prompt`,
+            errors
+          );
+          if (step?.icon !== undefined && !VALID_STEP_ICONS.has(step.icon)) {
+            errors.push(
+              `${cardOwner}: back.play_steps[${i}].icon "${step.icon}" is not a valid step icon`
+            );
+          }
+        }
+      }
+
+      if (
+        !card.back.support_ladder ||
+        !Array.isArray(card.back.support_ladder.steps) ||
+        card.back.support_ladder.steps.length !== 3
+      ) {
+        errors.push(
+          `${cardOwner}: back.support_ladder.steps must contain exactly 3 steps`
+        );
+      } else {
+        for (let i = 0; i < card.back.support_ladder.steps.length; i++) {
+          requireNonEmptyText(
+            card.back.support_ladder.steps[i] ?? "",
+            cardOwner,
+            `back.support_ladder.steps[${i}]`,
+            errors
+          );
+        }
+        requireNonEmptyText(
+          card.back.support_ladder.silent_tip ?? "",
+          cardOwner,
+          "back.support_ladder.silent_tip",
+          errors
+        );
+      }
+
       const backTexts = [
         ...card.back.target_vocabulary,
+        ...(card.back.pattern_chips?.flatMap((chip) => [
+          chip?.role ?? "",
+          chip?.pattern ?? "",
+        ]) ?? []),
         card.back.main_dialogue,
-        card.back.explore_and_discover,
-        card.back.personal_connection,
-        card.back.language_expansion,
-        card.back.response_cues.silent_or_arabic,
-        card.back.response_cues.single_word,
-        card.back.response_cues.full_phrase,
+        ...(Array.isArray(card.back.play_steps)
+          ? card.back.play_steps.flatMap((step) => [
+              step?.label ?? "",
+              step?.prompt ?? "",
+            ])
+          : []),
+        ...(card.back.support_ladder &&
+        Array.isArray(card.back.support_ladder.steps)
+          ? [
+              ...card.back.support_ladder.steps,
+              card.back.support_ladder.silent_tip ?? "",
+            ]
+          : []),
       ];
-      if (backTexts.some((t) => ARABIC_CHAR_RE.test(t))) {
+      if (
+        backTexts.some((t) => typeof t === "string" && ARABIC_CHAR_RE.test(t))
+      ) {
         errors.push(
           `Card "${card.card_id}": card back must be 100% English (found Arabic script)`
         );
       }
 
       if (card.teacher_sheet.prop_tag_ar !== undefined) {
-        if (card.teacher_sheet.prop_tag_ar.trim().length === 0) {
-          errors.push(
-            `Card "${card.card_id}": teacher_sheet.prop_tag_ar must not be empty`
-          );
-        } else if (!ARABIC_CHAR_RE.test(card.teacher_sheet.prop_tag_ar)) {
-          errors.push(
-            `Card "${card.card_id}": teacher_sheet.prop_tag_ar must contain Arabic script`
-          );
-        }
+        requireArabicText(
+          card.teacher_sheet.prop_tag_ar,
+          `Card "${card.card_id}"`,
+          "teacher_sheet.prop_tag_ar",
+          errors
+        );
       }
     }
 
@@ -333,19 +470,9 @@ function validateUnits(
       for (let i = 0; i < unit.unit_props.length; i++) {
         const prop = unit.unit_props[i];
         const prefix = `Unit "${unit.unit_id}" unit_props[${i}]`;
-        if (prop.icon.trim().length === 0) {
-          errors.push(`${prefix}: icon must not be empty`);
-        }
-        if (prop.label_ar.trim().length === 0) {
-          errors.push(`${prefix}: label_ar must not be empty`);
-        } else if (!ARABIC_CHAR_RE.test(prop.label_ar)) {
-          errors.push(`${prefix}: label_ar must contain Arabic script`);
-        }
-        if (prop.label_en.trim().length === 0) {
-          errors.push(`${prefix}: label_en must not be empty`);
-        } else if (ARABIC_CHAR_RE.test(prop.label_en)) {
-          errors.push(`${prefix}: label_en must not contain Arabic script`);
-        }
+        requireNonEmptyText(prop.icon, prefix, "icon", errors);
+        requireArabicText(prop.label_ar, prefix, "label_ar", errors);
+        requireEnglishText(prop.label_en, prefix, "label_en", errors);
       }
     }
   }
