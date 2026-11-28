@@ -178,7 +178,7 @@ function CardThumbnail({
   return (
     <div
       data-card-thumb={cardId}
-      className="flex aspect-[3/4] w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5DEC9] bg-white shadow-2xs"
+      className="flex aspect-[3/4] w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5DEC9] bg-white shadow-2xs"
     >
       {thumbSrc ? (
         <img src={thumbSrc} alt={alt} className="h-full w-full object-cover" />
@@ -198,43 +198,43 @@ function TeacherSheetUnitHeader({
   const cardCountAr = formatEasternNumber(unit.cards.length);
 
   return (
-    <header className="mb-4 border-b-2 border-[#B4782C] pb-3.5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <header className="mb-2.5 border-b-2 border-[#B4782C] pb-2">
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
-          <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-            <LtrIsolate className="rounded-full bg-[#B4782C] px-2.5 py-0.5 font-mono text-white">
+          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+            <LtrIsolate className="rounded-full bg-[#B4782C] px-2 py-0.5 font-mono text-white">
               {unit.unit_id}
             </LtrIsolate>
             <LtrIsolate
               lang="en"
-              className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2.5 py-0.5 text-[#7A4E14]"
+              className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2 py-0.5 text-[#7A4E14]"
             >
               {`${unit.level} · ${level?.name ?? unit.level}`}
             </LtrIsolate>
-            <span className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2.5 py-0.5 text-[#4B525A]">
+            <span className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2 py-0.5 text-[#4B525A]">
               دليل المعلمة · <LtrIsolate>{unit.teacher_sheet_size}</LtrIsolate>
             </span>
             <LtrIsolate
               lang="en"
-              className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2.5 py-0.5 text-[#4B525A]"
+              className="rounded-full border border-[#DDD6C1] bg-[#F5F1E4] px-2 py-0.5 text-[#4B525A]"
             >
               {MASTER_TAXONOMY.dialect}
             </LtrIsolate>
           </div>
-          <h1 className="text-xl font-black tracking-tight">
+          <h1 className="text-lg font-black leading-tight tracking-tight">
             دليل المعلمة — <LtrIsolate lang="en">{unit.title}</LtrIsolate>
           </h1>
-          <p className="mt-0.5 text-xs font-medium text-[#57606A]">
+          <p className="mt-0.5 text-[11px] font-medium text-[#57606A]">
             النطق الصوتي، التوجيهات الحركية، وملاحظات التقديم لجميع البطاقات (
             {cardCountAr} بطاقة).
           </p>
         </div>
 
-        <div className="shrink-0 rounded-xl border border-[#DDD6C1] bg-[#F7F3E7] px-3 py-1.5 text-center">
+        <div className="shrink-0 rounded-xl border border-[#DDD6C1] bg-[#F7F3E7] px-2.5 py-1 text-center">
           <div className="text-[10px] font-bold tracking-wide text-[#6E7781]">
             الأعمار <LtrIsolate>{MASTER_TAXONOMY.age_band}</LtrIsolate>
           </div>
-          <div className="text-sm font-black text-[#9A6018]">
+          <div className="text-xs font-black text-[#9A6018]">
             {cardCountAr} بطاقة
           </div>
         </div>
@@ -242,7 +242,7 @@ function TeacherSheetUnitHeader({
 
       <nav
         aria-label="فهرس البطاقات"
-        className="no-print mt-3 flex flex-wrap gap-1.5 border-t border-[#E8E1CC] pt-2.5"
+        className="no-print mt-2 flex flex-wrap gap-1.5 border-t border-[#E8E1CC] pt-2"
       >
         {unit.cards.map((card) => (
           <a
@@ -266,30 +266,30 @@ function UnitPropBoxCard({
   return (
     <div
       data-unit-prop-box="true"
-      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-2 text-xs"
+      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-1.5 text-[11px]"
     >
-      <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-1">
+      <div className="mb-1 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-0.5">
         <span className="font-extrabold text-[#7A4E14]">
           صندوق وسائل الوحدة
         </span>
         <LtrIsolate
           lang="en"
-          className="rounded bg-[#8A5A19] px-1.5 py-0.5 text-[10px] font-extrabold text-white"
+          className="rounded bg-[#8A5A19] px-1.5 py-0.5 text-[9.5px] font-extrabold text-white"
         >
           Unit Prop Box
         </LtrIsolate>
       </div>
-      <ul className="space-y-1">
+      <ul className="space-y-0.5">
         {props.map((prop, idx) => (
           <li
             key={`${prop.label_en}-${idx}`}
-            className="flex items-center justify-between gap-1.5 text-[11px] leading-tight"
+            className="flex items-center justify-between gap-1 text-[10.5px] leading-tight"
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1">
               <span
                 data-prop-checkbox="true"
                 aria-hidden="true"
-                className="inline-block size-3 shrink-0 rounded-[3px] border border-[#8A5A19] bg-white"
+                className="inline-block size-2.5 shrink-0 rounded-[2px] border border-[#8A5A19] bg-white"
               />
               <span aria-hidden="true">{prop.icon}</span>
               <span className="font-semibold">
@@ -298,7 +298,7 @@ function UnitPropBoxCard({
             </span>
             <LtrIsolate
               lang="en"
-              className="text-[10px] font-medium text-[#6E7781]"
+              className="text-[9.5px] font-medium text-[#6E7781]"
             >
               {prop.label_en}
             </LtrIsolate>
@@ -320,54 +320,57 @@ function TeacherSheetUnitPacing({
     <section
       data-unit-pacing="true"
       aria-labelledby="unit-pacing-heading"
-      className="mb-4 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-3"
+      className="mb-2.5 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-2.5"
     >
-      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-1.5">
+      <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-1">
         <h2
           id="unit-pacing-heading"
-          className="text-sm font-black tracking-tight"
+          className="text-xs font-black tracking-tight"
         >
           توزيع جلسات الوحدة والمراجعة الحلزونية (
           {formatEasternNumber(pacing.length)} جلسات)
         </h2>
-        <LtrIsolate lang="en" className="text-[11px] font-bold text-[#7A4E14]">
+        <LtrIsolate
+          lang="en"
+          className="text-[10.5px] font-bold text-[#7A4E14]"
+        >
           Unit Pacing &amp; Spiral Review
         </LtrIsolate>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3 print:grid-cols-3">
         {pacing.map((session) => (
           <div
             key={session.session}
-            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-2 text-xs"
+            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-1.5 text-[11px]"
           >
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="font-bold">
+            <div className="mb-0.5 flex items-center justify-between gap-1.5">
+              <span className="font-bold leading-tight">
                 <BidiText text={session.title_ar} />
               </span>
-              <LtrIsolate className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-white">
+              <LtrIsolate className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-white">
                 S{session.session}
               </LtrIsolate>
             </div>
-            <div className="mb-1.5 text-left text-[11px] font-semibold text-[#6E7781]">
+            <div className="mb-1 text-left text-[10px] font-semibold leading-tight text-[#6E7781]">
               <LtrIsolate lang="en">{session.title}</LtrIsolate>
             </div>
-            <div className="mb-1 flex flex-wrap items-center gap-1">
-              <span className="text-[10px] font-extrabold text-[#57606A]">
+            <div className="mb-0.5 flex flex-wrap items-center gap-1">
+              <span className="text-[9.5px] font-extrabold text-[#57606A]">
                 جديد:
               </span>
               {session.new_card_ids.map((id) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="rounded bg-[var(--english-ink)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-[#B4782C]"
+                  className="rounded bg-[var(--english-ink)] px-1 py-0.5 font-mono text-[9.5px] font-bold leading-none text-white hover:bg-[#B4782C]"
                 >
                   <LtrIsolate>{id}</LtrIsolate>
                 </a>
               ))}
             </div>
-            <div className="mb-1.5 flex flex-wrap items-center gap-1">
-              <span className="text-[10px] font-extrabold text-[#8A5A19]">
+            <div className="mb-1 flex flex-wrap items-center gap-1">
+              <span className="text-[9.5px] font-extrabold text-[#8A5A19]">
                 مراجعة:
               </span>
               {session.review_card_ids.length > 0 ? (
@@ -375,16 +378,16 @@ function TeacherSheetUnitPacing({
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#7A4E14] hover:bg-[#F5E6C4]"
+                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1 py-0.5 font-mono text-[9.5px] font-bold leading-none text-[#7A4E14] hover:bg-[#F5E6C4]"
                   >
                     <LtrIsolate>{id}</LtrIsolate>
                   </a>
                 ))
               ) : (
-                <span className="text-[10px] text-[#8C959F]">—</span>
+                <span className="text-[9.5px] text-[#8C959F]">—</span>
               )}
             </div>
-            <p className="text-right text-[11px] leading-snug text-[#4B525A]">
+            <p className="text-right text-[10.5px] leading-tight text-[#4B525A]">
               <BidiText text={session.focus_ar} />
             </p>
           </div>
@@ -410,7 +413,7 @@ function TeacherSheetRunningHeader({
   return (
     <header
       data-teacher-sheet-running-header="true"
-      className="mb-3.5 flex items-center justify-between border-b border-[#DDD6C1] pb-2 text-xs"
+      className="mb-2 flex items-center justify-between border-b border-[#DDD6C1] pb-1.5 text-xs"
     >
       <div className="flex items-center gap-2 font-bold">
         <LtrIsolate className="rounded bg-[#B4782C] px-2 py-0.5 font-mono text-[11px] font-extrabold text-white">
@@ -439,7 +442,7 @@ function TeacherSheetRunningFooter({
   return (
     <footer
       data-teacher-sheet-running-footer="true"
-      className="mt-3 flex items-center justify-between border-t border-[#E5DEC9] pt-2 text-[11px] font-medium text-[#6E7781]"
+      className="mt-2 flex items-center justify-between border-t border-[#E5DEC9] pt-1.5 text-[11px] font-medium text-[#6E7781]"
     >
       <span>
         أُسُس · دليل المعلمة · <LtrIsolate>{unitId}</LtrIsolate>
@@ -474,44 +477,43 @@ function TeacherSheetCardEntry({
       id={card.card_id}
       data-teacher-card-id={card.card_id}
       aria-labelledby={`heading-${card.card_id}`}
-      className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] p-3"
+      className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] px-2.5 py-2"
     >
       {/* ── Anchor Row: 3:4 Thumbnail + Identity + Target + IPA + Audio QR ── */}
-      <div className="mb-2 flex items-center justify-between gap-3 border-b border-[#EEE8D6] pb-2">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="mb-1 flex items-center justify-between gap-2.5 border-b border-[#EEE8D6] pb-1">
+        <div className="flex min-w-0 items-center gap-2">
           <CardThumbnail
             cardId={card.card_id}
             alt={card.front.illustration_brief}
             thumbSrc={thumbSrc}
           />
 
-          <div className="min-w-0 space-y-1">
+          <div className="min-w-0 space-y-0.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <LtrIsolate className="rounded-md bg-[var(--english-ink)] px-2 py-0.5 font-mono text-xs font-extrabold text-white">
+              <LtrIsolate className="rounded-md bg-[var(--english-ink)] px-1.5 py-0.5 font-mono text-[11px] font-extrabold leading-none text-white">
                 {String(cardNumber).padStart(2, "0")} · {card.card_id}
               </LtrIsolate>
               <LtrIsolate
                 lang="en"
-                className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2 py-0.5 text-[10px] font-extrabold text-[#7A4E14]"
+                className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2 py-0.5 text-[10px] font-extrabold leading-none text-[#7A4E14]"
               >
                 {CARD_TYPE_LABELS[card.card_type]}
               </LtrIsolate>
+              <h2
+                id={`heading-${card.card_id}`}
+                className="text-xs font-black leading-tight"
+              >
+                <LtrIsolate lang="en">
+                  {card.back.target_vocabulary.join(" · ")}
+                </LtrIsolate>
+              </h2>
             </div>
 
-            <h2
-              id={`heading-${card.card_id}`}
-              className="text-sm font-black leading-snug"
-            >
-              <LtrIsolate lang="en">
-                {card.back.target_vocabulary.join(" · ")}
-              </LtrIsolate>
-            </h2>
-
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
               <span className="font-bold text-[#8A5A19]">النطق الأمريكي:</span>
               <LtrIsolate
                 lang="en"
-                className="rounded border border-[#E5D3B3] bg-[#FBF6E8] px-1.5 py-0.5 font-mono font-bold"
+                className="rounded border border-[#E5D3B3] bg-[#FBF6E8] px-1.5 py-0.5 font-mono leading-none font-bold"
               >
                 {card.teacher_sheet.ipa_american}
               </LtrIsolate>
@@ -532,16 +534,16 @@ function TeacherSheetCardEntry({
       {/* ── Elevated TPR & Props Action Strip ── */}
       <div
         data-tpr-strip={card.card_id}
-        className="mb-2 rounded-lg border border-[#E6DFC8] bg-[#F7F3E3] px-3 py-2 text-xs leading-relaxed"
+        className="mb-1 rounded-lg border border-[#E6DFC8] bg-[#F7F3E3] px-2.5 py-1 text-[11px] leading-tight"
       >
-        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-0.5 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] font-extrabold tracking-wide text-[#8A5A19]">
             الحركة والوسائل · TPR &amp; Props
           </span>
           {card.teacher_sheet.prop_tag_ar && (
             <span
               data-prop-tag="true"
-              className="rounded-full border border-[#D9C498] bg-[var(--english-paper)] px-2 py-0.5 text-[10px] font-extrabold text-[#7A4E14]"
+              className="rounded-full border border-[#D9C498] bg-[var(--english-paper)] px-2 py-0.5 text-[9.5px] font-extrabold leading-none text-[#7A4E14]"
             >
               <BidiText text={card.teacher_sheet.prop_tag_ar} />
             </span>
@@ -553,11 +555,11 @@ function TeacherSheetCardEntry({
       </div>
 
       {/* ── Unified 2-Column RTL Pedagogy Block ── */}
-      <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-1.5 text-[11px] leading-tight sm:grid-cols-2 print:grid-cols-2">
         {PEDAGOGY_COLUMN_GROUPS.map((field) => (
           <div
             key={field.key}
-            className={`rounded-lg px-3 py-2 ${field.boxClass}`}
+            className={`rounded-lg px-2.5 py-1 ${field.boxClass}`}
           >
             <div
               className={`text-[10px] font-extrabold tracking-wide ${field.labelClass}`}
@@ -575,7 +577,7 @@ function TeacherSheetCardEntry({
       {hasTaxonomyLinks && (
         <div
           data-card-taxonomy-links={card.card_id}
-          className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 border-t border-[#EEE8D6] pt-2 text-[11px]"
+          className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 border-t border-[#EEE8D6] pt-1 text-[10px]"
         >
           {TAXONOMY_LINK_GROUPS.map((group) => {
             const items: TaxonomyItem[] = taxonomyLinks[group.key];
@@ -591,7 +593,7 @@ function TeacherSheetCardEntry({
                 {items.map((item) => (
                   <span
                     key={item.id}
-                    className={`inline-flex items-center rounded border px-1.5 py-0.5 font-medium ${group.pillClass}`}
+                    className={`inline-flex items-center rounded border px-1.5 py-0 font-medium ${group.pillClass}`}
                   >
                     <LtrIsolate lang="en">{item.label}</LtrIsolate>
                   </span>
@@ -634,9 +636,13 @@ export function PrintableEnglishTeacherSheet({
       <style>{`
         @page english-teacher-sheet {
           size: A4 portrait;
-          margin: 10mm 11mm 12mm 11mm;
+          margin: 8mm 10mm 8mm 10mm;
         }
         @media print {
+          .english-a4-sheet {
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
           .print-unit-sheet + .print-unit-sheet {
             break-before: page;
             page-break-before: always;
@@ -648,7 +654,7 @@ export function PrintableEnglishTeacherSheet({
         <article
           key={page.pageNumber}
           data-teacher-sheet-page={page.pageNumber}
-          className="print-unit-sheet a4-sheet english-a4-sheet mx-auto box-border flex flex-col justify-between border border-[#E5DEC9] px-7 py-6 text-right shadow-sm print:border-0 print:px-0 print:py-0 print:shadow-none"
+          className="print-unit-sheet a4-sheet english-a4-sheet mx-auto box-border flex flex-col justify-between border border-[#E5DEC9] px-6 py-4 text-right shadow-sm print:border-0 print:px-0 print:py-0 print:shadow-none"
           style={{
             width: "210mm",
             minHeight: "297mm",
@@ -673,7 +679,7 @@ export function PrintableEnglishTeacherSheet({
               />
             )}
 
-            <div className="space-y-3">
+            <div className="space-y-1.5">
               {page.cards.map(({ card, cardNumber }) => (
                 <TeacherSheetCardEntry
                   key={card.card_id}

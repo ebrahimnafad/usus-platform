@@ -8,7 +8,8 @@ import {
   TeachingCardFrontFace,
   TeachingCardView,
 } from "@/components/english/TeachingCardView";
-import EnglishPage from "@/app/english/page";
+import EnglishUnitPage from "@/app/english/unit/[unitId]/page";
+import { withHeadlessEdgePage } from "./helpers/english-browser";
 
 const ARABIC_CHAR_RE = /[\u0600-\u06FF]/;
 
@@ -95,8 +96,11 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
       expect(backHtml).toContain("TODAY&#x27;S WORDS");
     });
 
-    it("renders all 12 Pilot Unit 1 double-sided Teaching Cards inside /english with Front/Back controls", () => {
-      const html = renderToStaticMarkup(React.createElement(EnglishPage));
+    it("renders all 12 Pilot Unit 1 double-sided Teaching Cards inside /english/unit/L1-U1 with Front/Back controls", async () => {
+      const pageEl = await EnglishUnitPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+      });
+      const html = renderToStaticMarkup(pageEl);
 
       for (const card of PILOT_UNIT_1.cards) {
         expect(html).toContain(`data-teaching-card="${card.card_id}"`);
@@ -110,6 +114,57 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
       }
       expect(html).toContain("All Fronts");
       expect(html).toContain("All Backs");
+    });
+
+    it("renders all 12 TeachingCardBackFace cards at 3-column browser grid width without clipping any content", async () => {
+      const backsHtml = PILOT_UNIT_1.cards
+        .map((card) =>
+          renderToStaticMarkup(
+            React.createElement(
+              "div",
+              { style: { width: "296px" } },
+              React.createElement(TeachingCardBackFace, {
+                card,
+                unitId: PILOT_UNIT_1.unit_id,
+              })
+            )
+          )
+        )
+        .join("\n");
+
+      const clippingReport = await withHeadlessEdgePage(
+        { width: 1280, height: 900 },
+        async (page, compiledCss) => {
+          await page.setContent(
+            `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8" /><style>${compiledCss}</style></head><body><div class="grid grid-cols-3 gap-5 p-6">${backsHtml}</div></body></html>`,
+            { waitUntil: "load" }
+          );
+
+          return page.evaluate(() => {
+            return Array.from(
+              document.querySelectorAll<HTMLElement>('[data-card-face="back"]')
+            ).map((cardEl) => ({
+              cardId: cardEl.getAttribute("data-card-id"),
+              clientHeight: cardEl.clientHeight,
+              scrollHeight: cardEl.scrollHeight,
+              clippedPx: Math.max(0, cardEl.scrollHeight - cardEl.clientHeight),
+            }));
+          });
+        }
+      );
+
+      expect(clippingReport).toHaveLength(12);
+      const expectedA6Height = Math.round(296 * (148 / 105));
+      for (const item of clippingReport) {
+        expect(
+          item.clippedPx,
+          `Card ${item.cardId} clipped ${item.clippedPx}px on screen (${item.scrollHeight} > ${item.clientHeight})`
+        ).toBe(0);
+        expect(
+          item.scrollHeight,
+          `Card ${item.cardId} overflowed A6 aspect ratio height (${item.scrollHeight}px > ${expectedA6Height + 2}px)`
+        ).toBeLessThanOrEqual(expectedA6Height + 2);
+      }
     });
   });
 });

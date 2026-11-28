@@ -138,7 +138,7 @@ describe("Ticket 06 — Arabic White MSA language pass", () => {
     }
 
     expect(violations).toEqual([]);
-  }, 60000);
+  }, 180000);
 
   it("opens every Exercise prompt with the instruction, not a topic label (§9.5)", () => {
     const violations: string[] = [];

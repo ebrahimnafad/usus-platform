@@ -12,7 +12,7 @@ import {
 import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEnglishTeacherSheet";
 import { EnglishTeacherSheetPrintModal } from "@/components/english/EnglishTeacherSheetPrintModal";
 import { GET as getEnglishPrintHtml } from "@/app/api/english-print-html/route";
-import EnglishPage from "@/app/english/page";
+import EnglishUnitPage from "@/app/english/unit/[unitId]/page";
 
 describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", () => {
   describe("Live QR URL Wiring", () => {
@@ -154,7 +154,7 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
       }
     });
 
-    it("renders layout selector in EnglishTeacherSheetPrintModal and launch button on /english Pilot Unit 1", () => {
+    it("renders layout selector in EnglishTeacherSheetPrintModal and launch button on /english/unit/L1-U1", async () => {
       const modalHtml = renderToStaticMarkup(
         React.createElement(EnglishTeacherSheetPrintModal, {
           isOpen: true,
@@ -168,9 +168,12 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
       expect(modalHtml).toContain('data-english-print-layout="cards-4up-a6"');
       expect(modalHtml).toContain('data-english-print-layout="teacher-sheet"');
 
-      const hubHtml = renderToStaticMarkup(React.createElement(EnglishPage));
-      expect(hubHtml).toContain('data-english-print-button="true"');
-      expect(hubHtml).toContain('data-unit-id="L1-U1"');
+      const unitPageEl = await EnglishUnitPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+      });
+      const unitHtml = renderToStaticMarkup(unitPageEl);
+      expect(unitHtml).toContain('data-english-print-button="true"');
+      expect(unitHtml).toContain('data-unit-id="L1-U1"');
     });
   });
 });

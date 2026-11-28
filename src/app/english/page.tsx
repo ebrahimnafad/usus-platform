@@ -2,9 +2,9 @@ import React from "react";
 import { EnglishLevelHub } from "@/components/english/EnglishLevelHub";
 
 export const metadata = {
-  title: "أُسُس — Spoken English Acquisition",
+  title: "أُسُس — ركن المحادثة الإنجليزية",
   description:
-    "Oral-first Spoken English curriculum for pre-literacy children (ages 3–6) with double-sided A6 Teaching Cards.",
+    "مسار تأسيسي شفهي للمحادثة الإنجليزية لأطفال ما قبل القراءة والكتابة (٣–٦ سنوات) عبر بطاقات تعليمية مطبوعة ذات وجهين (A6).",
 };
 
 export default function EnglishPage(): React.ReactElement {

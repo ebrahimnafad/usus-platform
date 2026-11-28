@@ -353,5 +353,5 @@ The backend classification graph (authored as structured JSON with a Markdown su
 _Avoid_: Word list, syllabus, scope and sequence
 
 **Acquisition Level**:
-One of three sequential proficiency tiers in the Spoken English curriculum (Foundation, Guided Expression, Spontaneous Conversation) organizing Teaching Cards into ordered Units from zero-English beginner to spontaneous speech.
+One of three sequential proficiency tiers in the Spoken English curriculum—Foundation (`التأسيس والاستيعاب السمعي`), Guided Expression (`التعبير الموجّه وبناء الجملة`), and Spontaneous Conversation (`المحادثة التلقائية والحوار`)—organizing Teaching Cards into ordered Units from zero-English beginner to spontaneous speech.
 _Avoid_: Grade, Reading Level, stage

@@ -208,6 +208,13 @@ function validateTaxonomy(
       errors.push(`Missing acquisition level "${requiredLevel}"`);
     }
   }
+  for (const level of taxonomy.acquisition_levels) {
+    const owner = `Acquisition level "${level.id}"`;
+    requireEnglishText(level.name ?? "", owner, "name", errors);
+    requireArabicText(level.name_ar ?? "", owner, "name_ar", errors);
+    requireEnglishText(level.focus ?? "", owner, "focus", errors);
+    requireArabicText(level.focus_ar ?? "", owner, "focus_ar", errors);
+  }
 
   const cardTypes = new Set<string>(taxonomy.card_types);
   const categoriesByLibrary = new Map<EnglishLibraryId, Set<string>>(
@@ -273,9 +280,18 @@ function validateUnits(
   errors: string[]
 ): void {
   for (const unit of units) {
+    const unitOwner = `Unit "${unit.unit_id}"`;
     if (!levelIds.has(unit.level)) {
-      errors.push(`Unit "${unit.unit_id}": unknown level "${unit.level}"`);
+      errors.push(`${unitOwner}: unknown level "${unit.level}"`);
     }
+    requireEnglishText(unit.title ?? "", unitOwner, "title", errors);
+    requireArabicText(unit.title_ar ?? "", unitOwner, "title_ar", errors);
+    requireArabicText(
+      unit.description_ar ?? "",
+      unitOwner,
+      "description_ar",
+      errors
+    );
     const cardIds = new Set<string>();
     for (const card of unit.cards) {
       if (cardIds.has(card.card_id)) {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import EnglishPage from "@/app/english/page";
+import EnglishUnitPage from "@/app/english/unit/[unitId]/page";
 import {
   MASTER_TAXONOMY,
   PILOT_UNIT_1,
@@ -153,18 +154,49 @@ describe("English Ticket 01 — Curriculum Catalog & /english Level Hub", () => 
     });
   });
 
-  describe("/english Level Hub Route", () => {
-    it("renders the three Acquisition Levels, Pilot Unit 1 ('Me & My World'), 12 Teaching Cards, card-type badges, and taxonomy links", () => {
+  describe("/english Level Hub & /english/unit/[unitId] Routes", () => {
+    it("renders /english in Arabic-first RTL with grade-k-style Acquisition Level and Unit cards, and zero raw taxonomy dumps", () => {
       const html = renderToStaticMarkup(React.createElement(EnglishPage));
 
-      // Three Acquisition Levels
+      expect(html).toContain('data-english-hub="true"');
+      expect(html).toContain('dir="rtl"');
+      expect(html).toContain('lang="ar"');
+
+      // Three Acquisition Levels with Arabic titles, isolated English names, SVG visual models, and home-card-lip
+      expect(html).toContain('data-level-card="l1"');
+      expect(html).toContain('data-level-card="l2"');
+      expect(html).toContain('data-level-card="l3"');
+      expect(html).toContain("التأسيس والاستيعاب السمعي");
+      expect(html).toContain("التعبير الموجّه وبناء الجملة");
+      expect(html).toContain("المحادثة التلقائية والحوار");
       expect(html).toContain("Foundation");
       expect(html).toContain("Guided Expression");
       expect(html).toContain("Spontaneous Conversation");
+      expect(html).toContain("home-card-lip");
 
-      // Pilot Unit 1
-      expect(html).toContain("L1-U1");
+      // Pilot Unit 1 summary card linking to /english/unit/L1-U1
+      expect(html).toContain('data-unit-card="l1-u1"');
+      expect(html).toContain('data-unit-card-preview="L1-U1"');
+      expect(html).toContain("أنا وعالمي");
       expect(html).toContain("Me &amp; My World");
+      expect(html).toContain('href="/english/unit/L1-U1"');
+
+      // No bottom Master Curriculum Taxonomy dump or raw slugs on /english
+      expect(html).not.toContain("data-library-id=");
+      expect(html).not.toContain("Taxonomy Links");
+      expect(html).not.toContain("voc.food.apple");
+    });
+
+    it("renders /english/unit/L1-U1 with all 12 Teaching Cards, 5 card-type badges, print/Teacher Sheet actions, and zero raw taxonomy links or image prompts", async () => {
+      const pageEl = await EnglishUnitPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+      });
+      const html = renderToStaticMarkup(pageEl);
+
+      expect(html).toContain('data-english-unit-page="L1-U1"');
+      expect(html).toContain("أنا وعالمي");
+      expect(html).toContain("Me &amp; My World");
+      expect(html).toContain('href="/english/unit/L1-U1/teacher-sheet"');
 
       // All 12 Teaching Cards
       for (let i = 1; i <= 12; i += 1) {
@@ -179,12 +211,11 @@ describe("English Ticket 01 — Curriculum Catalog & /english Level Hub", () => 
       expect(html).toContain("Grammar Pattern Card");
       expect(html).toContain("Conversation Card");
 
-      // Taxonomy links & libraries
-      expect(html).toContain("voc.food.apple");
-      expect(html).toContain("com.conv.play_and_share");
-      expect(html).toContain("Vocabulary");
-      expect(html).toContain("Language Structure");
-      expect(html).toContain("Communication");
+      // Zero per-card Taxonomy Links or Copy Prompt clutter
+      expect(html).not.toContain("Taxonomy Links");
+      expect(html).not.toContain("voc.food.apple");
+      expect(html).not.toContain("Copy Prompt");
+      expect(html).not.toContain("data-image-prompt-panel");
     });
   });
 });

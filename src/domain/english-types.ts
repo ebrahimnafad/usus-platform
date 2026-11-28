@@ -18,7 +18,9 @@ export type EnglishCardType =
 export interface AcquisitionLevel {
   id: AcquisitionLevelId;
   name: string;
+  name_ar: string;
   focus: string;
+  focus_ar: string;
 }
 
 export interface TaxonomyCategory {
@@ -136,6 +138,8 @@ export interface EnglishUnit {
   unit_id: string;
   level: AcquisitionLevelId;
   title: string;
+  title_ar: string;
+  description_ar: string;
   card_size: string;
   print_layout: string;
   teacher_sheet_size: string;

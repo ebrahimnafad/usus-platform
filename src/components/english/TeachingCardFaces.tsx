@@ -222,31 +222,31 @@ export function TeachingCardBackFace({
       lang="en"
       data-card-face="back"
       data-card-id={card.card_id}
-      className="relative flex aspect-[105/148] w-full flex-col justify-between overflow-hidden rounded-2xl border border-amber-200/80 bg-[#FFFDF6] p-3 pt-3.5 text-left shadow-xs"
+      className="relative flex aspect-[105/148] w-full flex-col justify-between rounded-2xl border border-amber-200/80 bg-[#FFFDF6] p-2 pt-2.5 text-left shadow-xs"
     >
       <div
         data-card-type-accent={card.card_type}
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-1.5 ${typeStyle.strip}`}
+        className={`absolute inset-x-0 top-0 h-1.5 rounded-t-2xl ${typeStyle.strip}`}
       />
 
       {/* Top Header + Zone 1 + Zone 2 + Zone 3 */}
-      <div className="space-y-2">
+      <div className="space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full border border-slate-200/90 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-slate-700">
+          <span className="rounded-full border border-slate-200/90 bg-white px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide text-slate-700">
             {formattedCardId}
           </span>
           <span
             data-card-type-badge={typeStyle.badge}
-            className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${typeStyle.badge}`}
+            className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${typeStyle.badge}`}
           >
             {CARD_TYPE_LABELS[card.card_type]}
           </span>
         </div>
 
         {/* Zone 1: TODAY'S WORDS or TODAY'S PATTERNS */}
-        <div className="flex flex-col items-center gap-1.5">
-          <span className="rounded-full bg-orange-500 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white uppercase">
+        <div className="flex flex-col items-center gap-1">
+          <span className="rounded-full bg-orange-500 px-2.5 py-0.5 text-[9.5px] font-extrabold tracking-wider text-white uppercase">
             {isPatternCard ? "TODAY'S PATTERNS" : "TODAY'S WORDS"}
           </span>
 
@@ -255,23 +255,23 @@ export function TeachingCardBackFace({
               {patternChips.map((chip) => (
                 <div
                   key={`${chip.role}-${chip.pattern}`}
-                  className="rounded-xl border border-violet-200/80 bg-violet-100/80 px-2 py-1.5 text-center"
+                  className="rounded-xl border border-violet-200/80 bg-violet-100/80 px-2 py-0.5 text-center"
                 >
-                  <div className="text-[10px] font-extrabold tracking-wider text-violet-700 uppercase">
+                  <div className="text-[9px] leading-tight font-extrabold tracking-wider text-violet-700 uppercase">
                     {chip.role}
                   </div>
-                  <div className="text-[14px] leading-tight font-extrabold text-violet-950">
+                  <div className="text-[12.5px] leading-tight font-extrabold text-violet-950">
                     {chip.pattern}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-1">
               {card.back.target_vocabulary.map((word) => (
                 <span
                   key={word}
-                  className="rounded-full border border-amber-200/70 bg-amber-100/90 px-3.5 py-0.5 text-[15px] leading-tight font-extrabold text-amber-950"
+                  className="rounded-full border border-amber-200/70 bg-amber-100/90 px-3 py-0.5 text-[13.5px] leading-tight font-extrabold text-amber-950"
                 >
                   {word}
                 </span>
@@ -281,10 +281,10 @@ export function TeachingCardBackFace({
         </div>
 
         {/* Zone 2: SAY IT */}
-        <div className="flex items-center gap-2.5 rounded-xl border border-sky-200/70 bg-sky-50/90 px-2.5 py-2">
+        <div className="flex items-center gap-2 rounded-xl border border-sky-200/70 bg-sky-50/90 px-2 py-1">
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -292,41 +292,41 @@ export function TeachingCardBackFace({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="h-5 w-5 shrink-0 text-sky-600"
+            className="h-4 w-4 shrink-0 text-sky-600"
           >
             <path d="m3 11 18-5v12L3 14v-3z" />
             <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
           </svg>
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-extrabold tracking-wider text-sky-700 uppercase">
+            <div className="text-[9px] leading-tight font-extrabold tracking-wider text-sky-700 uppercase">
               SAY IT
             </div>
-            <p className="text-[13.5px] leading-snug font-extrabold text-slate-900">
+            <p className="text-[12px] leading-tight font-extrabold text-slate-900">
               {card.back.main_dialogue}
             </p>
           </div>
         </div>
 
         {/* Zone 3: LET'S PLAY (3-step sequence) */}
-        <div className="space-y-1">
-          <span className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white uppercase">
+        <div className="space-y-0.5">
+          <span className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-[9.5px] font-extrabold tracking-wider text-white uppercase">
             LET&apos;S PLAY
           </span>
-          <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white/95 px-2.5 py-0.5">
+          <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white/95 px-2 py-0.5">
             {playSteps.slice(0, 3).map((step, index) => (
               <div
                 key={`${step.label}-${index}`}
-                className="flex items-center gap-2 py-1"
+                className="flex items-center gap-1.5 py-0.5"
               >
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-extrabold text-white">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[9.5px] font-extrabold text-white">
                   {index + 1}
                 </span>
                 <StepPictogram icon={step.icon ?? "point"} />
                 <div className="min-w-0 flex-1 leading-tight">
-                  <div className="text-[12px] font-extrabold text-emerald-950">
+                  <div className="text-[11px] leading-tight font-extrabold text-emerald-950">
                     {step.label}
                   </div>
-                  <div className="text-[11px] leading-snug text-slate-700">
+                  <div className="text-[10.5px] leading-tight text-slate-700">
                     {step.prompt}
                   </div>
                 </div>
@@ -337,27 +337,27 @@ export function TeachingCardBackFace({
       </div>
 
       {/* Zone 4: GROW THE LANGUAGE + Adult Guidance Footer & QR */}
-      <div className="mt-1.5 space-y-1">
+      <div className="mt-1 space-y-0.5">
         <div
           data-response-cues="true"
-          className={`rounded-xl border px-2.5 py-1.5 ${
+          className={`rounded-xl border px-2 py-1 ${
             isPatternCard
               ? "border-violet-200/80 bg-violet-50/90"
               : "border-amber-200/80 bg-amber-50/90"
           }`}
         >
           <div
-            className={`flex items-center gap-1 text-[10px] font-extrabold tracking-wider uppercase ${
+            className={`flex items-center gap-1 text-[9px] leading-tight font-extrabold tracking-wider uppercase ${
               isPatternCard ? "text-violet-700" : "text-orange-700"
             }`}
           >
             <span aria-hidden="true">{isPatternCard ? "★" : "♥"}</span>
             <span>GROW THE LANGUAGE</span>
           </div>
-          <div className="mt-0.5 text-[12px] leading-tight font-extrabold text-slate-900">
+          <div className="mt-0.5 text-[11px] leading-tight font-extrabold text-slate-900">
             {supportSteps.join(" → ")}
           </div>
-          <div className="mt-0.5 text-[11px] leading-tight italic text-slate-600">
+          <div className="mt-0.5 text-[10px] leading-tight italic text-slate-600">
             {silentTip}
           </div>
         </div>
@@ -370,11 +370,11 @@ export function TeachingCardBackFace({
             data-qr-slot="true"
             data-qr-target={qrValue}
             title={qrValue}
-            className="shrink-0 rounded-lg border border-slate-200 bg-white p-1"
+            className="shrink-0 rounded-lg border border-slate-200 bg-white p-0.5"
           >
             <QrCodeSvg
               value={qrValue}
-              sizePx={36}
+              sizePx={32}
               quietZone={0}
               ariaLabel={`QR code for ${card.card_id}`}
             />

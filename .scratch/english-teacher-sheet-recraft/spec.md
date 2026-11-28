@@ -60,9 +60,9 @@ Recraft the **Teacher Sheet** (`دليل المعلمة`) into an RTL-anchored (
 ## Out of Scope
 
 - Generating or committing actual `public/images/english/thumbs/*.webp` raster files (the user will generate thumbnails externally per the updated `public/images/english/README.md` `sharp` instructions).
-- Modifying the physical A6 **Teaching Card** fronts, backs, or 2-up/4-up card deck print layouts.
 - Authoring new Spoken English Units beyond Pilot Unit 1 (`L1-U1`).
 
 ## Further Notes
 
-- Check whether `docs/adr/0022` should be supplemented with an ADR for the RTL-first Teacher Sheet layout, `?play=` audio QR target, and dynamic pagination once implementation begins.
+- `TeachingCardBackFace` typography and spacing are tuned so all 12 cards fit their `105:148` A6 aspect box at 3-column desktop grid width without clipping (`overflow-hidden` removed), and `PrintableEnglishTeacherSheet` page density is verified in headless Edge and `computeSmartPageSlices` to fit cleanly within 4 physical A4 pages.
+- `docs/adr/0022-english-fold-and-cut-arabic-teacher-sheet-and-raster-art.md` documents the RTL-first Teacher Sheet layout, `?play=` audio QR target, and dynamic `2 + 4×N` pagination.

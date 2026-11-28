@@ -11,7 +11,7 @@ import { TeachingCardBackFace } from "@/components/english/TeachingCardFaces";
 import type { EnglishCardType } from "@/domain/english-types";
 import { EnglishTeacherSheetPrintModal } from "@/components/english/EnglishTeacherSheetPrintModal";
 import { GET as getEnglishPrintHtml } from "@/app/api/english-print-html/route";
-import EnglishPage from "@/app/english/page";
+import EnglishUnitPage from "@/app/english/unit/[unitId]/page";
 
 describe("English Ticket 05 — 2-up A6 Fold-and-Cut & Card-Type Ergonomics", () => {
   describe("Seam 1: 2-up A6 Fold-and-Cut Page Builder & Deck Renderer", () => {
@@ -84,8 +84,11 @@ describe("English Ticket 05 — 2-up A6 Fold-and-Cut & Card-Type Ergonomics", ()
       expect(modalHtml).toContain("١٢ بطاقة");
       expect(modalHtml).toContain("٦ صفحات وجه واحد للطي والقص");
 
-      const hubHtml = renderToStaticMarkup(React.createElement(EnglishPage));
-      expect(hubHtml).toContain("Print A6 Cards / PDF");
+      const unitPageEl = await EnglishUnitPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+      });
+      const unitHtml = renderToStaticMarkup(unitPageEl);
+      expect(unitHtml).toContain("طباعة البطاقات (A6)");
     });
   });
 

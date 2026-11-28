@@ -42,17 +42,13 @@ describe("English Ticket 07 — Character & Style Bible, Copyable image_prompt, 
     });
   });
 
-  describe("Seam 2: TeachingCardView Copy Prompt UI", () => {
-    it("displays image_prompt and Copy Prompt button in TeachingCardView while keeping them off physical printed card faces", () => {
+  describe("Seam 2: TeachingCardView Clean Teacher-Facing UI", () => {
+    it("keeps image_prompt and Copy Prompt off TeachingCardView and physical printed card faces", () => {
       const card = PILOT_UNIT_1.cards[0];
-      const prompt = card.front.image_prompt!;
 
       const viewHtml = renderToStaticMarkup(
         React.createElement(TeachingCardView, { card })
       );
-      expect(viewHtml.replaceAll("&#x27;", "'")).toContain(prompt);
-      expect(viewHtml).toContain("Copy Prompt");
-
       const frontHtml = renderToStaticMarkup(
         React.createElement(TeachingCardFrontFace, { card })
       );
@@ -66,9 +62,18 @@ describe("English Ticket 07 — Character & Style Bible, Copyable image_prompt, 
         React.createElement(PrintableEnglishCardDeck, { unit: PILOT_UNIT_1 })
       );
 
-      for (const printedHtml of [frontHtml, backHtml, foldHtml, duplexHtml]) {
-        expect(printedHtml).not.toContain("Copy Prompt");
-        expect(printedHtml).not.toContain("3:4 vertical portrait aspect ratio");
+      for (const renderedHtml of [
+        viewHtml,
+        frontHtml,
+        backHtml,
+        foldHtml,
+        duplexHtml,
+      ]) {
+        expect(renderedHtml).not.toContain("Copy Prompt");
+        expect(renderedHtml).not.toContain("data-image-prompt-panel");
+        expect(renderedHtml).not.toContain(
+          "3:4 vertical portrait aspect ratio"
+        );
       }
     });
   });

@@ -7,17 +7,23 @@
     {
       "id": "L1",
       "name": "Foundation",
-      "focus": "Comprehensible input, listening, pointing, TPR, and 1-word or short chunk responses."
+      "name_ar": "التأسيس والاستيعاب السمعي",
+      "focus": "Comprehensible input, listening, pointing, TPR, and 1-word or short chunk responses.",
+      "focus_ar": "الاستماع الفعّال، الإشارة، الاستجابة الحركية (TPR)، والنطق بكلمة أو عبارة قصيرة."
     },
     {
       "id": "L2",
       "name": "Guided Expression",
-      "focus": "Short functional sentences, daily Q&A, pronoun-verb linking, and guided substitution."
+      "name_ar": "التعبير الموجّه وبناء الجملة",
+      "focus": "Short functional sentences, daily Q&A, pronoun-verb linking, and guided substitution.",
+      "focus_ar": "بناء الجمل الوظيفية القصيرة، الأسئلة اليومية، وربط الضمائر بالأفعال."
     },
     {
       "id": "L3",
       "name": "Spontaneous Conversation",
-      "focus": "Full sentences, multi-turn exchanges, follow-up questions, and simple storytelling."
+      "name_ar": "المحادثة التلقائية والحوار",
+      "focus": "Full sentences, multi-turn exchanges, follow-up questions, and simple storytelling.",
+      "focus_ar": "الحوار متعدّد الأدوار، الأسئلة المتابعة، والتعبير الحرّ بجمل كاملة."
     }
   ],
   "card_types": [
