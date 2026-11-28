@@ -285,6 +285,18 @@ function validateUnits(
           `Card "${card.card_id}": card back must be 100% English (found Arabic script)`
         );
       }
+
+      if (card.teacher_sheet.prop_tag_ar !== undefined) {
+        if (card.teacher_sheet.prop_tag_ar.trim().length === 0) {
+          errors.push(
+            `Card "${card.card_id}": teacher_sheet.prop_tag_ar must not be empty`
+          );
+        } else if (!ARABIC_CHAR_RE.test(card.teacher_sheet.prop_tag_ar)) {
+          errors.push(
+            `Card "${card.card_id}": teacher_sheet.prop_tag_ar must contain Arabic script`
+          );
+        }
+      }
     }
 
     if (unit.pacing) {

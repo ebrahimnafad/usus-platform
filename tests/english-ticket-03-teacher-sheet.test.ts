@@ -173,6 +173,46 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       );
     });
 
+    it("renders each card with a 3:4 thumbnail (falling back to full WebP or inline SVG), elevated TPR & Props strip with prop_tag_ar, and 2-column RTL pedagogy block", () => {
+      const thumbMap = {
+        "L1-U1-01": "/images/english/thumbs/L1-U1-01.webp",
+        "L1-U1-02": "/images/english/L1-U1-02.webp",
+      };
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+          cardThumbMap: thumbMap,
+        })
+      );
+      const html = decodeHtmlEntities(rawHtml);
+      const plainText = stripHtmlTags(rawHtml);
+
+      for (const card of PILOT_UNIT_1.cards) {
+        expect(html).toContain(`data-card-thumb="${card.card_id}"`);
+        expect(html).toContain(`data-tpr-strip="${card.card_id}"`);
+        expect(plainText).toContain(card.teacher_sheet.prop_tag_ar!);
+      }
+
+      // 3-step thumbnail fallback chain: thumb WebP -> full WebP -> inline SVG
+      expect(html).toContain('src="/images/english/thumbs/L1-U1-01.webp"');
+      expect(html).toContain('src="/images/english/L1-U1-02.webp"');
+      const card3Chunk = html.slice(
+        html.indexOf('data-card-thumb="L1-U1-03"'),
+        html.indexOf('data-tpr-strip="L1-U1-03"')
+      );
+      expect(card3Chunk).toContain("<svg");
+      expect(card3Chunk).not.toContain("<img");
+
+      // Unified 2-column RTL pedagogy block: كيف تُقدّمينها؟ (right) before تجنّبي (left)
+      const firstCardIdx = html.indexOf('data-teacher-card-id="L1-U1-01"');
+      const tprIdx = html.indexOf('data-tpr-strip="L1-U1-01"', firstCardIdx);
+      const notesIdx = html.indexOf("كيف تُقدّمينها؟", firstCardIdx);
+      const mistakesIdx = html.indexOf("تجنّبي", firstCardIdx);
+      expect(tprIdx).toBeGreaterThan(firstCardIdx);
+      expect(notesIdx).toBeGreaterThan(tprIdx);
+      expect(mistakesIdx).toBeGreaterThan(notesIdx);
+    });
+
     it("supports dashboardOnly mode rendering only Page 1 (Unit Dashboard & Prop Box) while omitting Pages 2–4", () => {
       const rawHtml = renderToStaticMarkup(
         React.createElement(PrintableEnglishTeacherSheet, {

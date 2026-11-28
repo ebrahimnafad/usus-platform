@@ -75,6 +75,7 @@ export interface TeachingCardBack {
 export interface TeachingCardTeacherSheet {
   ipa_american: string;
   audio_ref: string;
+  prop_tag_ar?: string;
   tpr_and_props: string;
   teaching_notes: string;
   common_mistakes: string;

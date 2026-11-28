@@ -91,6 +91,39 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
       expect(result.errors.some((e) => e.includes("L1-U1-99"))).toBe(true);
     });
 
+    it("populates prop_tag_ar for all 12 L1-U1 cards and validates prop_tag_ar in validateEnglishCatalog", () => {
+      for (const card of PILOT_UNIT_1.cards) {
+        expect(card.teacher_sheet.prop_tag_ar).toBeDefined();
+        expect(card.teacher_sheet.prop_tag_ar!.trim().length).toBeGreaterThan(
+          0
+        );
+        expect(ARABIC_RE.test(card.teacher_sheet.prop_tag_ar!)).toBe(true);
+      }
+
+      const emptyPropTagUnits = structuredClone(ENGLISH_UNITS);
+      emptyPropTagUnits[0].cards[0].teacher_sheet.prop_tag_ar = "   ";
+      const emptyResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        emptyPropTagUnits
+      );
+      expect(emptyResult.valid).toBe(false);
+      expect(emptyResult.errors.some((e) => e.includes("prop_tag_ar"))).toBe(
+        true
+      );
+
+      const englishOnlyPropTagUnits = structuredClone(ENGLISH_UNITS);
+      englishOnlyPropTagUnits[0].cards[0].teacher_sheet.prop_tag_ar =
+        "Red apple";
+      const englishOnlyResult = validateEnglishCatalog(
+        MASTER_TAXONOMY,
+        englishOnlyPropTagUnits
+      );
+      expect(englishOnlyResult.valid).toBe(false);
+      expect(
+        englishOnlyResult.errors.some((e) => e.includes("prop_tag_ar"))
+      ).toBe(true);
+    });
+
     it("defines 6 consolidated unit_props for L1-U1 and validates unit_props fields in validateEnglishCatalog", () => {
       expect(PILOT_UNIT_1.unit_props).toBeDefined();
       expect(PILOT_UNIT_1.unit_props).toHaveLength(6);
@@ -220,7 +253,7 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
       }
     });
 
-    it("renders Arabic pedagogical guidance and resolved prerequisites, linked_structures, and expands_to per card section", () => {
+    it("renders Arabic pedagogical guidance and compact RTL taxonomy footer (يتطلب: / مرتبط بـ: / يُمهّد لـ:) with human-readable labels and zero raw slugs", () => {
       const rawHtml = renderToStaticMarkup(
         React.createElement(PrintableEnglishTeacherSheet, {
           unit: PILOT_UNIT_1,
@@ -240,12 +273,18 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
           ...resolved.linked_structures,
           ...resolved.expands_to,
         ]) {
-          expect(html).toContain(item.id);
+          expect(plainText).toContain(item.label);
         }
       }
 
-      // Spot-check L1-U1-11 taxonomy links section
+      // Spot-check L1-U1-11 taxonomy links section in RTL Arabic labels
       expect(html).toContain('data-card-taxonomy-links="L1-U1-11"');
+      expect(plainText).toContain("يتطلب:");
+      expect(plainText).toContain("مرتبط بـ:");
+      expect(plainText).toContain("يُمهّد لـ:");
+
+      // Zero raw backend taxonomy slugs anywhere in the rendered Teacher Sheet
+      expect(plainText).not.toMatch(/\b(?:voc|str|com)\.[a-z0-9_.]+\b/);
     });
 
     it("surfaces pacing and taxonomy links on /english/unit/L1-U1/teacher-sheet and /api/english-print-html", async () => {

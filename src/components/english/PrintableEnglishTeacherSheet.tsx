@@ -11,6 +11,8 @@ import type {
   TeachingCard,
 } from "@/domain/english-types";
 import { BidiText, LtrIsolate } from "@/components/english/bidi-text";
+import { TeachingCardIllustration } from "@/components/english/TeachingCardIllustrations";
+import { getAvailableEnglishCardThumbMap } from "@/lib/english-card-art";
 import { formatEasternNumber } from "@/lib/numerals";
 import { buildEnglishTeacherAudioQrUrl, generateQrSvgPath } from "@/lib/qr";
 
@@ -21,6 +23,11 @@ export interface PrintableEnglishTeacherSheetProps {
    * scannable QR target URLs for the Unit header and each card.
    */
   qrOrigin?: string;
+  /**
+   * Optional pre-resolved `card_id -> thumbnail URL` map; defaults to
+   * filesystem resolution (`thumbs/<id>.webp` → `<id>.webp` → SVG fallback).
+   */
+  cardThumbMap?: Record<string, string>;
   /**
    * When true, renders only Page 1 (Unit Dashboard, Unit Prop Box, and first
    * two cards) for quick pre-class prep or 1-page printing.
@@ -123,18 +130,12 @@ function AudioQrBadge({
   );
 }
 
-const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
-  key: "tpr_and_props" | "teaching_notes" | "common_mistakes";
+const PEDAGOGY_COLUMN_GROUPS: ReadonlyArray<{
+  key: "teaching_notes" | "common_mistakes";
   label: string;
   boxClass: string;
   labelClass: string;
 }> = [
-  {
-    key: "tpr_and_props",
-    label: "الحركة والوسائل · TPR & Props",
-    boxClass: "border border-[#E6DFC8] bg-[#F7F3E3]",
-    labelClass: "text-[#8A5A19]",
-  },
   {
     key: "teaching_notes",
     label: "كيف تُقدّمينها؟ · Teaching Notes",
@@ -151,22 +152,22 @@ const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
 
 const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
   key: "prerequisites" | "linked_structures" | "expands_to";
-  label: string;
+  labelAr: string;
   pillClass: string;
 }> = [
   {
     key: "prerequisites",
-    label: "Prerequisites",
+    labelAr: "يتطلب:",
     pillClass: "border-[#DDD6C1] bg-[#F5F1E4] text-[#24292F]",
   },
   {
     key: "linked_structures",
-    label: "Linked Structures",
+    labelAr: "مرتبط بـ:",
     pillClass: "border-[#E6CFA3] bg-[#FCF5E5] text-[#7A4E14]",
   },
   {
     key: "expands_to",
-    label: "Expands To",
+    labelAr: "يُمهّد لـ:",
     pillClass: "border-[#C8DFC8] bg-[#EEF6EE] text-[#265836]",
   },
 ];
@@ -181,10 +182,13 @@ const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
 export function PrintableEnglishTeacherSheet({
   unit,
   qrOrigin,
+  cardThumbMap,
   dashboardOnly = false,
   renderCardAudio,
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
   const level = getAcquisitionLevel(unit.level);
+  const resolvedThumbMap =
+    cardThumbMap ?? getAvailableEnglishCardThumbMap(unit.cards);
   const allPages = paginateTeacherSheetCards(unit.cards);
   const pages = dashboardOnly ? allPages.slice(0, 1) : allPages;
   const totalPages = pages.length;
@@ -477,6 +481,7 @@ export function PrintableEnglishTeacherSheet({
               {/* ── Cards on this A4 Page ── */}
               <div className="space-y-3">
                 {page.cards.map(({ card, cardNumber }) => {
+                  const thumbSrc = resolvedThumbMap[card.card_id];
                   const taxonomyLinks = resolveCardTaxonomyLinks(card);
                   const hasTaxonomyLinks = TAXONOMY_LINK_GROUPS.some(
                     (group) => taxonomyLinks[group.key].length > 0
@@ -490,62 +495,104 @@ export function PrintableEnglishTeacherSheet({
                       aria-labelledby={`heading-${card.card_id}`}
                       className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] p-3"
                     >
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#EEE8D6] pb-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            dir="ltr"
-                            className="rounded-md bg-[#24292F] px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                      {/* ── Anchor Row: 3:4 Thumbnail + Identity + Target + IPA + Audio QR ── */}
+                      <div className="mb-2 flex items-center justify-between gap-3 border-b border-[#EEE8D6] pb-2">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div
+                            data-card-thumb={card.card_id}
+                            className="flex aspect-[3/4] w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5DEC9] bg-white shadow-2xs"
                           >
-                            {String(cardNumber).padStart(2, "0")} ·{" "}
-                            {card.card_id}
-                          </span>
-                          <h2
-                            id={`heading-${card.card_id}`}
-                            dir="ltr"
-                            className="text-sm font-black text-[#24292F]"
-                          >
-                            {card.back.target_vocabulary.join(" · ")}
-                          </h2>
+                            {thumbSrc ? (
+                              <img
+                                src={thumbSrc}
+                                alt={card.front.illustration_brief}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <TeachingCardIllustration cardId={card.card_id} />
+                            )}
+                          </div>
+
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                dir="ltr"
+                                className="rounded-md bg-[#24292F] px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                              >
+                                {String(cardNumber).padStart(2, "0")} ·{" "}
+                                {card.card_id}
+                              </span>
+                              <span
+                                dir="ltr"
+                                className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2 py-0.5 text-[10px] font-extrabold text-[#7A4E14]"
+                              >
+                                {CARD_TYPE_LABELS[card.card_type]}
+                              </span>
+                            </div>
+
+                            <h2
+                              id={`heading-${card.card_id}`}
+                              dir="ltr"
+                              className="text-sm font-black leading-snug text-[#24292F]"
+                            >
+                              {card.back.target_vocabulary.join(" · ")}
+                            </h2>
+
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                              <span className="font-bold text-[#8A5A19]">
+                                النطق الأمريكي:
+                              </span>
+                              <span
+                                dir="ltr"
+                                lang="en"
+                                className="rounded border border-[#E5D3B3] bg-[#FBF6E8] px-1.5 py-0.5 font-mono font-bold text-[#24292F]"
+                              >
+                                {card.teacher_sheet.ipa_american}
+                              </span>
+                            </div>
+                          </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            dir="ltr"
-                            className="rounded-full border border-[#E5D3B3] bg-[#FBF2DF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7A4E14]"
-                          >
-                            {CARD_TYPE_LABELS[card.card_type]}
-                          </span>
-                          <AudioQrBadge
-                            qrUrl={buildEnglishTeacherAudioQrUrl({
-                              origin: qrOrigin,
-                              unitId: unit.unit_id,
-                              cardId: card.card_id,
-                            })}
-                            labelAr="استماع"
-                            ariaLabel={`رمز QR لتشغيل صوت البطاقة ${card.card_id}`}
-                            dataAttr={{ kind: "card", cardId: card.card_id }}
-                          />
-                        </div>
+                        <AudioQrBadge
+                          qrUrl={buildEnglishTeacherAudioQrUrl({
+                            origin: qrOrigin,
+                            unitId: unit.unit_id,
+                            cardId: card.card_id,
+                          })}
+                          labelAr="استماع"
+                          ariaLabel={`رمز QR لتشغيل صوت البطاقة ${card.card_id}`}
+                          dataAttr={{ kind: "card", cardId: card.card_id }}
+                        />
                       </div>
 
                       {renderCardAudio?.(card)}
 
-                      <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
-                        <div className="rounded-lg border border-[#E5D3B3] bg-[#FBF6E8] px-3 py-2">
-                          <div className="text-[10px] font-extrabold tracking-wide text-[#8A5A19]">
-                            النطق الأمريكي ·{" "}
-                            <LtrIsolate>American English IPA</LtrIsolate>
-                          </div>
-                          <div
-                            dir="ltr"
-                            lang="en"
-                            className="mt-0.5 text-left font-mono text-sm font-bold text-[#24292F]"
-                          >
-                            {card.teacher_sheet.ipa_american}
-                          </div>
+                      {/* ── Elevated TPR & Props Action Strip ── */}
+                      <div
+                        data-tpr-strip={card.card_id}
+                        className="mb-2 rounded-lg border border-[#E6DFC8] bg-[#F7F3E3] px-3 py-2 text-xs leading-relaxed"
+                      >
+                        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[10px] font-extrabold tracking-wide text-[#8A5A19]">
+                            الحركة والوسائل · TPR &amp; Props
+                          </span>
+                          {card.teacher_sheet.prop_tag_ar && (
+                            <span
+                              data-prop-tag="true"
+                              className="rounded-full border border-[#D9C498] bg-[#FFFDF6] px-2 py-0.5 text-[10px] font-extrabold text-[#7A4E14]"
+                            >
+                              <BidiText text={card.teacher_sheet.prop_tag_ar} />
+                            </span>
+                          )}
                         </div>
+                        <div className="text-right font-medium text-[#24292F]">
+                          <BidiText text={card.teacher_sheet.tpr_and_props} />
+                        </div>
+                      </div>
 
-                        {PEDAGOGICAL_FIELD_GROUPS.map((field) => (
+                      {/* ── Unified 2-Column RTL Pedagogy Block ── */}
+                      <div className="grid grid-cols-1 gap-2 text-xs leading-relaxed sm:grid-cols-2">
+                        {PEDAGOGY_COLUMN_GROUPS.map((field) => (
                           <div
                             key={field.key}
                             className={`rounded-lg px-3 py-2 ${field.boxClass}`}
@@ -562,11 +609,12 @@ export function PrintableEnglishTeacherSheet({
                         ))}
                       </div>
 
+                      {/* ── Compact RTL Master Curriculum Taxonomy Footer ── */}
                       {hasTaxonomyLinks && (
                         <div
                           data-card-taxonomy-links={card.card_id}
-                          dir="ltr"
-                          className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#EEE8D6] pt-2 text-[11px]"
+                          dir="rtl"
+                          className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 border-t border-[#EEE8D6] pt-2 text-[11px]"
                         >
                           {TAXONOMY_LINK_GROUPS.map((group) => {
                             const items: TaxonomyItem[] =
@@ -578,17 +626,14 @@ export function PrintableEnglishTeacherSheet({
                                 className="flex flex-wrap items-center gap-1"
                               >
                                 <span className="font-extrabold text-[#57606A]">
-                                  {group.label}:
+                                  {group.labelAr}
                                 </span>
                                 {items.map((item) => (
                                   <span
                                     key={item.id}
-                                    className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-medium ${group.pillClass}`}
+                                    className={`inline-flex items-center rounded border px-1.5 py-0.5 font-medium ${group.pillClass}`}
                                   >
-                                    <span>{item.label}</span>
-                                    <code className="font-mono text-[10px] opacity-75">
-                                      {item.id}
-                                    </code>
+                                    <LtrIsolate>{item.label}</LtrIsolate>
                                   </span>
                                 ))}
                               </div>

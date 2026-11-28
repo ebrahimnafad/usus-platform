@@ -17,7 +17,11 @@ import {
   PrintableEnglishCardDeck,
   PrintableEnglishFoldDeck,
 } from "@/components/english/PrintableEnglishCardDeck";
-import { getAvailableEnglishCardArtMap } from "@/lib/english-card-art";
+import {
+  getAvailableEnglishCardArtMap,
+  getAvailableEnglishCardThumbMap,
+  getEnglishCardThumbPath,
+} from "@/lib/english-card-art";
 
 describe("English Ticket 07 — Character & Style Bible, Copyable image_prompt, and 3:4 WebP Card Art", () => {
   describe("Seam 1: Catalog & image_prompt Contract", () => {
@@ -119,6 +123,43 @@ describe("English Ticket 07 — Character & Style Bible, Copyable image_prompt, 
         );
         expect(foldHtml).toContain('src="/images/english/L1-U1-01.webp"');
         expect(foldHtml).toContain('data-illustration-id="L1-U1-02"');
+      } finally {
+        fs.rmSync(tmpPublicDir, { recursive: true, force: true });
+      }
+    });
+
+    it("resolves 3:4 Teacher Sheet thumbnails via thumbs/<id>.webp -> <id>.webp -> null fallback chain", () => {
+      const tmpPublicDir = fs.mkdtempSync(
+        path.join(os.tmpdir(), "english-thumb-fallback-")
+      );
+      try {
+        const englishImgDir = path.join(tmpPublicDir, "images", "english");
+        const thumbsDir = path.join(englishImgDir, "thumbs");
+        fs.mkdirSync(thumbsDir, { recursive: true });
+
+        // Card 01 has both thumb and full WebP -> prefers thumb
+        fs.writeFileSync(path.join(thumbsDir, "L1-U1-01.webp"), "thumb-01");
+        fs.writeFileSync(path.join(englishImgDir, "L1-U1-01.webp"), "full-01");
+        // Card 02 has only full WebP -> falls back to full WebP
+        fs.writeFileSync(path.join(englishImgDir, "L1-U1-02.webp"), "full-02");
+        // Card 03 has neither -> returns null for SVG fallback
+
+        expect(getEnglishCardThumbPath("L1-U1-01", tmpPublicDir)).toBe(
+          "/images/english/thumbs/L1-U1-01.webp"
+        );
+        expect(getEnglishCardThumbPath("L1-U1-02", tmpPublicDir)).toBe(
+          "/images/english/L1-U1-02.webp"
+        );
+        expect(getEnglishCardThumbPath("L1-U1-03", tmpPublicDir)).toBeNull();
+
+        const thumbMap = getAvailableEnglishCardThumbMap(
+          PILOT_UNIT_1.cards,
+          tmpPublicDir
+        );
+        expect(thumbMap).toEqual({
+          "L1-U1-01": "/images/english/thumbs/L1-U1-01.webp",
+          "L1-U1-02": "/images/english/L1-U1-02.webp",
+        });
       } finally {
         fs.rmSync(tmpPublicDir, { recursive: true, force: true });
       }
