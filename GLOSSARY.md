@@ -213,7 +213,7 @@ Two Number Bonds that share the same Total but have their Parts swapped (الز�
 _Avoid_: commutative pair, reversed bond, الزوج التبادلي
 
 **Eastern Arabic Numerals**:
-The numeral digits `٠١٢٣٤٥٦٧٨٩` used exclusively across the user interface, worksheets, and answer keys (except inside standard codes).
+The numeral digits `٠١٢٣٤٥٦٧٨٩` used exclusively across the Arabic user interface, worksheets, and answer keys (except inside standard codes and within English curriculum content and English teaching materials, which use Western Arabic numerals per ADR-0001).
 _Avoid_: Hindi numerals, Arabic-Indic digits
 
 **Linear Model**:
@@ -321,8 +321,12 @@ A double-sided A6 printable card (printed 2-up fold-and-cut by default or 4-up d
 _Avoid_: Flashcard, vocabulary card (as the umbrella term), worksheet
 
 **Teacher Sheet**:
-An A4 companion document (one per Unit, anchored per card) linked from a Teaching Card's QR code, containing American English pronunciation models (IPA and audio links) alongside Arabic pedagogical instructions, TPR guidance, and common-mistake notes.
-_Avoid_: Teacher guide, lesson plan, answer key
+An A4 companion document (`دليل المعلمة` in Arabic UI, one per Unit, anchored per card) linked from a Teaching Card's QR code, containing American English pronunciation models (IPA and audio links) alongside Arabic pedagogical instructions, TPR guidance, and common-mistake notes.
+_Avoid_: Teacher guide (in English), `ورقة المعلمة`, lesson plan, answer key
+
+**Unit Prop Box**:
+A Page-1 printable checklist (`صندوق وسائل الوحدة`) on the Teacher Sheet consolidating all physical realia and props needed across a Spoken English Unit.
+_Avoid_: Materials list, supply box, prop drawer
 
 **Vocabulary Card**:
 A Teaching Card introducing concrete nouns and everyday objects/attributes (such as animals, food, colors, shapes, or numbers) within a spoken dialogue context.
