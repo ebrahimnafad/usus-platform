@@ -13,7 +13,7 @@ import { resolveQrOrigin } from "@/lib/qr";
 
 interface PageProps {
   params: Promise<{ unitId: string }>;
-  searchParams?: Promise<{ mode?: string; play?: string }>;
+  searchParams?: Promise<{ play?: string }>;
 }
 
 export async function generateStaticParams(): Promise<
@@ -42,7 +42,6 @@ export default async function EnglishTeacherSheetPage({
 }: PageProps): Promise<React.ReactElement> {
   const { unitId } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
-  const dashboardOnly = resolvedSearchParams?.mode === "dashboard";
   const playCardId = resolvedSearchParams?.play?.trim() || undefined;
   const qrOrigin = resolveQrOrigin();
   const unit = getEnglishUnit(unitId);
@@ -75,7 +74,7 @@ export default async function EnglishTeacherSheetPage({
               segments={[
                 { label: "الرئيسية", href: "/" },
                 { label: "المحادثة الإنجليزية", href: "/english" },
-                { label: `${unit.unit_id} · ورقة المعلمة` },
+                { label: `${unit.unit_id} · دليل المعلمة` },
               ]}
               listClassName="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-500"
               activeItemClassName="text-amber-700 font-extrabold"
@@ -84,11 +83,7 @@ export default async function EnglishTeacherSheetPage({
           </div>
 
           <div className="flex items-center gap-2">
-            <EnglishTeacherSheetToolbar
-              unit={unit}
-              showViewModeToggle
-              teacherSheetMode={dashboardOnly ? "dashboard" : "full"}
-            />
+            <EnglishTeacherSheetToolbar unit={unit} />
             <Link
               href="/english"
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50"
@@ -105,7 +100,6 @@ export default async function EnglishTeacherSheetPage({
         <PrintableEnglishTeacherSheet
           unit={unit}
           qrOrigin={qrOrigin}
-          dashboardOnly={dashboardOnly}
           renderCardAudio={(card) => (
             <EnglishTeacherAudioPlayer
               cardId={card.card_id}

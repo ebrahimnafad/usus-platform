@@ -36,6 +36,17 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
         })
       ).toBe("/english/unit/L1-U1/teacher-sheet#L1-U1-01");
 
+      expect(
+        buildEnglishTeacherSheetQrUrl({
+          origin: "https://usus.example",
+          unitId: PILOT_UNIT_1.unit_id,
+          cardId: card.card_id,
+          play: true,
+        })
+      ).toBe(
+        "https://usus.example/english/unit/L1-U1/teacher-sheet?play=L1-U1-01#L1-U1-01"
+      );
+
       const html = renderToStaticMarkup(
         React.createElement(TeachingCardBackFace, {
           card,

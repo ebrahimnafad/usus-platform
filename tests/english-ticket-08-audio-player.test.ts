@@ -10,13 +10,7 @@ import {
 } from "@/lib/english-audio";
 import { EnglishTeacherAudioPlayer } from "@/components/english/EnglishTeacherAudioPlayer";
 import EnglishTeacherSheetPage from "@/app/english/unit/[unitId]/teacher-sheet/page";
-
-function decodeHtmlEntities(html: string): string {
-  return html
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&");
-}
+import { decodeHtmlEntities } from "./helpers/html";
 
 describe("English Ticket 08 — Teacher Sheet Audio Player & Pilot Dialogue Clips", () => {
   describe("Seam 1: Audio URL Resolution & L1-U1 Pilot Assets", () => {

@@ -41,34 +41,32 @@ export function EnglishTeacherAudioPlayer({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isHighlighted, setIsHighlighted] = useState(autoPlay);
   const [playbackRate, setPlaybackRate] = useState<PlaybackSpeed>(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
-    const queryPlay =
-      typeof window !== "undefined"
-        ? new URLSearchParams(window.location.search).get("play")
-        : null;
-    if (!autoPlay && queryPlay !== cardId) {
+    const audio = audioElRef.current;
+    if (audio) {
+      audio.playbackRate = playbackRate;
+    }
+  }, [playbackRate]);
+
+  useEffect(() => {
+    if (!autoPlay) {
       return;
     }
 
-    setIsHighlighted(true);
     const targetEl = document.getElementById(cardId) ?? rootRef.current;
     targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
 
     const audio = audioElRef.current;
     if (!audio) return;
-    audio.playbackRate = playbackRate;
     void audio.play().catch(() => {
       // Browser autoplay policy may block unmuted playback without a user gesture;
       // keep the card scrolled into view and highlighted for one-tap playback.
     });
-    // Trigger deep-link scroll/autoplay once on mount or when autoPlay/cardId changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlay, cardId]);
 
   const progressPct =
@@ -97,10 +95,6 @@ export function EnglishTeacherAudioPlayer({
 
   function handleSelectSpeed(rate: PlaybackSpeed): void {
     setPlaybackRate(rate);
-    const audio = audioElRef.current;
-    if (audio) {
-      audio.playbackRate = rate;
-    }
   }
 
   return (
@@ -112,9 +106,9 @@ export function EnglishTeacherAudioPlayer({
       data-audio-ref={audioRef}
       data-audio-src={audioSrc}
       data-audio-autoplay={autoPlay ? "true" : undefined}
-      data-audio-highlighted={isHighlighted ? "true" : undefined}
+      data-audio-highlighted={autoPlay ? "true" : undefined}
       className={`no-print mb-2.5 flex flex-wrap items-center justify-between gap-2.5 rounded-lg border px-3 py-2 transition ${
-        isHighlighted
+        autoPlay
           ? "border-amber-500 bg-amber-100/80 ring-2 ring-amber-400/80 shadow-xs"
           : "border-amber-200/90 bg-amber-50/50"
       }`}
