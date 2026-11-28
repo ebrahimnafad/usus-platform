@@ -14,7 +14,7 @@
       "title_ar": "الكلمات الأولى والإشارة",
       "new_card_ids": ["L1-U1-01", "L1-U1-02", "L1-U1-05"],
       "review_card_ids": [],
-      "focus_ar": "تقديم apple وwater مع مهارة النظر والإشارة (look / point) عبر الاستجابة الحركية دون ضغط للنطق."
+      "focus_ar": "تقديم apple وwater مع مهارة النظر والإشارة (look / point) بالحركة والإشارة دون ضغط على الطفل للنطق."
     },
     {
       "session": 2,
@@ -38,7 +38,7 @@
       "title_ar": "الطلب والتحية",
       "new_card_ids": ["L1-U1-09", "L1-U1-10"],
       "review_card_ids": ["L1-U1-01", "L1-U1-02", "L1-U1-07"],
-      "focus_ar": "مراجعة حلزونية للمفردات والحجم، ثم تفعيل الطلب الحقيقي (I want..., please) وتحيات اللقاء والوداع."
+      "focus_ar": "مراجعة سريعة للمفردات والحجم، ثم تشجيع الطفل على الطلب الفعلي (I want..., please) وتحيات اللقاء والوداع."
     },
     {
       "session": 5,
@@ -46,7 +46,7 @@
       "title_ar": "الروتين اليومي وتبادل الأدوار",
       "new_card_ids": ["L1-U1-11", "L1-U1-12"],
       "review_card_ids": ["L1-U1-08", "L1-U1-09", "L1-U1-10"],
-      "focus_ar": "دمج مفردات الوحدة وتراكيبها في موقف الوجبة الخفيفة (Snack time) ولعبة تبادل الكرة (My turn / Your turn)."
+      "focus_ar": "جمع مفردات الوحدة وجملها في وقت الوجبة الخفيفة (Snack time) ولعبة تمرير الكرة (My turn / Your turn)."
     }
   ],
   "unit_props": [
@@ -98,23 +98,22 @@
         "play_steps": [
           {
             "label": "Find it",
-            "prompt": "Point to the apple. Is it red?",
+            "prompt": "Point to the apple! Is it red?",
             "icon": "point"
           },
           {
             "label": "Act it",
-            "prompt": "Pretend to crunch an apple. Yum!",
+            "prompt": "Pretend to take a big crunch—yum!",
             "icon": "apple"
           },
           {
             "label": "Say it",
-            "prompt": "\"It is a red apple!\" / \"I see an apple.\"",
+            "prompt": "Say together: \"It is a red apple!\"",
             "icon": "say"
           }
         ],
         "support_ladder": {
-          "steps": ["Point", "Apple!", "It is an apple."],
-          "silent_tip": "Point to the apple and pretend to take a crunchy bite."
+          "steps": ["Point", "Apple!", "It is an apple."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-01"
       },
@@ -143,12 +142,12 @@
         "play_steps": [
           {
             "label": "Find it",
-            "prompt": "Point to the cup of water.",
+            "prompt": "Spot the water cup together!",
             "icon": "point"
           },
           {
             "label": "Show it",
-            "prompt": "Pretend to drink from a cup!",
+            "prompt": "Pretend to sip from a real cup!",
             "icon": "cup"
           },
           {
@@ -158,8 +157,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Mime sip", "Water!", "I want water."],
-          "silent_tip": "Hold an imaginary cup to your lips and model \"Water!\""
+          "steps": ["Mime sip", "Water!", "I want water."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-02"
       },
@@ -167,8 +165,8 @@
         "ipa_american": "/ˈwɔː.t̬ɚ/",
         "audio_ref": "audio/L1-U1-02.mp3",
         "prop_tag_ar": "كوب ماء حقيقي",
-        "tpr_and_props": "استخدمي كوب ماء حقيقي؛ انطقي صوت التاء المخففة الأمريكية (flap-t) في 'water' بشكل طبيعي.",
-        "teaching_notes": "لا تستخدمي 'a water' — قدّمي كلمة water بوصفها اسماً غير معدود في سياق طبيعي.",
+        "tpr_and_props": "أمسكي كوب ماء حقيقي، وانطقي 'water' بصوت التاء الخفيفة الأمريكية (flap-t) بعفوية.",
+        "teaching_notes": "لا تقولي 'a water' — قدّمي كلمة water كما تُقال طبيعياً في جملة، دون شرح قواعد المعدود.",
         "common_mistakes": "تجنبي تفخيم أو حبس صوت /t/ بالطريقة البريطانية؛ التزمي بالنطق الأمريكي السلس /t̬/."
       }
     },
@@ -188,7 +186,7 @@
         "play_steps": [
           {
             "label": "Find it",
-            "prompt": "Point to the ball. Is it bouncing?",
+            "prompt": "Point to the ball! Ready to bounce?",
             "icon": "point"
           },
           {
@@ -203,8 +201,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Bounce hands", "Ball!", "It is a ball."],
-          "silent_tip": "Bounce your hands up and down while saying \"Bounce, bounce!\""
+          "steps": ["Bounce hands", "Ball!", "It is a ball."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-03"
       },
@@ -212,8 +209,8 @@
         "ipa_american": "/bɔːl/ · /ə bɔːl/",
         "audio_ref": "audio/L1-U1-03.mp3",
         "prop_tag_ar": "كرة لينة للدحرجة",
-        "tpr_and_props": "كرة صغيرة لينة لدحرجتها أو تنطيطها مع الطفل أثناء الترديد.",
-        "teaching_notes": "اربطي اسم 'ball' بالحركة ('bounce' و'roll') لتثبيت المعنى جسدياً في ذهن الطفل.",
+        "tpr_and_props": "دحرجي كرة صغيرة لينة أو نطّطيها مع الطفل وأنتما تردّدان الكلمة.",
+        "teaching_notes": "اربطي كلمة 'ball' بالحركة ('bounce' و'roll') حتى يثبت معناها باللعب.",
         "common_mistakes": "احرصي على وضوح صوت اللام المفخمة /l/ في نهاية كلمة 'ball'."
       }
     },
@@ -252,8 +249,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Open palms", "Book!", "This is my book."],
-          "silent_tip": "Open and close your palms together like book covers."
+          "steps": ["Open palms", "Book!", "This is my book."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-04"
       },
@@ -261,7 +257,7 @@
         "ipa_american": "/bʊk/",
         "audio_ref": "audio/L1-U1-04.mp3",
         "prop_tag_ar": "كتاب مصور يُفتح ويُغلق",
-        "tpr_and_props": "كتاب مصور حقيقي يُفتح ويُغلق أمام الطفل مع تسمية الفعلين.",
+        "tpr_and_props": "افتحي كتاباً مصوراً أمام الطفل وأغلقيه مع نطق الفعلين في كل مرة.",
         "teaching_notes": "أظهري الصوت القصير /ʊ/ في 'book' (مختلفاً عن الصوت الطويل /uː/ في 'boot').",
         "common_mistakes": "لا تشيري إلى الحروف المطبوعة داخل الكتاب؛ ركّزي على الصور والكلام فقط."
       }
@@ -282,7 +278,7 @@
         "play_steps": [
           {
             "label": "Look",
-            "prompt": "Cup your hand over your eyes. Look!",
+            "prompt": "Cup your hand over your eyes—Look!",
             "icon": "move"
           },
           {
@@ -297,8 +293,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Point", "Look!", "I see a ball."],
-          "silent_tip": "Touch near your eye and point clearly to an object."
+          "steps": ["Point", "Look!", "I see a ball."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-05"
       },
@@ -307,8 +302,8 @@
         "audio_ref": "audio/L1-U1-05.mp3",
         "prop_tag_ar": "الإشارة لأغراض الغرفة",
         "tpr_and_props": "أشيري إلى أشياء حقيقية في الغرفة أو إلى البطاقات السابقة (apple, ball, book).",
-        "teaching_notes": "تدرب هذه البطاقة الطفل على استجابة الفهم الأساسية (الإشارة) التي تُبنى عليها جميع الوحدات القادمة.",
-        "common_mistakes": "لا تطلبي من الطفل النطق بعدُ؛ فالإشارة الدقيقة تُعدّ استيعاباً كاملاً في هذه المرحلة."
+        "teaching_notes": "تدرّب هذه البطاقة الطفل على الفهم بالإشارة، وهي الخطوة الأولى التي تقوم عليها بقية الوحدات.",
+        "common_mistakes": "لا تستعجلي نطق الطفل الآن؛ إشارته الصحيحة تعني أنه فهم الكلمة تماماً."
       }
     },
     {
@@ -327,7 +322,7 @@
         "play_steps": [
           {
             "label": "Find it",
-            "prompt": "Point to sitting vs. standing.",
+            "prompt": "Point: who's sitting, and who's standing?",
             "icon": "chair"
           },
           {
@@ -337,13 +332,12 @@
           },
           {
             "label": "Switch",
-            "prompt": "Child leads: \"Sit down!\" / \"Stand up!\"",
+            "prompt": "Let them be the boss: \"Sit down!\" / \"Stand up!\"",
             "icon": "switch"
           }
         ],
         "support_ladder": {
-          "steps": ["Stand / sit", "Stand up!", "Sit on the chair."],
-          "silent_tip": "Stand up and sit down with the child playfully."
+          "steps": ["Stand / sit", "Stand up!", "Sit on the chair."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-06"
       },
@@ -351,7 +345,7 @@
         "ipa_american": "/sɪt daʊn/ · /stænd ʌp/",
         "audio_ref": "audio/L1-U1-06.mp3",
         "prop_tag_ar": "كرسي صغير (Simon Says)",
-        "tpr_and_props": "كرسي صغير؛ العبي مع الطفل جولة مرحة لمدة ٣٠ ثانية بأسلوب لعبة 'Simon Says'.",
+        "tpr_and_props": "مع كرسي صغير، العبي مع الطفل جولة سريعة ومرحة لـ ٣٠ ثانية على طريقة 'Simon Says'.",
         "teaching_notes": "احرصي على الوصل الطبيعي بين الكلمتين: 'stand_up' (/stændʌp/).",
         "common_mistakes": "حافظي على نبرة صوت مرحة ومشجعة، ولا تجعليها تبدو كأمر صارم."
       }
@@ -372,12 +366,12 @@
         "play_steps": [
           {
             "label": "Find it",
-            "prompt": "Point to the big ball. Where is the small one?",
+            "prompt": "Point to the big ball. Where's the small one?",
             "icon": "point"
           },
           {
             "label": "Show it",
-            "prompt": "Show me BIG with your arms! Now small!",
+            "prompt": "Stretch wide for BIG! Shrink tiny for small!",
             "icon": "move"
           },
           {
@@ -387,8 +381,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Gesture", "Big!", "It's big!"],
-          "silent_tip": "Stretch your arms for big; pinch your fingers for small."
+          "steps": ["Gesture", "Big!", "It's big!"]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-07"
       },
@@ -396,9 +389,9 @@
         "ipa_american": "/bɪɡ/ · /smɔːl/",
         "audio_ref": "audio/L1-U1-07.mp3",
         "prop_tag_ar": "غرض كبير + غرض صغير",
-        "tpr_and_props": "غرضان متباينان في الحجم بوضوح (مثل كتاب كبير مقابل كوب صغير).",
+        "tpr_and_props": "اختاري غرضين بينهما فرق واضح في الحجم (مثل كتاب كبير وكوب صغير).",
         "teaching_notes": "قدّمي صفتي 'big' و'small' معاً دائماً عبر التضاد البصري والحركي.",
-        "common_mistakes": "تجنبي الشرح النظري المجرد؛ دعي الفرق الحقيقي في الحجم يعلّم المعنى."
+        "common_mistakes": "لا تشرحي معنى الحجم بالكلام؛ دعي الفرق الواضح بين الغرضين يوصله للطفل."
       }
     },
     {
@@ -418,30 +411,35 @@
       "back": {
         "target_vocabulary": ["It is a...", "This is my..."],
         "pattern_chips": [
-          { "role": "IDENTIFY", "pattern": "It is a..." },
-          { "role": "CLAIM / SHOW", "pattern": "This is my..." }
+          {
+            "role": "IDENTIFY",
+            "pattern": "It is a..."
+          },
+          {
+            "role": "CLAIM / SHOW",
+            "pattern": "This is my..."
+          }
         ],
         "main_dialogue": "\"What is it?\" → \"It is a ball!\" \"This is my ball!\"",
         "play_steps": [
           {
             "label": "Point",
-            "prompt": "Point to your book. \"This is my...\"",
+            "prompt": "Point to your book: \"This is my...\"",
             "icon": "book"
           },
           {
             "label": "Show",
-            "prompt": "Hold up something you own. \"This is my...\"",
+            "prompt": "Hold up a favorite toy: \"This is my...\"",
             "icon": "ball"
           },
           {
             "label": "Switch",
-            "prompt": "The adult points; the child names it. Then switch roles.",
+            "prompt": "You point, let them name it—then swap!",
             "icon": "switch"
           }
         ],
         "support_ladder": {
-          "steps": ["Point", "Ball!", "It is a ball."],
-          "silent_tip": "Tap your chest to emphasize \"my\"."
+          "steps": ["Point", "Ball!", "It is a ball."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-08"
       },
@@ -449,7 +447,7 @@
         "ipa_american": "/ɪt ɪz ə/ · /ðɪs ɪz maɪ/",
         "audio_ref": "audio/L1-U1-08.mp3",
         "prop_tag_ar": "بطاقات ٠١–٠٤ أو غرض شخصي",
-        "tpr_and_props": "استخدمي البطاقات ٠١–٠٤ أو أغراضاً حقيقية تخص الطفل نفسه.",
+        "tpr_and_props": "استخدمي البطاقات ٠١–٠٤ أو لعبةً أو غرضاً يحبه الطفل.",
         "teaching_notes": "درّبي الطفل على تبديل الكلمات داخل الجملة الكاملة دون ذكر مصطلحات نحوية مثل «ضمير» أو «ملكية».",
         "common_mistakes": "لا تصححي جملة 'It a ball' بحدة؛ بل أعيدي صياغتها بلطف: 'Yes, it is a ball!'."
       }
@@ -467,8 +465,14 @@
       "back": {
         "target_vocabulary": ["I want...", "please"],
         "pattern_chips": [
-          { "role": "REQUEST", "pattern": "I want..." },
-          { "role": "POLITE", "pattern": "..., please" }
+          {
+            "role": "REQUEST",
+            "pattern": "I want..."
+          },
+          {
+            "role": "POLITE",
+            "pattern": "..., please"
+          }
         ],
         "main_dialogue": "I want an apple, please. Here you go!",
         "play_steps": [
@@ -484,13 +488,12 @@
           },
           {
             "label": "Switch",
-            "prompt": "Hand the item right away! Then switch roles.",
+            "prompt": "Give it right away with a smile—then swap!",
             "icon": "switch"
           }
         ],
         "support_ladder": {
-          "steps": ["Reach", "Apple!", "I want an apple."],
-          "silent_tip": "Reach gently toward the item and model \"please.\""
+          "steps": ["Reach", "Apple!", "I want an apple."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-09"
       },
@@ -498,8 +501,8 @@
         "ipa_american": "/aɪ wɑːnt/",
         "audio_ref": "audio/L1-U1-09.mp3",
         "prop_tag_ar": "٢–٣ أغراض بعيدة عن اليد",
-        "tpr_and_props": "ضعي ٢–٣ أغراض حقيقية (apple, ball, book) بعيداً قليلاً عن متناول الطفل ليطلب أحدها.",
-        "teaching_notes": "حصول الطفل على الغرض فور طلبه يرسّخ الدافع التواصلي ويبني الكلام التلقائي.",
+        "tpr_and_props": "ضعي ٢–٣ أغراض (apple, ball, book) بعيدة قليلاً عن يد الطفل ليتحمّس لطلب ما يريد.",
+        "teaching_notes": "إعطاء الطفل ما طلبه فوراً يشجعه على الكلام ويجعل الطلب باللغة الإنجليزية متعة.",
         "common_mistakes": "لا تحرمي الطفل من الغرض إذا قال 'apple' فقط — اقبلي محاولته وأعيدي صياغتها ثم أعطيه الغرض."
       }
     },
@@ -534,8 +537,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Wave", "Hello!", "Hi, nice to see you!"],
-          "silent_tip": "Wave warmly with a big smile at the doorway."
+          "steps": ["Wave", "Hello!", "Hi, nice to see you!"]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-10"
       },
@@ -543,9 +545,9 @@
         "ipa_american": "/həˈloʊ/ · /haɪ/ · /ˈbaɪ.baɪ/",
         "audio_ref": "audio/L1-U1-10.mp3",
         "prop_tag_ar": "دمية يد أو تمثيل عند الباب",
-        "tpr_and_props": "روتين الدخول والخروج عند الباب أو استخدام دمية يد لتمثيل التحية.",
+        "tpr_and_props": "مثّلي التحية مع الطفل عند الباب وقت الدخول والخروج، أو بدمية يد مرحة.",
         "teaching_notes": "استخدمي هذه البطاقة في بداية كل جلسة ونهايتها لتثبيت روتين التحية.",
-        "common_mistakes": "حافظي على نغمة صوت دافئة ومتنوعة صعوداً وهبوطاً، وتجنبي الأداء الآلي."
+        "common_mistakes": "اجعلي نبرة صوتك دافئة ومليئة بالحيوية، وتجنبي الإلقاء الرتيب."
       }
     },
     {
@@ -569,7 +571,7 @@
         "play_steps": [
           {
             "label": "Choose",
-            "prompt": "Point to the snack: water or apple?",
+            "prompt": "Point to your snack: water or apple?",
             "icon": "point"
           },
           {
@@ -584,8 +586,7 @@
           }
         ],
         "support_ladder": {
-          "steps": ["Point", "Apple!", "Apple, please."],
-          "silent_tip": "Hold up apple and water side by side to offer a choice."
+          "steps": ["Point", "Apple!", "Apple, please."]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-11"
       },
@@ -593,8 +594,8 @@
         "ipa_american": "/snæk taɪm/ · /pliːz/ · /ˈθæŋk juː/",
         "audio_ref": "audio/L1-U1-11.mp3",
         "prop_tag_ar": "شريحة تفاح + كوب ماء",
-        "tpr_and_props": "وجبة خفيفة حقيقية أو مجسمات طعام (شريحة تفاح + كوب ماء).",
-        "teaching_notes": "تجمع هذه البطاقة بين البطاقات ٠١ و٠٢ و٠٩ في روتين يومي طبيعي.",
+        "tpr_and_props": "قدّمي وجبة خفيفة حقيقية (شريحة تفاح وكوب ماء) أو مجسمات طعام.",
+        "teaching_notes": "تجمع هذه البطاقة بين مفردات ٠١ و٠٢ والطلب في ٠٩ داخل وقت الوجبة اليومي.",
         "common_mistakes": "انطقي صوت 'th' في 'thank you' بوضوح وطبيعية دون تحويل الجلسة إلى تدريب نطقي جامد."
       }
     },
@@ -618,7 +619,7 @@
         "play_steps": [
           {
             "label": "Point",
-            "prompt": "Whose turn is it? Point to yourself or me!",
+            "prompt": "Tap your chest: \"My turn!\" Point: \"Your turn!\"",
             "icon": "point"
           },
           {
@@ -628,13 +629,12 @@
           },
           {
             "label": "Switch",
-            "prompt": "\"My turn!\" → \"Your turn!\" → \"Thank you!\"",
+            "prompt": "Pass it back: \"My turn!\" → \"Your turn!\" → \"Thank you!\"",
             "icon": "switch"
           }
         ],
         "support_ladder": {
-          "steps": ["Roll ball", "My turn!", "Your turn! Thank you!"],
-          "silent_tip": "Tap your chest for \"My turn\" and gesture open for \"Your turn.\""
+          "steps": ["Roll ball", "My turn!", "Your turn! Thank you!"]
         },
         "qr_target": "teacher-sheet-L1-U1#L1-U1-12"
       },
@@ -642,8 +642,8 @@
         "ipa_american": "/jʊr tɜːrn/ · /maɪ tɜːrn/",
         "audio_ref": "audio/L1-U1-12.mp3",
         "prop_tag_ar": "كرة حقيقية لتبادل الأدوار",
-        "tpr_and_props": "دحرجة كرة حقيقية ذهاباً وإياباً بين المعلمة والطفل.",
-        "teaching_notes": "المحادثة الختامية للوحدة ١: تحوّل المفردات والتراكيب إلى لعب تفاعلي حقيقي.",
+        "tpr_and_props": "دحرجي كرة حقيقية بينك وبين الطفل ذهاباً وإياباً.",
+        "teaching_notes": "ختام الوحدة ١: تجمع الكلمات والجمل التي تعلّمها الطفل في لعبة حوارية ممتعة.",
         "common_mistakes": "تجنبي التحفيظ الآلي للحوار؛ دعي تبادل الأدوار يجري بعفوية."
       }
     }
