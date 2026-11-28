@@ -2,6 +2,8 @@
 // Deterministic check for ADR-0001: Eastern Arabic Numerals invariant.
 // Scans src/ for Western digits (0-9) in user-visible string literals and JSX text.
 // Allowed: standard codes (K.CC.3), SVG attributes, CSS values, URLs, internal IDs.
+// Exempt: English curriculum content and English teaching materials, which use
+// Western Arabic numerals by design (ADR-0001 scope exception).
 const fs = require("fs");
 const path = require("path");
 
@@ -53,10 +55,30 @@ const ALLOWED = [
   /^\/api\//, // API routes
 ];
 
+// English curriculum content and English teaching materials use Western Arabic
+// numerals regardless of page direction or surrounding Arabic UI (ADR-0001).
+// Their Western digits are compliant, not violations, so skip these paths.
+const ENGLISH_MATERIAL_PREFIXES = [
+  path.join("src", "components", "english") + path.sep,
+  path.join("src", "app", "english") + path.sep,
+  path.join("src", "app", "api", "english-print-html") + path.sep,
+  path.join("src", "curriculum", "english-"),
+  path.join("src", "lib", "english-"),
+  path.join("src", "domain", "english-"),
+];
+
+function isEnglishMaterial(file) {
+  const normalized = path.normalize(file);
+  return ENGLISH_MATERIAL_PREFIXES.some((prefix) =>
+    normalized.startsWith(prefix)
+  );
+}
+
 let violations = 0;
 const files = walk("src");
 
 for (const file of files) {
+  if (isEnglishMaterial(file)) continue;
   const content = fs.readFileSync(file, "utf-8");
   const lines = content.split("\n");
 

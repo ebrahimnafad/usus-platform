@@ -1,4 +1,15 @@
-const EASTERN_ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"] as const;
+const EASTERN_ARABIC_DIGITS = [
+  "٠",
+  "١",
+  "٢",
+  "٣",
+  "٤",
+  "٥",
+  "٦",
+  "٧",
+  "٨",
+  "٩",
+] as const;
 
 const WESTERN_TO_EASTERN_MAP: Record<string, string> = {
   "0": "٠",
@@ -28,11 +39,18 @@ export function toEasternArabicNumerals(value: number | string): string {
     return `__STD_${idx}__`;
   });
 
-  const converted = masked.replace(/[0-9]/g, (d) => WESTERN_TO_EASTERN_MAP[d] ?? d);
+  const converted = masked.replace(
+    /[0-9]/g,
+    (d) => WESTERN_TO_EASTERN_MAP[d] ?? d
+  );
 
   return converted.replace(/__STD_([٠-٩0-9]+)__/g, (_, idxStr: string) => {
     const westernIdx = idxStr.replace(/[٠-٩]/g, (ch) =>
-      String(EASTERN_ARABIC_DIGITS.indexOf(ch as (typeof EASTERN_ARABIC_DIGITS)[number]))
+      String(
+        EASTERN_ARABIC_DIGITS.indexOf(
+          ch as (typeof EASTERN_ARABIC_DIGITS)[number]
+        )
+      )
     );
     return placeholders[Number(westernIdx)] ?? "";
   });
@@ -65,7 +83,12 @@ export function formatLessonCodeAr(rawCode: string): string {
 /**
  * Formats an RTL mathematical equation using Eastern Arabic Numerals.
  */
-export function formatEquationRtl(left: number, operator: "+" | "-" | "=" | "×" | "÷", right: number, result?: number): string {
+export function formatEquationRtl(
+  left: number,
+  operator: "+" | "-" | "=" | "×" | "÷",
+  right: number,
+  result?: number
+): string {
   const l = formatEasternNumber(left);
   const r = formatEasternNumber(right);
   if (result === undefined) {
@@ -79,6 +102,10 @@ export function formatEquationRtl(left: number, operator: "+" | "-" | "=" | "×"
  * 1. Elements marked with `data-standard-code="true"` (curriculum Standard badges like `K.G.4`)
  * 2. All HTML/SVG tags and their attributes (`<svg viewBox="0 0 100 100">`, etc.)
  * Returns any remaining Western digits (`0-9`) found in visible user-facing text.
+ *
+ * Applies to Arabic-language math and reading surfaces only. Do not use it to
+ * validate English curriculum content or English teaching materials, which use
+ * Western Arabic numerals by design (ADR-0001 scope exception).
  */
 export function findWesternNumeralsInRenderedHtml(html: string): string[] {
   // Remove elements explicitly carrying Standard codes

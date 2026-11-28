@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { CloseIcon, PrinterIcon, ShareIcon } from "@/components/studio/icons";
 
 export interface PrintDialogShellProps {
@@ -59,7 +60,7 @@ export function PrintDialogShell({
   const confirmProps = confirmDataAttr ? { [confirmDataAttr]: "true" } : {};
   const shareProps = shareDataAttr ? { [shareDataAttr]: "true" } : {};
 
-  return (
+  const dialogNode = (
     <div
       dir="rtl"
       lang="ar"
@@ -142,7 +143,7 @@ export function PrintDialogShell({
             <button
               type="button"
               {...confirmProps}
-              disabled={isPrinting}
+              disabled={isPrinting || isSharing}
               onClick={onConfirm}
               className="flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:min-h-0"
             >
@@ -154,4 +155,10 @@ export function PrintDialogShell({
       </div>
     </div>
   );
+
+  if (typeof document !== "undefined" && document.body) {
+    return createPortal(dialogNode, document.body);
+  }
+
+  return dialogNode;
 }

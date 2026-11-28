@@ -144,7 +144,7 @@ A Perceive or Group exercise never opens with `عدّ`. A Count exercise may ope
 
 9.1 All student-facing text is simplified Modern Standard Arabic and uses the terms in `GLOSSARY.md`; a term's `_Avoid_` forms never appear. **[test]**
 
-9.2 Every visible number uses **Eastern Arabic Numerals**; Western digits appear only in Standard codes and SVG attributes (ADR-0001, `CODING_STANDARDS.md` §3). **[test]**
+9.2 Every visible number uses **Eastern Arabic Numerals**; Western digits appear only in Standard codes and SVG attributes (ADR-0001, `CODING_STANDARDS.md` §3). **Exception:** English curriculum content and English teaching materials use Western Arabic numerals (`0-9`), regardless of page direction or surrounding Arabic UI. **[test]**
 
 9.3 Equations, sequences, patterns, and frame fills flow right to left; the first Part is rightmost. In subtraction the Total is rightmost and the minus sign is `−` (U+2212), never a hyphen: `٥ − ٢ = ٣`. Multi-digit numbers keep positional order (`١٢`). **[review]**
 

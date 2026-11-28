@@ -9,6 +9,50 @@ import {
 } from "@/lib/qr";
 import type { TashkeelMode } from "@/lib/reading-scaffold";
 
+export interface QrCodeSvgProps {
+  value: string;
+  sizePx?: number;
+  quietZone?: number;
+  fill?: string;
+  ariaLabel?: string;
+}
+
+export function QrCodeSvg({
+  value,
+  sizePx = 44,
+  quietZone = 2,
+  fill = "#0f172a",
+  ariaLabel,
+}: QrCodeSvgProps): React.ReactElement {
+  const { size, path } = generateQrSvgPath(value);
+  const offset = -quietZone;
+  const extent = size + quietZone * 2;
+  const viewBox = `${offset} ${offset} ${extent} ${extent}`;
+
+  return (
+    <svg
+      width={sizePx}
+      height={sizePx}
+      viewBox={viewBox}
+      shapeRendering="crispEdges"
+      aria-label={ariaLabel}
+      aria-hidden={ariaLabel ? undefined : "true"}
+      focusable={ariaLabel ? undefined : "false"}
+    >
+      {quietZone > 0 && (
+        <rect
+          x={offset}
+          y={offset}
+          width={extent}
+          height={extent}
+          fill="#ffffff"
+        />
+      )}
+      <path d={path} fill={fill} />
+    </svg>
+  );
+}
+
 export interface QrCodeBadgeProps {
   view: QuickViewTarget;
   href: string;
@@ -52,8 +96,6 @@ export function QrCodeBadge({
   href,
 }: QrCodeBadgeProps): React.ReactElement {
   const item = QR_META[view];
-  const { size, path } = generateQrSvgPath(href);
-  const viewBox = `-2 -2 ${size + 4} ${size + 4}`;
 
   return (
     <a
@@ -67,23 +109,7 @@ export function QrCodeBadge({
       <span
         className={`inline-flex rounded-md border ${item.borderClass} bg-white p-0.5 shadow-2xs transition-transform group-hover:scale-105`}
       >
-        <svg
-          width="44"
-          height="44"
-          viewBox={viewBox}
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <rect
-            x="-2"
-            y="-2"
-            width={size + 4}
-            height={size + 4}
-            fill="#ffffff"
-          />
-          <path d={path} fill="#0f172a" />
-        </svg>
+        <QrCodeSvg value={href} sizePx={44} />
       </span>
       <span className="text-[12px] font-bold leading-none text-slate-700">
         {item.labelAr}

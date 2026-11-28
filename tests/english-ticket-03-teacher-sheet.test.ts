@@ -1,24 +1,20 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PILOT_UNIT_1 } from "@/curriculum/english-catalog";
 import { NextRequest } from "next/server";
-import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEnglishTeacherSheet";
+import {
+  PrintableEnglishTeacherSheet,
+  paginateTeacherSheetCards,
+} from "@/components/english/PrintableEnglishTeacherSheet";
+import { BidiText, segmentBidiText } from "@/components/english/bidi-text";
 import EnglishTeacherSheetPage from "@/app/english/unit/[unitId]/teacher-sheet/page";
 import EnglishPage from "@/app/english/page";
 import { GET as getEnglishPrintHtml } from "@/app/api/english-print-html/route";
 import { EnglishTeacherSheetPrintModal } from "@/components/english/EnglishTeacherSheetPrintModal";
-
-function decodeHtmlEntities(html: string): string {
-  return html
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&");
-}
-
-function stripHtmlTags(html: string): string {
-  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ""));
-}
+import { decodeHtmlEntities, stripHtmlTags } from "./helpers/html";
 
 describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print/PDF", () => {
   describe("PrintableEnglishTeacherSheet", () => {
@@ -39,6 +35,7 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(html).toContain("size: A4 portrait");
       expect(html).toContain("margin:");
 
+      const plainText = stripHtmlTags(rawHtml);
       let lastIndex = -1;
       for (const card of PILOT_UNIT_1.cards) {
         const anchorAttr = `id="${card.card_id}"`;
@@ -52,14 +49,13 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
         expect(html).not.toContain(card.teacher_sheet.audio_ref);
         expect(html).not.toContain(".mp3");
 
-        const plainText = stripHtmlTags(rawHtml);
         expect(plainText).toContain(card.teacher_sheet.tpr_and_props);
         expect(plainText).toContain(card.teacher_sheet.teaching_notes);
         expect(plainText).toContain(card.teacher_sheet.common_mistakes);
       }
     });
 
-    it("renders scannable 48x48 audio QR SVGs with quiet zones for the Unit header and each card using qrOrigin", () => {
+    it("renders scannable 48x48 audio QR SVGs with quiet zones for each card using qrOrigin", () => {
       const origin = "https://usus.example.com";
       const rawHtml = renderToStaticMarkup(
         React.createElement(PrintableEnglishTeacherSheet, {
@@ -69,11 +65,7 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       );
       const html = decodeHtmlEntities(rawHtml);
 
-      // Unit-level audio QR in Page-1 header
-      const firstCardId = PILOT_UNIT_1.cards[0].card_id;
-      const unitQrUrl = `${origin}/english/unit/${PILOT_UNIT_1.unit_id}/teacher-sheet?play=${firstCardId}#${firstCardId}`;
-      expect(html).toContain(`data-unit-audio-qr="${PILOT_UNIT_1.unit_id}"`);
-      expect(html).toContain(`data-qr-target="${unitQrUrl}"`);
+      expect(html).not.toContain("data-unit-audio-qr");
 
       // Per-card scannable 48x48 QR SVGs with quiet zone (<rect> + <path>)
       for (const card of PILOT_UNIT_1.cards) {
@@ -84,7 +76,7 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
 
       const qrSvgs =
         html.match(/<svg[^>]*width="48"[^>]*height="48"[^>]*>/g) ?? [];
-      expect(qrSvgs.length).toBe(PILOT_UNIT_1.cards.length + 1);
+      expect(qrSvgs.length).toBe(PILOT_UNIT_1.cards.length);
       expect(html).toContain('shape-rendering="crispEdges"');
       expect(html).not.toContain(".mp3");
     });
@@ -102,23 +94,200 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(rawHtml).toMatch(
         /data-english-teacher-sheet="L1-U1"[^>]*lang="ar"|lang="ar"[^>]*data-english-teacher-sheet="L1-U1"/
       );
-      expect(rawHtml.toUpperCase()).toContain("#FFFDF6");
-      expect(rawHtml.toUpperCase()).toContain("#24292F");
+      expect(rawHtml).toContain("english-a4-sheet");
+      expect(rawHtml).toContain("var(--english-paper)");
+      expect(rawHtml).toContain("var(--english-ink)");
+      expect(rawHtml.toUpperCase()).not.toContain("#FFFDF6");
+      expect(rawHtml.toUpperCase()).not.toContain("#24292F");
 
-      // Inline English & /IPA/ runs in Arabic guidance must be isolated in dir="ltr" spans
+      const globalsCss = fs.readFileSync(
+        path.join(process.cwd(), "src", "app", "globals.css"),
+        "utf-8"
+      );
+      expect(globalsCss).toMatch(/--english-paper:\s*#fffdf6/i);
+      expect(globalsCss).toMatch(/--english-ink:\s*#24292f/i);
+
+      // Inline English & /IPA/ runs in Arabic guidance must be isolated in dir="ltr" spans,
+      // with adjacent 'phrase' (/IPA/) and parenthesized English grouped cohesively
       const decodedHtml = decodeHtmlEntities(rawHtml);
       expect(decodedHtml).toMatch(
-        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>'an apple'<\/span>/
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>'an apple' \(\/ənˈæpəl\/\)<\/span>/
       );
       expect(decodedHtml).toMatch(
-        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\/ənˈæpəl\/<\/span>/
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>'stand_up' \(\/stændʌp\/\)<\/span>\./
+      );
+      expect(decodedHtml).toMatch(
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\(look \/ point\)<\/span>/
+      );
+      expect(decodedHtml).toMatch(
+        /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\(It is a\.\.\. \/ This is my\.\.\.\)<\/span>\./
       );
       expect(decodedHtml).toMatch(
         /<span[^>]*dir="ltr"[^>]*style="[^"]*unicode-bidi:\s*isolate[^"]*"[^>]*>\/t̬\/<\/span>/
       );
+
+      // Every dir="ltr" element in PrintableEnglishTeacherSheet must use unicode-bidi: isolate
+      const ltrTagMatches =
+        decodedHtml.match(/<[a-z0-9]+\b[^>]*\bdir="ltr"[^>]*>/gi) ?? [];
+      expect(ltrTagMatches.length).toBeGreaterThan(0);
+      for (const tag of ltrTagMatches) {
+        expect(tag).toMatch(/unicode-bidi:\s*isolate/);
+      }
+    });
+
+    it("deterministically segments and isolates mixed Arabic, English phrases, IPA, identifiers, and URLs across repeated calls", () => {
+      const mixed =
+        "راجعي البطاقة L1-U1-01 وعبارة 'an apple' مع النطق /ənˈæpəl/ عبر https://usus.example/english/unit/L1-U1#L1-U1-01 ثم كرّري sit down / stand up.";
+
+      const expectedSegments = [
+        { text: "راجعي البطاقة ", isLtr: false },
+        { text: "L1-U1-01", isLtr: true },
+        { text: " وعبارة ", isLtr: false },
+        { text: "'an apple'", isLtr: true },
+        { text: " مع النطق ", isLtr: false },
+        { text: "/ənˈæpəl/", isLtr: true },
+        { text: " عبر ", isLtr: false },
+        {
+          text: "https://usus.example/english/unit/L1-U1#L1-U1-01",
+          isLtr: true,
+        },
+        { text: " ثم كرّري ", isLtr: false },
+        { text: "sit down / stand up", isLtr: true },
+        { text: ".", isLtr: false },
+      ];
+
+      expect(segmentBidiText(mixed)).toEqual(expectedSegments);
+      // Interleave with pure Arabic and empty strings to verify zero shared state across calls
+      expect(segmentBidiText("نص عربي خالص بدون إنجليزية.")).toEqual([
+        { text: "نص عربي خالص بدون إنجليزية.", isLtr: false },
+      ]);
+      expect(segmentBidiText("")).toEqual([]);
+      expect(segmentBidiText(mixed)).toEqual(expectedSegments);
+
+      const expectedHtml =
+        'راجعي البطاقة <span dir="ltr" style="unicode-bidi:isolate">L1-U1-01</span>' +
+        ' وعبارة <span dir="ltr" style="unicode-bidi:isolate">&#x27;an apple&#x27;</span>' +
+        ' مع النطق <span dir="ltr" style="unicode-bidi:isolate">/ənˈæpəl/</span>' +
+        ' عبر <span dir="ltr" style="unicode-bidi:isolate">https://usus.example/english/unit/L1-U1#L1-U1-01</span>' +
+        ' ثم كرّري <span dir="ltr" style="unicode-bidi:isolate">sit down / stand up</span>.';
+
+      for (let i = 0; i < 3; i += 1) {
+        expect(
+          renderToStaticMarkup(React.createElement(BidiText, { text: mixed }))
+        ).toBe(expectedHtml);
+      }
+    });
+
+    it("cohesively isolates adjacent 'phrase' (/IPA/) runs, parenthesized Latin expressions, mixed Arabic/English punctuation, and standalone English", () => {
+      // 1. Adjacent 'stand_up' (/stændʌp/) with trailing Arabic sentence period
+      const standUpNote =
+        "احرصي على الوصل الطبيعي بين الكلمتين: 'stand_up' (/stændʌp/).";
+      expect(segmentBidiText(standUpNote)).toEqual([
+        {
+          text: "احرصي على الوصل الطبيعي بين الكلمتين: ",
+          isLtr: false,
+        },
+        { text: "'stand_up' (/stændʌp/)", isLtr: true },
+        { text: ".", isLtr: false },
+      ]);
+      expect(
+        decodeHtmlEntities(
+          renderToStaticMarkup(
+            React.createElement(BidiText, { text: standUpNote })
+          )
+        )
+      ).toBe(
+        'احرصي على الوصل الطبيعي بين الكلمتين: <span dir="ltr" style="unicode-bidi:isolate">\'stand_up\' (/stændʌp/)</span>.'
+      );
+
+      // 2. Adjacent 'an apple' (/ənˈæpəl/) followed by Arabic and a/an
+      const anAppleNote =
+        "أبرزي الوصل الصوتي الطبيعي في عبارة 'an apple' (/ənˈæpəl/) دون أي شرح لقاعدة a/an.";
+      expect(segmentBidiText(anAppleNote)).toEqual([
+        {
+          text: "أبرزي الوصل الصوتي الطبيعي في عبارة ",
+          isLtr: false,
+        },
+        { text: "'an apple' (/ənˈæpəl/)", isLtr: true },
+        { text: " دون أي شرح لقاعدة ", isLtr: false },
+        { text: "a/an", isLtr: true },
+        { text: ".", isLtr: false },
+      ]);
+
+      // 3. Parenthesized Latin expressions: (look / point) and (It is a... / This is my...)
+      const lookPointFocus =
+        "تقديم apple وwater مع مهارة النظر والإشارة (look / point) عبر الاستجابة الحركية.";
+      expect(segmentBidiText(lookPointFocus)).toEqual([
+        { text: "تقديم ", isLtr: false },
+        { text: "apple", isLtr: true },
+        { text: " و", isLtr: false },
+        { text: "water", isLtr: true },
+        { text: " مع مهارة النظر والإشارة ", isLtr: false },
+        { text: "(look / point)", isLtr: true },
+        { text: " عبر الاستجابة الحركية.", isLtr: false },
+      ]);
+
+      const patternFocus =
+        "ربط ball وbook بصفة الحجم (big / small) وبنمط الجملة (It is a... / This is my...).";
+      expect(segmentBidiText(patternFocus)).toEqual([
+        { text: "ربط ", isLtr: false },
+        { text: "ball", isLtr: true },
+        { text: " و", isLtr: false },
+        { text: "book", isLtr: true },
+        { text: " بصفة الحجم ", isLtr: false },
+        { text: "(big / small)", isLtr: true },
+        { text: " وبنمط الجملة ", isLtr: false },
+        { text: "(It is a... / This is my...)", isLtr: true },
+        { text: ".", isLtr: false },
+      ]);
+
+      // 4. Parenthesized Arabic containing inline English/IPA keeps outer parens in Arabic RTL
+      const arabicParensWithEnglish =
+        "اربطي اسم 'ball' بالحركة ('bounce' و'roll') لتثبيت المعنى.";
+      expect(segmentBidiText(arabicParensWithEnglish)).toEqual([
+        { text: "اربطي اسم ", isLtr: false },
+        { text: "'ball'", isLtr: true },
+        { text: " بالحركة (", isLtr: false },
+        { text: "'bounce'", isLtr: true },
+        { text: " و", isLtr: false },
+        { text: "'roll'", isLtr: true },
+        { text: ") لتثبيت المعنى.", isLtr: false },
+      ]);
+
+      // 5. Standalone English-only content keeps trailing sentence punctuation inside the LTR unit
+      const standaloneEnglish = "What is it? It is a red apple.";
+      expect(segmentBidiText(standaloneEnglish)).toEqual([
+        { text: "What is it? It is a red apple.", isLtr: true },
+      ]);
+      expect(
+        renderToStaticMarkup(
+          React.createElement(BidiText, { text: standaloneEnglish })
+        )
+      ).toBe(
+        '<span dir="ltr" style="unicode-bidi:isolate">What is it? It is a red apple.</span>'
+      );
     });
 
     it("paginates 12-card Pilot Unit 1 into 4 balanced A4 pages (01-02, 03-06, 07-10, 11-12) with running headers/footers and break-inside-avoid", () => {
+      const paginated = paginateTeacherSheetCards(PILOT_UNIT_1.cards);
+      expect(
+        paginated.map((p) => ({
+          pageNumber: p.pageNumber,
+          cardIds: p.cards.map((c) => c.card.card_id),
+        }))
+      ).toEqual([
+        { pageNumber: 1, cardIds: ["L1-U1-01", "L1-U1-02"] },
+        {
+          pageNumber: 2,
+          cardIds: ["L1-U1-03", "L1-U1-04", "L1-U1-05", "L1-U1-06"],
+        },
+        {
+          pageNumber: 3,
+          cardIds: ["L1-U1-07", "L1-U1-08", "L1-U1-09", "L1-U1-10"],
+        },
+        { pageNumber: 4, cardIds: ["L1-U1-11", "L1-U1-12"] },
+      ]);
+
       const rawHtml = renderToStaticMarkup(
         React.createElement(PrintableEnglishTeacherSheet, {
           unit: PILOT_UNIT_1,
@@ -212,24 +381,6 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(notesIdx).toBeGreaterThan(tprIdx);
       expect(mistakesIdx).toBeGreaterThan(notesIdx);
     });
-
-    it("supports dashboardOnly mode rendering only Page 1 (Unit Dashboard & Prop Box) while omitting Pages 2–4", () => {
-      const rawHtml = renderToStaticMarkup(
-        React.createElement(PrintableEnglishTeacherSheet, {
-          unit: PILOT_UNIT_1,
-          dashboardOnly: true,
-        })
-      );
-
-      const pageMatches = [
-        ...rawHtml.matchAll(/data-teacher-sheet-page="(\d+)"/g),
-      ].map((m) => Number(m[1]));
-      expect(pageMatches).toEqual([1]);
-      expect(rawHtml).toContain('data-unit-pacing="true"');
-      expect(rawHtml).toContain('data-unit-prop-box="true"');
-      expect(rawHtml).toContain('data-teacher-card-id="L1-U1-01"');
-      expect(rawHtml).not.toContain('data-teacher-card-id="L1-U1-03"');
-    });
   });
 
   describe("Teacher Sheet Route & /english Hub Link", () => {
@@ -243,6 +394,15 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(routeHtml).toContain(`data-english-print-button="true"`);
       for (const card of PILOT_UNIT_1.cards) {
         expect(routeHtml).toContain(`id="${card.card_id}"`);
+        // Interactive route shows audio player on screen and hides QR badge until print
+        expect(routeHtml).toContain(
+          `data-teacher-audio-player="${card.card_id}"`
+        );
+        const qrTagMatch = routeHtml.match(
+          new RegExp(`<a[^>]*data-card-audio-qr="${card.card_id}"[^>]*>`)
+        );
+        expect(qrTagMatch).not.toBeNull();
+        expect(qrTagMatch![0]).toContain("hidden print:flex");
       }
 
       const hubHtml = renderToStaticMarkup(React.createElement(EnglishPage));
@@ -274,6 +434,12 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       for (const card of PILOT_UNIT_1.cards) {
         expect(data.html).toContain(`id="${card.card_id}"`);
         expect(data.html).toContain(`data-card-audio-qr="${card.card_id}"`);
+        const printQrTagMatch = data.html.match(
+          new RegExp(`<a[^>]*data-card-audio-qr="${card.card_id}"[^>]*>`)
+        );
+        expect(printQrTagMatch).not.toBeNull();
+        expect(printQrTagMatch![0]).toContain("flex");
+        expect(printQrTagMatch![0]).not.toContain("hidden");
       }
 
       const missingReq = new NextRequest(
@@ -281,31 +447,6 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       );
       const missingRes = await getEnglishPrintHtml(missingReq);
       expect(missingRes.status).toBe(404);
-    });
-
-    it("honors mode=dashboard on /english/unit/L1-U1/teacher-sheet and /api/english-print-html", async () => {
-      const pageEl = await EnglishTeacherSheetPage({
-        params: Promise.resolve({ unitId: "L1-U1" }),
-        searchParams: Promise.resolve({ mode: "dashboard" }),
-      });
-      const routeHtml = decodeHtmlEntities(renderToStaticMarkup(pageEl));
-      const routePages = [
-        ...routeHtml.matchAll(/data-teacher-sheet-page="(\d+)"/g),
-      ].map((m) => Number(m[1]));
-      expect(routePages).toEqual([1]);
-      expect(routeHtml).toContain('data-unit-prop-box="true"');
-
-      const req = new NextRequest(
-        "http://localhost:3000/api/english-print-html?unit=L1-U1&layout=teacher-sheet&mode=dashboard"
-      );
-      const res = await getEnglishPrintHtml(req);
-      expect(res.status).toBe(200);
-      const data = (await res.json()) as { html: string; title: string };
-      const apiPages = [
-        ...data.html.matchAll(/data-teacher-sheet-page="(\d+)"/g),
-      ].map((m) => Number(m[1]));
-      expect(apiPages).toEqual([1]);
-      expect(data.html).toContain('data-unit-prop-box="true"');
     });
 
     it("renders EnglishTeacherSheetPrintModal using the shared PrintDialogShell", () => {
@@ -322,20 +463,14 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(html).toContain('data-english-print-modal="true"');
       expect(html).toContain('data-english-print-confirm="true"');
       expect(html).toContain('data-english-print-share="true"');
-      expect(html).toContain('data-english-print-sheet-mode="full"');
-      expect(html).toContain('data-english-print-sheet-mode="dashboard"');
+      expect(html).toMatch(
+        /data-english-print-color="color"[^>]*aria-pressed="true"|aria-pressed="true"[^>]*data-english-print-color="color"/
+      );
+      expect(html).toMatch(
+        /data-english-print-color="bw"[^>]*aria-pressed="false"|aria-pressed="false"[^>]*data-english-print-color="bw"/
+      );
+      expect(html).toContain("الدليل الكامل");
       expect(html).toContain("L1-U1");
-    });
-
-    it("renders the Page 1 only (Unit Dashboard) view toggle in the Teacher Sheet toolbar", async () => {
-      const pageEl = await EnglishTeacherSheetPage({
-        params: Promise.resolve({ unitId: "L1-U1" }),
-      });
-      const routeHtml = decodeHtmlEntities(renderToStaticMarkup(pageEl));
-
-      expect(routeHtml).toContain('data-teacher-sheet-mode-toggle="full"');
-      expect(routeHtml).toContain('data-teacher-sheet-mode-toggle="dashboard"');
-      expect(routeHtml).toContain("صفحة ١ فقط (لوحة الوحدة)");
     });
   });
 });

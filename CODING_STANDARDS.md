@@ -45,15 +45,16 @@ registerExerciseArchetype({
 
 ## 3. Eastern Arabic Numerals (ADR-0001)
 
-All user-visible numbers must use Eastern Arabic Numerals (`٠١٢٣٤٥٦٧٨٩`). Western digits (`0-9`) are only permitted inside:
+All user-visible numbers in Arabic-language math and reading surfaces must use Eastern Arabic Numerals (`٠١٢٣٤٥٦٧٨٩`). Western digits (`0-9`) are only permitted inside:
 
 - Curriculum standard codes (e.g., `K.CC.3`, `1.G.3`)
 - SVG technical attributes (`viewBox`, coordinates, widths/heights)
 - Non-user-facing internal identifiers
+- English curriculum content and English teaching materials (see exception below)
 
 **CSS counter exception**: the browser keyword `arabic-indic` is the correct CSS value for producing Eastern Arabic digit output (e.g., `counter(page, arabic-indic)`). It cannot be renamed. When used, the same line or the immediately adjacent comment must cite ADR-0001 and spell out "Eastern Arabic Numerals" so the naming contradiction is immediately explained to the reader.
 
-**English-language UI exception**: components rendered in `dir="ltr" lang="en"` context (e.g. the Teacher Sheet audio player) may use Western digits for English-specific labels such as playback speed rates (`1×`, `0.75×`), durations (`0:00`), and other strings where Eastern Arabic digits would be semantically wrong.
+**English curriculum and teaching-materials exception**: English curriculum content and English teaching materials use Western Arabic numerals (`0-9`), regardless of page direction or surrounding Arabic UI. This covers English unit/card data, English teacher sheets and card components, and English-specific labels such as playback speed rates (`1×`, `0.75×`) and durations (`0:00`). Western digits inside Arabic teacher-facing prose in those materials (card IDs, session numbers, durations, percentages) are compliant, not violations. Do not convert these numerals or add numeral-conversion logic for English materials; `scripts/check-numerals.cjs` exempts the English material paths (ADR-0001).
 
 ```css
 /* Good — inline citation */

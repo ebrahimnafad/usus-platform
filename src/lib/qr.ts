@@ -25,6 +25,8 @@ export interface BuildEnglishTeacherSheetUrlInput {
   origin?: string;
   unitId: string;
   cardId: string;
+  /** When true, includes `?play=<cardId>` for deep-link audio playback on the Teacher Sheet. */
+  play?: boolean;
 }
 
 /**
@@ -92,31 +94,21 @@ export function buildReadingQuickViewUrl({
 }
 
 /**
- * Build the exact destination URL encoded into a Spoken English Teaching Card QR code,
- * linking directly to its `#<card-id>` anchor on the unit's A4 Teacher Sheet.
+ * Build the destination URL for a Spoken English card on the unit's A4 Teacher Sheet
+ * (`/english/unit/<unitId>/teacher-sheet#<cardId>`), optionally with `?play=<cardId>`
+ * for deep-link audio playback from the printed Teacher Sheet.
  */
 export function buildEnglishTeacherSheetQrUrl({
   origin,
   unitId,
   cardId,
-}: BuildEnglishTeacherSheetUrlInput): string {
-  const base = resolveQrOrigin(origin);
-  return `${base}/english/unit/${encodeURIComponent(unitId)}/teacher-sheet#${encodeURIComponent(cardId)}`;
-}
-
-/**
- * Build the deep-link audio QR URL for the Teacher Sheet (`دليل المعلمة`),
- * pointing to `/english/unit/<unitId>/teacher-sheet?play=<cardId>#<cardId>`.
- */
-export function buildEnglishTeacherAudioQrUrl({
-  origin,
-  unitId,
-  cardId,
+  play = false,
 }: BuildEnglishTeacherSheetUrlInput): string {
   const base = resolveQrOrigin(origin);
   const encodedUnitId = encodeURIComponent(unitId);
   const encodedCardId = encodeURIComponent(cardId);
-  return `${base}/english/unit/${encodedUnitId}/teacher-sheet?play=${encodedCardId}#${encodedCardId}`;
+  const query = play ? `?play=${encodedCardId}` : "";
+  return `${base}/english/unit/${encodedUnitId}/teacher-sheet${query}#${encodedCardId}`;
 }
 
 export interface QrMatrixSvgData {

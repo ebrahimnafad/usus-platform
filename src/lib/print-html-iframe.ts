@@ -88,12 +88,30 @@ export interface PrintHtmlInIframeOptions {
   fontFamily?: PrintFontId;
 }
 
+const A4_SHEET_ROOT_SELECTORS = [
+  ".a4-sheet",
+  ".reading-a4-sheet",
+  ".english-a4-sheet",
+] as const;
+
+const A6_CARD_SHEET_ROOT_SELECTORS = [
+  ".english-a6-fold-sheet",
+  ".english-a6-duplex-sheet",
+] as const;
+
+const A4_SHEET_ROOT_SELECTOR = A4_SHEET_ROOT_SELECTORS.join(",\n  ");
+const A6_CARD_SHEET_ROOT_SELECTOR = A6_CARD_SHEET_ROOT_SELECTORS.join(",\n  ");
+
+export const PRINTABLE_SHEET_ROOT_SELECTOR = [
+  ...A4_SHEET_ROOT_SELECTORS,
+  ...A6_CARD_SHEET_ROOT_SELECTORS,
+].join(", ");
+
 const BW_INK_SAVING_CSS = `
 @media all {
   [data-worksheet-surface="true"],
-  .reading-a4-sheet,
-  .english-a4-sheet,
-  .english-a6-duplex-sheet {
+  ${A4_SHEET_ROOT_SELECTOR},
+  ${A6_CARD_SHEET_ROOT_SELECTOR} {
     filter: grayscale(100%) contrast(1.08);
   }
   [data-worksheet-surface="true"] header,
@@ -140,9 +158,7 @@ const CAPTURE_PRINT_PARITY_CSS = `
 .no-print {
   display: none !important;
 }
-.a4-sheet,
-.reading-a4-sheet,
-.english-a4-sheet {
+${A4_SHEET_ROOT_SELECTORS.join(",\n")} {
   width: 718px !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -289,10 +305,10 @@ async function mountPrintIframe({
   const captureCss = visibleForCapture ? CAPTURE_PRINT_PARITY_CSS : "";
   const fontStack = resolvePrintFontStack(fontFamily);
   const fontCss = `
-html, body, .a4-sheet, .reading-a4-sheet, .english-a4-sheet, [data-worksheet-surface="true"], .font-serif {
+html, body, ${A4_SHEET_ROOT_SELECTORS.join(", ")}, [data-worksheet-surface="true"], .font-serif {
   font-family: ${fontStack} !important;
 }
-.english-a6-duplex-sheet {
+${A6_CARD_SHEET_ROOT_SELECTOR} {
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 `;
@@ -492,7 +508,7 @@ export async function renderHtmlToPdfFile(
     ]);
 
     const sheetNodes = Array.from(
-      doc.querySelectorAll<HTMLElement>(".a4-sheet, .reading-a4-sheet")
+      doc.querySelectorAll<HTMLElement>(PRINTABLE_SHEET_ROOT_SELECTOR)
     );
     const targets = sheetNodes.length > 0 ? sheetNodes : [doc.body];
 
