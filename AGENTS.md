@@ -22,5 +22,7 @@ Read `WORKSHEET_CONSTITUTION.md` before designing, authoring, or reviewing any m
 
 - Headless browser testing uses Playwright with `channel: 'msedge'` — Microsoft Edge is installed; Chromium is not.
 - Windows PowerShell 5.1: chain dependent commands with `; if ($LASTEXITCODE -eq 0) { ... }` (never `&&`).
-- Use `Select-String` for repo search (`rg` is not installed).
+- Searching source files: use `Get-ChildItem -Recurse -File -Path src | Select-String -Pattern "..."` — not `Select-String -Path src\**\*` (the glob hits directories and throws access errors on each one).
+- Asset-generation scripts live in `scripts/generate-*.py` (Python) or `scripts/generate-*.mjs` (Node). Wire new asset types here, not in ad-hoc one-off files.
+- Scratch Playwright/Node scripts must live inside the repo (e.g. `scripts/scratch/`) or be run with CWD set to the repo root so local `node_modules` resolve correctly.
 - Run `npm run lint:numerals` after authoring blueprints or archetypes, before running `npm run test:fast`.

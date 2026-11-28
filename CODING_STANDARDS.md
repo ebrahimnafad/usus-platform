@@ -53,6 +53,8 @@ All user-visible numbers must use Eastern Arabic Numerals (`٠١٢٣٤٥٦٧٨٩
 
 **CSS counter exception**: the browser keyword `arabic-indic` is the correct CSS value for producing Eastern Arabic digit output (e.g., `counter(page, arabic-indic)`). It cannot be renamed. When used, the same line or the immediately adjacent comment must cite ADR-0001 and spell out "Eastern Arabic Numerals" so the naming contradiction is immediately explained to the reader.
 
+**English-language UI exception**: components rendered in `dir="ltr" lang="en"` context (e.g. the Teacher Sheet audio player) may use Western digits for English-specific labels such as playback speed rates (`1×`, `0.75×`), durations (`0:00`), and other strings where Eastern Arabic digits would be semantically wrong.
+
 ```css
 /* Good — inline citation */
 content: "صفحة " counter(page, arabic-indic); /* eastern arabic per ADR-0001 */
