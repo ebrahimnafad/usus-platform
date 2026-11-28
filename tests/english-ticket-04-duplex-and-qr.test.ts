@@ -36,6 +36,9 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
         })
       ).toBe("/english/unit/L1-U1/teacher-sheet#L1-U1-01");
 
+      const expectedCardBackQrUrl =
+        "https://usus.example/english/unit/L1-U1/teacher-sheet?play=L1-U1-01#L1-U1-01";
+
       expect(
         buildEnglishTeacherSheetQrUrl({
           origin: "https://usus.example",
@@ -43,9 +46,7 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
           cardId: card.card_id,
           play: true,
         })
-      ).toBe(
-        "https://usus.example/english/unit/L1-U1/teacher-sheet?play=L1-U1-01#L1-U1-01"
-      );
+      ).toBe(expectedCardBackQrUrl);
 
       const html = renderToStaticMarkup(
         React.createElement(TeachingCardBackFace, {
@@ -55,7 +56,7 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
         })
       );
 
-      expect(html).toContain(`data-qr-target="${expectedUrl}"`);
+      expect(html).toContain(`data-qr-target="${expectedCardBackQrUrl}"`);
     });
   });
 
@@ -116,7 +117,7 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
       expect(html).not.toMatch(/[\u0600-\u06FF]/);
 
       for (const card of PILOT_UNIT_1.cards) {
-        const expectedQr = `${origin}/english/unit/L1-U1/teacher-sheet#${card.card_id}`;
+        const expectedQr = `${origin}/english/unit/L1-U1/teacher-sheet?play=${card.card_id}#${card.card_id}`;
         expect(html).toContain(`data-qr-target="${expectedQr}"`);
       }
     });
@@ -147,7 +148,7 @@ describe("English Ticket 04 — 4-up A6 Duplex Print Layout & Live QR Wiring", (
       );
 
       for (const card of PILOT_UNIT_1.cards) {
-        const expectedQr = `https://usus.example/english/unit/L1-U1/teacher-sheet#${card.card_id}`;
+        const expectedQr = `https://usus.example/english/unit/L1-U1/teacher-sheet?play=${card.card_id}#${card.card_id}`;
         expect(data.html).toContain(`data-qr-target="${expectedQr}"`);
         const anchorFragment = expectedQr.split("#")[1];
         expect(teacherSheetHtml).toContain(`id="${anchorFragment}"`);

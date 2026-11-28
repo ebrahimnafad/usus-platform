@@ -48,7 +48,7 @@ describe("English Ticket 05 — 2-up A6 Fold-and-Cut & Card-Type Ergonomics", ()
       expect(html).not.toMatch(/[\u0600-\u06FF]/);
 
       for (const card of PILOT_UNIT_1.cards) {
-        const expectedQr = `${origin}/english/unit/L1-U1/teacher-sheet#${card.card_id}`;
+        const expectedQr = `${origin}/english/unit/L1-U1/teacher-sheet?play=${card.card_id}#${card.card_id}`;
         expect(html).toContain(`data-qr-target="${expectedQr}"`);
       }
     });

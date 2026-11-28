@@ -355,3 +355,7 @@ _Avoid_: Word list, syllabus, scope and sequence
 **Acquisition Level**:
 One of three sequential proficiency tiers in the Spoken English curriculum—Foundation (`التأسيس والاستيعاب السمعي`), Guided Expression (`التعبير الموجّه وبناء الجملة`), and Spontaneous Conversation (`المحادثة التلقائية والحوار`)—organizing Teaching Cards into ordered Units from zero-English beginner to spontaneous speech.
 _Avoid_: Grade, Reading Level, stage
+
+**Support Ladder**:
+The three-rung child-response progression (`① GESTURE` → `② WORD` → `③ PHRASE`) on a Teaching Card back (`GROW THE LANGUAGE`) that guides the teacher in accepting any valid communicative attempt from a pre-literacy child and recasting one step up toward the target phrase.
+_Avoid_: Grading rubric, assessment scale, response cues

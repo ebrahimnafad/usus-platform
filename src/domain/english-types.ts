@@ -83,7 +83,6 @@ export interface TeachingCardPlayStep {
 
 export interface TeachingCardSupportLadder {
   steps: [string, string, string];
-  silent_tip: string;
 }
 
 export interface TeachingCardBack {

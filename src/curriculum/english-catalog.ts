@@ -405,12 +405,6 @@ function validateUnits(
             errors
           );
         }
-        requireNonEmptyText(
-          card.back.support_ladder.silent_tip ?? "",
-          cardOwner,
-          "back.support_ladder.silent_tip",
-          errors
-        );
       }
 
       const backTexts = [
@@ -428,10 +422,7 @@ function validateUnits(
           : []),
         ...(card.back.support_ladder &&
         Array.isArray(card.back.support_ladder.steps)
-          ? [
-              ...card.back.support_ladder.steps,
-              card.back.support_ladder.silent_tip ?? "",
-            ]
+          ? card.back.support_ladder.steps
           : []),
       ];
       if (

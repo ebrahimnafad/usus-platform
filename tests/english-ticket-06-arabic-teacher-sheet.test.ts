@@ -44,10 +44,7 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
           expect(rung.trim().length).toBeGreaterThan(0);
           expect(ARABIC_RE.test(rung)).toBe(false);
         }
-        expect(
-          card.back.support_ladder.silent_tip.trim().length
-        ).toBeGreaterThan(0);
-        expect(ARABIC_RE.test(card.back.support_ladder.silent_tip)).toBe(false);
+        expect("silent_tip" in card.back.support_ladder).toBe(false);
         if (card.back.pattern_chips !== undefined) {
           expect(card.back.pattern_chips.length).toBeGreaterThan(0);
           for (const chip of card.back.pattern_chips) {
@@ -116,7 +113,7 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
 
       // Malformed support_ladder fails validation
       const malformedLadderUnits = structuredClone(ENGLISH_UNITS);
-      malformedLadderUnits[0].cards[0].back.support_ladder.silent_tip = "   ";
+      malformedLadderUnits[0].cards[0].back.support_ladder.steps[1] = "   ";
       const malformedLadderResult = validateEnglishCatalog(
         MASTER_TAXONOMY,
         malformedLadderUnits
@@ -125,8 +122,7 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
       expect(
         malformedLadderResult.errors.some(
           (e) =>
-            e.includes("L1-U1-01") &&
-            e.includes("back.support_ladder.silent_tip")
+            e.includes("L1-U1-01") && e.includes("back.support_ladder.steps[1]")
         )
       ).toBe(true);
 
@@ -141,8 +137,12 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
           expect(backHtml).toContain(step.label);
           expect(backHtml).toContain(step.prompt);
         }
-        expect(backHtml).toContain(card.back.support_ladder.steps.join(" → "));
-        expect(backHtml).toContain(card.back.support_ladder.silent_tip);
+        for (const rung of card.back.support_ladder.steps) {
+          expect(backHtml).toContain(rung);
+        }
+        expect(backHtml).toContain("① GESTURE");
+        expect(backHtml).toContain("② WORD");
+        expect(backHtml).toContain("③ PHRASE");
       }
     });
 

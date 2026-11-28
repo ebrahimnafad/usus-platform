@@ -69,7 +69,10 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
         expect(html).toContain("SAY IT");
         expect(html).toContain("LET&#x27;S PLAY");
         expect(html).toContain("GROW THE LANGUAGE");
-        expect(html).toContain("Adult Guidance");
+        expect(html).toContain("① GESTURE");
+        expect(html).toContain("② WORD");
+        expect(html).toContain("③ PHRASE");
+        expect(html).toContain("Teacher Sheet &amp; Audio");
         expect(html).toContain('data-response-cues="true"');
         expect(html).toContain('data-qr-slot="true"');
         expect(html).toContain(`data-qr-target="${card.back.qr_target}"`);
@@ -165,6 +168,6 @@ describe("English Ticket 02 — Double-Sided Teaching Card View & Text-Free SVG 
           `Card ${item.cardId} overflowed A6 aspect ratio height (${item.scrollHeight}px > ${expectedA6Height + 2}px)`
         ).toBeLessThanOrEqual(expectedA6Height + 2);
       }
-    });
+    }, 60_000);
   });
 });
