@@ -9,10 +9,11 @@ import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEngl
 import { EnglishTeacherSheetToolbar } from "@/components/english/EnglishTeacherSheetToolbar";
 import { EnglishTeacherAudioPlayer } from "@/components/english/EnglishTeacherAudioPlayer";
 import { resolveEnglishAudioUrl } from "@/lib/english-audio";
+import { resolveQrOrigin } from "@/lib/qr";
 
 interface PageProps {
   params: Promise<{ unitId: string }>;
-  searchParams?: Promise<{ mode?: string }>;
+  searchParams?: Promise<{ mode?: string; play?: string }>;
 }
 
 export async function generateStaticParams(): Promise<
@@ -42,6 +43,8 @@ export default async function EnglishTeacherSheetPage({
   const { unitId } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const dashboardOnly = resolvedSearchParams?.mode === "dashboard";
+  const playCardId = resolvedSearchParams?.play?.trim() || undefined;
+  const qrOrigin = resolveQrOrigin();
   const unit = getEnglishUnit(unitId);
   if (!unit) {
     notFound();
@@ -101,6 +104,7 @@ export default async function EnglishTeacherSheetPage({
       <main className="px-3 pt-6 sm:px-6 print:p-0">
         <PrintableEnglishTeacherSheet
           unit={unit}
+          qrOrigin={qrOrigin}
           dashboardOnly={dashboardOnly}
           renderCardAudio={(card) => (
             <EnglishTeacherAudioPlayer
@@ -108,6 +112,7 @@ export default async function EnglishTeacherSheetPage({
               audioRef={card.teacher_sheet.audio_ref}
               audioSrc={resolveEnglishAudioUrl(card.teacher_sheet.audio_ref)}
               mainDialogue={card.back.main_dialogue}
+              autoPlay={playCardId === card.card_id}
             />
           )}
         />

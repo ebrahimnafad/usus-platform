@@ -12,9 +12,15 @@ import type {
 } from "@/domain/english-types";
 import { BidiText, LtrIsolate } from "@/components/english/bidi-text";
 import { formatEasternNumber } from "@/lib/numerals";
+import { buildEnglishTeacherAudioQrUrl, generateQrSvgPath } from "@/lib/qr";
 
 export interface PrintableEnglishTeacherSheetProps {
   unit: EnglishUnit;
+  /**
+   * Optional origin (e.g. `https://example.com`) used to build absolute
+   * scannable QR target URLs for the Unit header and each card.
+   */
+  qrOrigin?: string;
   /**
    * When true, renders only Page 1 (Unit Dashboard, Unit Prop Box, and first
    * two cards) for quick pre-class prep or 1-page printing.
@@ -62,6 +68,59 @@ function paginateTeacherSheetCards(
 
 function formatPageCounter(pageNumber: number, totalPages: number): string {
   return `صفحة ${formatEasternNumber(pageNumber)} من ${formatEasternNumber(totalPages)}`;
+}
+
+function AudioQrBadge({
+  qrUrl,
+  labelAr,
+  ariaLabel,
+  dataAttr,
+}: {
+  qrUrl: string;
+  labelAr: string;
+  ariaLabel: string;
+  dataAttr: { kind: "unit"; unitId: string } | { kind: "card"; cardId: string };
+}): React.ReactElement {
+  const { size, path } = generateQrSvgPath(qrUrl);
+  const viewBox = `-2 -2 ${size + 4} ${size + 4}`;
+  const dataProps =
+    dataAttr.kind === "unit"
+      ? { "data-unit-audio-qr": dataAttr.unitId }
+      : { "data-card-audio-qr": dataAttr.cardId };
+
+  return (
+    <a
+      href={qrUrl}
+      {...dataProps}
+      data-qr-target={qrUrl}
+      aria-label={ariaLabel}
+      title={qrUrl}
+      className="group flex shrink-0 flex-col items-center gap-0.5 text-center no-underline"
+    >
+      <span className="inline-flex rounded-lg border border-[#DDD6C1] bg-white p-0.5 shadow-2xs">
+        <svg
+          width="48"
+          height="48"
+          viewBox={viewBox}
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect
+            x="-2"
+            y="-2"
+            width={size + 4}
+            height={size + 4}
+            fill="#ffffff"
+          />
+          <path d={path} fill="#24292F" />
+        </svg>
+      </span>
+      <span className="text-[10px] font-bold leading-none text-[#57606A]">
+        {labelAr}
+      </span>
+    </a>
+  );
 }
 
 const PEDAGOGICAL_FIELD_GROUPS: ReadonlyArray<{
@@ -121,6 +180,7 @@ const TAXONOMY_LINK_GROUPS: ReadonlyArray<{
  */
 export function PrintableEnglishTeacherSheet({
   unit,
+  qrOrigin,
   dashboardOnly = false,
   renderCardAudio,
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
@@ -128,6 +188,14 @@ export function PrintableEnglishTeacherSheet({
   const allPages = paginateTeacherSheetCards(unit.cards);
   const pages = dashboardOnly ? allPages.slice(0, 1) : allPages;
   const totalPages = pages.length;
+  const unitQrCardId = unit.cards[0]?.card_id;
+  const unitAudioQrUrl = unitQrCardId
+    ? buildEnglishTeacherAudioQrUrl({
+        origin: qrOrigin,
+        unitId: unit.unit_id,
+        cardId: unitQrCardId,
+      })
+    : undefined;
 
   return (
     <div
@@ -204,14 +272,25 @@ export function PrintableEnglishTeacherSheet({
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-[#DDD6C1] bg-[#F7F3E7] px-3 py-1.5 text-center">
-                        <div className="text-[10px] font-bold tracking-wide text-[#6E7781]">
-                          الأعمار{" "}
-                          <LtrIsolate>{MASTER_TAXONOMY.age_band}</LtrIsolate>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <div className="rounded-xl border border-[#DDD6C1] bg-[#F7F3E7] px-3 py-1.5 text-center">
+                          <div className="text-[10px] font-bold tracking-wide text-[#6E7781]">
+                            الأعمار{" "}
+                            <LtrIsolate>{MASTER_TAXONOMY.age_band}</LtrIsolate>
+                          </div>
+                          <div className="text-sm font-black text-[#9A6018]">
+                            {formatEasternNumber(unit.cards.length)} بطاقة
+                          </div>
                         </div>
-                        <div className="text-sm font-black text-[#9A6018]">
-                          {formatEasternNumber(unit.cards.length)} بطاقة
-                        </div>
+
+                        {unitAudioQrUrl && (
+                          <AudioQrBadge
+                            qrUrl={unitAudioQrUrl}
+                            labelAr="صوت الوحدة"
+                            ariaLabel={`رمز QR لصوت الوحدة ${unit.unit_id}`}
+                            dataAttr={{ kind: "unit", unitId: unit.unit_id }}
+                          />
+                        )}
                       </div>
                     </div>
 
@@ -436,12 +515,16 @@ export function PrintableEnglishTeacherSheet({
                           >
                             {CARD_TYPE_LABELS[card.card_type]}
                           </span>
-                          <code
-                            dir="ltr"
-                            className="rounded border border-[#DDD6C1] bg-[#F5F1E4] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#4B525A]"
-                          >
-                            {card.teacher_sheet.audio_ref}
-                          </code>
+                          <AudioQrBadge
+                            qrUrl={buildEnglishTeacherAudioQrUrl({
+                              origin: qrOrigin,
+                              unitId: unit.unit_id,
+                              cardId: card.card_id,
+                            })}
+                            labelAr="استماع"
+                            ariaLabel={`رمز QR لتشغيل صوت البطاقة ${card.card_id}`}
+                            dataAttr={{ kind: "card", cardId: card.card_id }}
+                          />
                         </div>
                       </div>
 

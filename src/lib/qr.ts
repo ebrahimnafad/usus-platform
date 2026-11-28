@@ -104,6 +104,21 @@ export function buildEnglishTeacherSheetQrUrl({
   return `${base}/english/unit/${encodeURIComponent(unitId)}/teacher-sheet#${encodeURIComponent(cardId)}`;
 }
 
+/**
+ * Build the deep-link audio QR URL for the Teacher Sheet (`دليل المعلمة`),
+ * pointing to `/english/unit/<unitId>/teacher-sheet?play=<cardId>#<cardId>`.
+ */
+export function buildEnglishTeacherAudioQrUrl({
+  origin,
+  unitId,
+  cardId,
+}: BuildEnglishTeacherSheetUrlInput): string {
+  const base = resolveQrOrigin(origin);
+  const encodedUnitId = encodeURIComponent(unitId);
+  const encodedCardId = encodeURIComponent(cardId);
+  return `${base}/english/unit/${encodedUnitId}/teacher-sheet?play=${encodedCardId}#${encodedCardId}`;
+}
+
 export interface QrMatrixSvgData {
   size: number;
   path: string;

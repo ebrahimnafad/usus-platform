@@ -84,5 +84,25 @@ describe("English Ticket 08 — Teacher Sheet Audio Player & Pilot Dialogue Clip
         expect(routeHtml).toContain(card.back.main_dialogue);
       }
     });
+
+    it("highlights and marks ?play=<card_id> for deep-link playback on the Teacher Sheet route", async () => {
+      const targetCardId = "L1-U1-03";
+      const pageEl = await EnglishTeacherSheetPage({
+        params: Promise.resolve({ unitId: "L1-U1" }),
+        searchParams: Promise.resolve({ play: targetCardId }),
+      });
+      const routeHtml = decodeHtmlEntities(renderToStaticMarkup(pageEl));
+
+      expect(routeHtml).toContain(
+        `data-teacher-audio-player="${targetCardId}"`
+      );
+      expect(routeHtml).toContain('data-audio-autoplay="true"');
+      expect(routeHtml).toContain('data-audio-highlighted="true"');
+
+      // Only the targeted card should be marked for autoplay/highlight
+      const autoplayMatches =
+        routeHtml.match(/data-audio-autoplay="true"/g) ?? [];
+      expect(autoplayMatches).toHaveLength(1);
+    });
   });
 });

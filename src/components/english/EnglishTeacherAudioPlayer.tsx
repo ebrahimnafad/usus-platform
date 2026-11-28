@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export interface EnglishTeacherAudioPlayerProps {
   cardId: string;
   audioRef: string;
   audioSrc: string;
   mainDialogue: string;
+  autoPlay?: boolean;
 }
 
 type PlaybackSpeed = 1 | 0.75;
@@ -35,13 +36,40 @@ export function EnglishTeacherAudioPlayer({
   audioRef,
   audioSrc,
   mainDialogue,
+  autoPlay = false,
 }: EnglishTeacherAudioPlayerProps): React.ReactElement {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isHighlighted, setIsHighlighted] = useState(autoPlay);
   const [playbackRate, setPlaybackRate] = useState<PlaybackSpeed>(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const queryPlay =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("play")
+        : null;
+    if (!autoPlay && queryPlay !== cardId) {
+      return;
+    }
+
+    setIsHighlighted(true);
+    const targetEl = document.getElementById(cardId) ?? rootRef.current;
+    targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const audio = audioElRef.current;
+    if (!audio) return;
+    audio.playbackRate = playbackRate;
+    void audio.play().catch(() => {
+      // Browser autoplay policy may block unmuted playback without a user gesture;
+      // keep the card scrolled into view and highlighted for one-tap playback.
+    });
+    // Trigger deep-link scroll/autoplay once on mount or when autoPlay/cardId changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, cardId]);
 
   const progressPct =
     duration > 0
@@ -77,12 +105,19 @@ export function EnglishTeacherAudioPlayer({
 
   return (
     <div
+      ref={rootRef}
       dir="ltr"
       lang="en"
       data-teacher-audio-player={cardId}
       data-audio-ref={audioRef}
       data-audio-src={audioSrc}
-      className="no-print mb-2.5 flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-amber-200/90 bg-amber-50/50 px-3 py-2"
+      data-audio-autoplay={autoPlay ? "true" : undefined}
+      data-audio-highlighted={isHighlighted ? "true" : undefined}
+      className={`no-print mb-2.5 flex flex-wrap items-center justify-between gap-2.5 rounded-lg border px-3 py-2 transition ${
+        isHighlighted
+          ? "border-amber-500 bg-amber-100/80 ring-2 ring-amber-400/80 shadow-xs"
+          : "border-amber-200/90 bg-amber-50/50"
+      }`}
     >
       <audio
         ref={audioElRef}

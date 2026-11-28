@@ -49,13 +49,44 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
         expect(html).toContain(`href="#${card.card_id}"`);
         expect(html).toContain(`data-teacher-card-id="${card.card_id}"`);
         expect(html).toContain(card.teacher_sheet.ipa_american);
-        expect(html).toContain(card.teacher_sheet.audio_ref);
+        expect(html).not.toContain(card.teacher_sheet.audio_ref);
+        expect(html).not.toContain(".mp3");
 
         const plainText = stripHtmlTags(rawHtml);
         expect(plainText).toContain(card.teacher_sheet.tpr_and_props);
         expect(plainText).toContain(card.teacher_sheet.teaching_notes);
         expect(plainText).toContain(card.teacher_sheet.common_mistakes);
       }
+    });
+
+    it("renders scannable 48x48 audio QR SVGs with quiet zones for the Unit header and each card using qrOrigin", () => {
+      const origin = "https://usus.example.com";
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: PILOT_UNIT_1,
+          qrOrigin: origin,
+        })
+      );
+      const html = decodeHtmlEntities(rawHtml);
+
+      // Unit-level audio QR in Page-1 header
+      const firstCardId = PILOT_UNIT_1.cards[0].card_id;
+      const unitQrUrl = `${origin}/english/unit/${PILOT_UNIT_1.unit_id}/teacher-sheet?play=${firstCardId}#${firstCardId}`;
+      expect(html).toContain(`data-unit-audio-qr="${PILOT_UNIT_1.unit_id}"`);
+      expect(html).toContain(`data-qr-target="${unitQrUrl}"`);
+
+      // Per-card scannable 48x48 QR SVGs with quiet zone (<rect> + <path>)
+      for (const card of PILOT_UNIT_1.cards) {
+        const cardQrUrl = `${origin}/english/unit/${PILOT_UNIT_1.unit_id}/teacher-sheet?play=${card.card_id}#${card.card_id}`;
+        expect(html).toContain(`data-card-audio-qr="${card.card_id}"`);
+        expect(html).toContain(`data-qr-target="${cardQrUrl}"`);
+      }
+
+      const qrSvgs =
+        html.match(/<svg[^>]*width="48"[^>]*height="48"[^>]*>/g) ?? [];
+      expect(qrSvgs.length).toBe(PILOT_UNIT_1.cards.length + 1);
+      expect(html).toContain('shape-rendering="crispEdges"');
+      expect(html).not.toContain(".mp3");
     });
 
     it("renders with RTL dir='rtl' lang='ar', warm-paper (#FFFDF6) A4 canvas, charcoal ink (#24292F), and bidi-isolated English/IPA runs", () => {
@@ -192,12 +223,17 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(data.title).toContain("Me & My World");
       expect(data.html).toContain("print-unit-sheet");
       expect(data.html).toContain(`data-english-teacher-sheet="L1-U1"`);
+      expect(data.html).toContain(
+        `data-qr-target="http://localhost:3000/english/unit/L1-U1/teacher-sheet?play=L1-U1-01#L1-U1-01"`
+      );
+      expect(data.html).not.toContain(".mp3");
       const printPageMatches = [
         ...data.html.matchAll(/data-teacher-sheet-page="(\d+)"/g),
       ].map((m) => Number(m[1]));
       expect(printPageMatches).toEqual([1, 2, 3, 4]);
       for (const card of PILOT_UNIT_1.cards) {
         expect(data.html).toContain(`id="${card.card_id}"`);
+        expect(data.html).toContain(`data-card-audio-qr="${card.card_id}"`);
       }
 
       const missingReq = new NextRequest(
