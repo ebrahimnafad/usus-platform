@@ -1,9 +1,19 @@
 import taxonomyJson from "@/curriculum/english-taxonomy.json";
 import pilotUnit1Json from "@/curriculum/english-pilot-unit-1.json";
+import unitL1U2Json from "@/curriculum/english-unit-l1-u2.json";
+import unitL1U3Json from "@/curriculum/english-unit-l1-u3.json";
+import unitL1U4Json from "@/curriculum/english-unit-l1-u4.json";
+import unitL1U5Json from "@/curriculum/english-unit-l1-u5.json";
+import unitL1U6Json from "@/curriculum/english-unit-l1-u6.json";
+import unitL1U7Json from "@/curriculum/english-unit-l1-u7.json";
+import unitL1U8Json from "@/curriculum/english-unit-l1-u8.json";
+import unitMapJson from "@/curriculum/english-unit-map.json";
 import type {
   AcquisitionLevel,
   AcquisitionLevelId,
   CatalogValidationResult,
+  CurriculumUnitMap,
+  CurriculumUnitMapEntry,
   EnglishCardType,
   EnglishLibraryId,
   EnglishUnit,
@@ -20,7 +30,32 @@ export const MASTER_TAXONOMY =
 
 export const PILOT_UNIT_1 = pilotUnit1Json as unknown as EnglishUnit;
 
-export const ENGLISH_UNITS: EnglishUnit[] = [PILOT_UNIT_1];
+export const UNIT_L1_U2 = unitL1U2Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U3 = unitL1U3Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U4 = unitL1U4Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U5 = unitL1U5Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U6 = unitL1U6Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U7 = unitL1U7Json as unknown as EnglishUnit;
+
+export const UNIT_L1_U8 = unitL1U8Json as unknown as EnglishUnit;
+
+export const CURRICULUM_UNIT_MAP = unitMapJson as unknown as CurriculumUnitMap;
+
+export const ENGLISH_UNITS: EnglishUnit[] = [
+  PILOT_UNIT_1,
+  UNIT_L1_U2,
+  UNIT_L1_U3,
+  UNIT_L1_U4,
+  UNIT_L1_U5,
+  UNIT_L1_U6,
+  UNIT_L1_U7,
+  UNIT_L1_U8,
+];
 
 export const LIBRARY_IDS: readonly EnglishLibraryId[] = [
   "vocabulary",
@@ -93,6 +128,15 @@ export function getTaxonomyItem(id: string): TaxonomyItem | undefined {
 /** Returns all Units belonging to a given Acquisition Level. */
 export function getUnitsByLevel(levelId: AcquisitionLevelId): EnglishUnit[] {
   return ENGLISH_UNITS.filter((unit) => unit.level === levelId);
+}
+
+/** Returns all Curriculum Unit Map entries for an Acquisition Level, sorted by order. */
+export function getUnitMapEntriesByLevel(
+  levelId: AcquisitionLevelId
+): CurriculumUnitMapEntry[] {
+  return CURRICULUM_UNIT_MAP.units
+    .filter((entry) => entry.level === levelId)
+    .sort((a, b) => a.order - b.order);
 }
 
 /** Looks up an English Unit by ID. */
@@ -269,7 +313,47 @@ function validateTaxonomy(
     }
   }
 
+  detectPrerequisiteCycles(taxonomy.items, errors);
+
   return { itemIds, levelIds, cardTypes };
+}
+
+function detectPrerequisiteCycles(
+  items: TaxonomyItem[],
+  errors: string[]
+): void {
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const state = new Map<string, "visiting" | "visited">();
+
+  const visit = (id: string, stack: string[]): void => {
+    const current = state.get(id);
+    if (current === "visited") return;
+    if (current === "visiting") {
+      const cycleStart = stack.indexOf(id);
+      const cycle = [...stack.slice(cycleStart), id].join(" -> ");
+      errors.push(`Taxonomy prerequisite cycle detected: ${cycle}`);
+      return;
+    }
+
+    const item = itemById.get(id);
+    if (!item) return;
+
+    state.set(id, "visiting");
+    stack.push(id);
+    for (const prereqId of item.prerequisites) {
+      if (itemById.has(prereqId)) {
+        visit(prereqId, stack);
+      }
+    }
+    stack.pop();
+    state.set(id, "visited");
+  };
+
+  for (const item of items) {
+    if (!state.has(item.id)) {
+      visit(item.id, []);
+    }
+  }
 }
 
 function validateUnits(
@@ -485,16 +569,142 @@ function validateUnits(
   }
 }
 
+function validateUnitMap(
+  unitMap: CurriculumUnitMap,
+  taxonomy: MasterCurriculumTaxonomy,
+  units: EnglishUnit[],
+  itemIds: Set<string>,
+  levelIds: Set<string>,
+  errors: string[]
+): void {
+  const itemById = new Map(taxonomy.items.map((item) => [item.id, item]));
+  const levelRank = new Map(
+    taxonomy.acquisition_levels.map((level, idx) => [level.id, idx])
+  );
+  const unitById = new Map(units.map((u) => [u.unit_id, u]));
+  const seenUnitIds = new Set<string>();
+  const coveredCategories = new Set<string>();
+
+  for (const entry of unitMap.units) {
+    const owner = `UnitMap "${entry.unit_id}"`;
+    if (seenUnitIds.has(entry.unit_id)) {
+      errors.push(`${owner}: duplicate unit_id`);
+    }
+    seenUnitIds.add(entry.unit_id);
+
+    if (!levelIds.has(entry.level)) {
+      errors.push(`${owner}: unknown level "${entry.level}"`);
+    }
+    requireEnglishText(entry.title ?? "", owner, "title", errors);
+    requireArabicText(entry.title_ar ?? "", owner, "title_ar", errors);
+    requireArabicText(entry.theme_ar ?? "", owner, "theme_ar", errors);
+
+    if (entry.status !== "authored" && entry.status !== "planned") {
+      errors.push(`${owner}: invalid status "${String(entry.status)}"`);
+    }
+    if (entry.status === "authored") {
+      const authoredUnit = unitById.get(entry.unit_id);
+      if (!authoredUnit) {
+        errors.push(`${owner}: marked authored but missing from ENGLISH_UNITS`);
+      } else {
+        const mapRefs = new Set(entry.taxonomy_refs);
+        for (const card of authoredUnit.cards) {
+          for (const ref of card.taxonomy_refs) {
+            if (!mapRefs.has(ref)) {
+              errors.push(
+                `${owner}: missing card taxonomy_ref "${ref}" from "${card.card_id}"`
+              );
+            }
+          }
+        }
+      }
+    }
+
+    collectDanglingRefs(
+      entry.taxonomy_refs,
+      itemIds,
+      owner,
+      "taxonomy_refs",
+      errors
+    );
+
+    const libs = new Set<EnglishLibraryId>();
+    const entryLevelRank = levelRank.get(entry.level);
+    for (const ref of entry.taxonomy_refs) {
+      const item = itemById.get(ref);
+      if (!item) continue;
+      libs.add(item.library);
+      coveredCategories.add(item.category);
+
+      const itemLevelRank = levelRank.get(item.level);
+      if (
+        entryLevelRank !== undefined &&
+        itemLevelRank !== undefined &&
+        itemLevelRank > entryLevelRank
+      ) {
+        errors.push(
+          `${owner}: item "${item.id}" (${item.level}) exceeds unit level "${entry.level}"`
+        );
+      }
+    }
+    for (const lib of LIBRARY_IDS) {
+      if (!libs.has(lib)) {
+        errors.push(`${owner}: must reference at least one "${lib}" item`);
+      }
+    }
+  }
+
+  const orderedEntries = [...unitMap.units].sort((a, b) => {
+    const rankA = levelRank.get(a.level) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = levelRank.get(b.level) ?? Number.MAX_SAFE_INTEGER;
+    if (rankA !== rankB) return rankA - rankB;
+    return a.order - b.order;
+  });
+
+  const firstIntroducedUnitIdx = new Map<string, number>();
+  orderedEntries.forEach((entry, idx) => {
+    for (const ref of entry.taxonomy_refs) {
+      if (!firstIntroducedUnitIdx.has(ref)) {
+        firstIntroducedUnitIdx.set(ref, idx);
+      }
+    }
+  });
+
+  orderedEntries.forEach((entry, idx) => {
+    const owner = `UnitMap "${entry.unit_id}"`;
+    for (const ref of entry.taxonomy_refs) {
+      const item = itemById.get(ref);
+      if (!item) continue;
+      for (const prereqId of item.prerequisites) {
+        const prereqIdx = firstIntroducedUnitIdx.get(prereqId);
+        if (prereqIdx === undefined || prereqIdx > idx) {
+          errors.push(
+            `${owner}: item "${item.id}" requires prerequisite "${prereqId}" before it is introduced`
+          );
+        }
+      }
+    }
+  });
+
+  for (const cat of getAllCategories(taxonomy)) {
+    if (!coveredCategories.has(cat.id)) {
+      errors.push(`UnitMap: category "${cat.id}" is not covered by any unit`);
+    }
+  }
+}
+
 /**
- * Validates the Master Curriculum Taxonomy and Unit card decks against
+ * Validates the Master Curriculum Taxonomy, Curriculum Unit Map, and Unit card decks against
  * structural, referential, text-free front, and English-only back invariants.
  */
 export function validateEnglishCatalog(
   taxonomy: MasterCurriculumTaxonomy = MASTER_TAXONOMY,
-  units: EnglishUnit[] = ENGLISH_UNITS
+  units: EnglishUnit[] = ENGLISH_UNITS,
+  unitMap: CurriculumUnitMap = CURRICULUM_UNIT_MAP
 ): CatalogValidationResult {
   const errors: string[] = [];
   const { itemIds, levelIds, cardTypes } = validateTaxonomy(taxonomy, errors);
   validateUnits(units, itemIds, levelIds, cardTypes, errors);
+  validateUnitMap(unitMap, taxonomy, units, itemIds, levelIds, errors);
   return { valid: errors.length === 0, errors };
 }

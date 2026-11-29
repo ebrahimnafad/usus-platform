@@ -1,0 +1,670 @@
+{
+  "unit_id": "L1-U8",
+  "level": "L1",
+  "title": "More Animals, Shapes & Opposites",
+  "title_ar": "حيوانات وأشكال وأضداد",
+  "description_ar": "وحدة ختام المستوى الأول: حيوانات المزرعة والطبيعة، الأشكال والألوان الجديدة، والأضداد الحركية في جمل وصف ومحادثة.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Farm & Meadow Animals",
+      "title_ar": "حيوانات المزرعة والطبيعة",
+      "new_card_ids": ["L1-U8-01", "L1-U8-02", "L1-U8-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم الحيوانات الأربعة (cow, sheep, frog, bunny) مع أصواتها، ثم التعرّف على النجمة والمثلث (star / triangle)."
+    },
+    {
+      "session": 2,
+      "title": "Hop Up, Down & Look!",
+      "title_ar": "القفز للأعلى والأسفل والوصف",
+      "new_card_ids": ["L1-U8-04", "L1-U8-05"],
+      "review_card_ids": ["L1-U8-01", "L1-U8-02"],
+      "focus_ar": "ممارسة الحركة العمودية والقفز (up / down / hop) مع جملة الوصف الحماسية Look! A [adj] [noun]!."
+    },
+    {
+      "session": 3,
+      "title": "New Colors & Opposites",
+      "title_ar": "ألوان جديدة والأضداد",
+      "new_card_ids": ["L1-U8-06", "L1-U8-07", "L1-U8-08"],
+      "review_card_ids": ["L1-U8-03", "L1-U8-04"],
+      "focus_ar": "إضافة الوردي والبنفسجي والبني (pink, purple, brown) مع الأضداد الحركية والصوتية (fast / slow, loud / quiet)."
+    },
+    {
+      "session": 4,
+      "title": "Guess, Count & Animal Parade",
+      "title_ar": "التخمين والعدّ وموكب الحيوانات",
+      "new_card_ids": ["L1-U8-09", "L1-U8-10"],
+      "review_card_ids": ["L1-U8-05", "L1-U8-06"],
+      "focus_ar": "الجمع بين السؤال (What is it?) والعدّ (I see...)، ثم تمثيل موكب الحيوانات بحركاتها وأصواتها."
+    },
+    {
+      "session": 5,
+      "title": "Foundation Celebration",
+      "title_ar": "احتفالية ختام المستوى الأول",
+      "new_card_ids": ["L1-U8-11", "L1-U8-12"],
+      "review_card_ids": ["L1-U8-07", "L1-U8-08", "L1-U8-09", "L1-U8-10"],
+      "focus_ar": "لعبة التخمين الختامية وحوار شامل يجمع الحيوانات والألوان والأشكال والأرقام والأضداد في محادثة طبيعية."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "🐮",
+      "label_ar": "٤ دمى أو مجسمات حيوانات (بقرة، خروف، ضفدع، أرنب)",
+      "label_en": "4 animal toys (cow, sheep, frog, bunny)"
+    },
+    {
+      "icon": "⭐",
+      "label_ar": "بطاقات أو مجسمات نجمة ومثلث بألوان وردي وبنفسجي وبني",
+      "label_en": "Star & triangle cutouts in pink, purple, and brown"
+    },
+    {
+      "icon": "📦",
+      "label_ar": "صندوق أو كيس قماشي للعبة التخمين (What is it?)",
+      "label_en": "Mystery box or cloth bag for guessing game"
+    },
+    {
+      "icon": "🧣",
+      "label_ar": "وشاح خفيف للتمثيل الحركي (سريع/بطيء، أعلى/أسفل)",
+      "label_en": "Light scarf for fast/slow and up/down movement games"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U8-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.anim.cow_sheep_frog_bunny", "str.q.what_is_it"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-01",
+        "illustration_brief": "Clean flat-vector illustration of a friendly black-and-white spotted cow and a fluffy cream-white sheep standing side by side on a soft pastel green meadow patch. Warm cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cute friendly white cow with soft black spots and a fluffy cream-white sheep standing happily side by side on a small pastel green meadow patch against a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cow", "sheep"],
+        "main_dialogue": "Moo! It is a cow! Baa! It is a sheep!",
+        "play_steps": [
+          {
+            "label": "Sound & point",
+            "prompt": "Point to the cow and say: \"Moo! Cow!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Fluffy sheep",
+            "prompt": "Point to the sheep and say: \"Baa! Sheep!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Guess",
+            "prompt": "Make the animal sound and ask: \"What is it?\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Make sound", "Cow! Sheep!", "It is a cow."]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kaʊ/ · /ʃiːp/",
+        "audio_ref": "audio/L1-U8-01.mp3",
+        "prop_tag_ar": "دمية بقرة ودمية خروف",
+        "tpr_and_props": "قلّدا صوت البقرة 'Moo!' والخروف 'Baa!' ثم اخفي واحدة خلف ظهركِ واسألي 'What is it?'.",
+        "teaching_notes": "نطق 'cow' يبدأ بكاف مزدوجة الصوت /aʊ/، و'sheep' بياء ممدودة /iː/ مع الشين في البداية.",
+        "common_mistakes": "تجنبي تقصير صوت /iː/ في 'sheep' حتى لا تشبه 'ship'."
+      }
+    },
+    {
+      "card_id": "L1-U8-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": [
+        "voc.anim.cow_sheep_frog_bunny",
+        "voc.verb.up_down_hop"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-02",
+        "illustration_brief": "Clean flat-vector illustration of a cheerful bright-green frog sitting on a lily pad and a cute brown-and-cream bunny with floppy ears side by side on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful bright-green frog smiling on a round green lily pad beside a cute soft-brown bunny with long floppy ears on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["frog", "bunny"],
+        "main_dialogue": "Ribbit! A green frog! Hop, hop! A brown bunny!",
+        "play_steps": [
+          {
+            "label": "Frog hop",
+            "prompt": "Squat low and leap: \"Ribbit! Frog!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Bunny ears",
+            "prompt": "Put two hands on your head like ears: \"Bunny!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Green frog! Brown bunny!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hop like frog", "Frog! Bunny!", "It is a bunny."]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/frɑːɡ/ · /ˈbʌn.i/",
+        "audio_ref": "audio/L1-U8-02.mp3",
+        "prop_tag_ar": "دمية ضفدع وأرنب",
+        "tpr_and_props": "اقفزا قفزة الضفدع عند 'Frog!' وضعَا اليدين فوق الرأس كأذني الأرنب عند 'Bunny!'.",
+        "teaching_notes": "نطق 'frog' يبدأ بـ /fr/ متصلة دون همزة، و'bunny' بفتحة خفيفة /ʌ/.",
+        "common_mistakes": "تجنبي كسر الفاء في 'frog'؛ ابدئي بصوت الفاء والراء مباشرة."
+      }
+    },
+    {
+      "card_id": "L1-U8-03",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.shape.star_triangle", "str.sent.i_see"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-03",
+        "illustration_brief": "Clean flat-vector illustration of a bright golden-yellow five-pointed star with soft rounded tips and a cheerful coral-orange triangle side by side on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful golden-yellow five-pointed star with softly rounded corners next to a bright coral-orange equilateral triangle with softly rounded corners, side by side on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["star", "triangle"],
+        "main_dialogue": "Look! A yellow star! And a triangle! I see a star!",
+        "play_steps": [
+          {
+            "label": "Trace it",
+            "prompt": "Draw a triangle in the air with your finger!",
+            "icon": "move"
+          },
+          {
+            "label": "Twinkle",
+            "prompt": "Open and close your fingers like a twinkling star!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Star! Triangle! I see a star!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Trace shape", "Star! Triangle!", "I see a yellow star."]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/stɑːr/ · /ˈtraɪ.æŋ.ɡəl/",
+        "audio_ref": "audio/L1-U8-03.mp3",
+        "prop_tag_ar": "مجسمات أو قصاصات نجمة ومثلث",
+        "tpr_and_props": "ارسمَا المثلث في الهواء ثم حركا الأصابع كتلألؤ النجمة مع ترديد 'Star!' و'Triangle!'.",
+        "teaching_notes": "نكمل بهذه البطاقة أشكال المستوى الأول بعد الدائرة والمربع من الوحدة ٤.",
+        "common_mistakes": "تجنبي إضافة همزة قبل 'st' في 'star' أو استعجال المقاطع الثلاثة في 'triangle'."
+      }
+    },
+    {
+      "card_id": "L1-U8-04",
+      "card_type": "action_concept",
+      "taxonomy_refs": [
+        "voc.verb.up_down_hop",
+        "voc.anim.cow_sheep_frog_bunny"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-04",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) happily hopping high in mid-air with arms raised up alongside a cute hopping bunny. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, mid-hop in the air with arms raised cheerfully upward alongside a cute hopping brown bunny on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["up", "down", "hop"],
+        "main_dialogue": "Hands up! Hands down! Hop, hop, hop like a bunny!",
+        "play_steps": [
+          {
+            "label": "Up & Down",
+            "prompt": "Reach high: \"Up!\" Crouch low: \"Down!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Hop",
+            "prompt": "Hop 3 times like a frog or bunny: \"Hop, hop, hop!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Call out",
+            "prompt": "Follow fast: \"Up! Down! Hop!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Reach up/down", "Up! Down! Hop!", "Hop up and down!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ʌp/ · /daʊn/ · /hɑːp/",
+        "audio_ref": "audio/L1-U8-04.mp3",
+        "prop_tag_ar": "وشاح خفيف أو بدون أدوات",
+        "tpr_and_props": "ارفعَا الأيدي عالياً عند 'Up!' وانخفضا للأسفل عند 'Down!' واقفزا معاً ٣ قفزات عند 'Hop!'.",
+        "teaching_notes": "نطق 'hop' بفتحة قصيرة مفتوحة /hɑːp/ تختلف عن 'hope' (/hoʊp/).",
+        "common_mistakes": "تجنبي الخلط بين 'up' (/ʌp/) و'down' (/daʊn/) عند تسريع اللعبة."
+      }
+    },
+    {
+      "card_id": "L1-U8-05",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.sent.look_at_the_adj",
+        "voc.adj.fast_slow_loud_quiet",
+        "voc.anim.cow_sheep_frog_bunny"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-05",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) pointing excitedly toward a speedy brown bunny zooming across a grassy patch. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, pointing excitedly toward a playful brown bunny dashing fast across a small pastel green meadow patch with soft motion swirls on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["look", "big", "fast", "bunny"],
+        "main_dialogue": "Look! A fast bunny! Look! A big cow!",
+        "pattern_chips": [
+          { "role": "Animal", "pattern": "Look! A [fast] [bunny]!" },
+          { "role": "Size", "pattern": "Look! A [big] [cow]!" },
+          { "role": "Shape", "pattern": "Look! A [yellow] [star]!" }
+        ],
+        "play_steps": [
+          {
+            "label": "Spot it",
+            "prompt": "Point to a toy animal and say: \"Look!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Add a word",
+            "prompt": "Add one describing word: \"A big cow!\" or \"A fast bunny!\"",
+            "icon": "say"
+          },
+          {
+            "label": "Swap",
+            "prompt": "Try with shapes: \"Look! A yellow star!\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point & gasp", "Look! Bunny!", "Look! A fast bunny!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/lʊk ə fæst ˈbʌn.i/",
+        "audio_ref": "audio/L1-U8-05.mp3",
+        "prop_tag_ar": "مجسمات حيوانات وأشكال ملوّنة",
+        "tpr_and_props": "خبّئي دمية تحت وشاح ثم اكشفيها فجأة بحماس: 'Look! A big cow!' وشجعي الطفل على تقليد التركيب.",
+        "teaching_notes": "هذا النمط هو تتويج المستوى الأول في الوصف: جمع الصفة والاسم في عبارة واحدة طبيعية.",
+        "common_mistakes": "تجنبي تصحيح ترتيب الصفة بالشرح؛ كرري العبارة الصحيحة بابتسامة وحماس."
+      }
+    },
+    {
+      "card_id": "L1-U8-06",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.color.pink_purple_brown", "str.q.what_color"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-06",
+        "illustration_brief": "Clean flat-vector illustration of three cheerful floating balloons side by side in pastel pink, vibrant purple, and warm chocolate brown on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Three cheerful floating balloons side by side in bright rose pink, playful grape purple, and warm chocolate brown with soft curly ribbons on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["pink", "purple", "brown"],
+        "main_dialogue": "What color is it? Pink! Purple! Brown!",
+        "play_steps": [
+          {
+            "label": "Point & name",
+            "prompt": "Point to pink! Point to purple! Point to brown!",
+            "icon": "point"
+          },
+          {
+            "label": "Color hunt",
+            "prompt": "Find something pink, purple, or brown in the room!",
+            "icon": "move"
+          },
+          {
+            "label": "Ask & answer",
+            "prompt": "Ask: \"What color is it?\" — \"It is purple!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Touch color", "Pink! Purple!", "It is brown."]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/pɪŋk/ · /ˈpɜːr.pəl/ · /braʊn/",
+        "audio_ref": "audio/L1-U8-06.mp3",
+        "prop_tag_ar": "قصاصات أو مكعبات وردية وبنفسجية وبنية",
+        "tpr_and_props": "أضيفي الألوان الثلاثة الجديدة إلى سلة الألوان واطلبي من الطفل لمس كل لون عند سماعه.",
+        "teaching_notes": "نطق 'purple' يبدأ بباء مهموسة /p/ مع صوت /ɜːr/ في الوسط.",
+        "common_mistakes": "تجنبي نطق 'pink' بالباء المجهورة (b)؛ الباء الأولى مهموسة مع نفخة هواء خفيفة."
+      }
+    },
+    {
+      "card_id": "L1-U8-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": [
+        "voc.adj.fast_slow_loud_quiet",
+        "voc.anim.cow_sheep_frog_bunny"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-07",
+        "illustration_brief": "Split-action flat-vector illustration: on the left, Zayd jogging quickly with cheerful energy (fast); on the right, Lina tiptoeing gently in slow motion like a sleepy turtle (slow). Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two playful side-by-side moments on a soft warm cream background (#FFFDF6): on the left, a 4-year-old boy with olive skin and curly dark-brown hair in an amber-yellow t-shirt jogging quickly with a big grin; on the right, a 4-year-old girl with olive skin and two dark-brown hair puffs in a sky-blue tunic dress tiptoeing slowly and carefully in slow motion. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["fast", "slow"],
+        "main_dialogue": "Run, run, run — fast! Walk, walk — slooow!",
+        "play_steps": [
+          {
+            "label": "Fast!",
+            "prompt": "Clap or march quickly: \"Fast, fast, fast!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Slow!",
+            "prompt": "Move in super slow motion: \"Slooow...\"",
+            "icon": "move"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Listen and switch speed: \"Fast!\" ... \"Slow!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Move fast/slow", "Fast! Slow!", "Hop fast! Walk slow!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/fæst/ · /sloʊ/",
+        "audio_ref": "audio/L1-U8-07.mp3",
+        "prop_tag_ar": "وشاح أو دمية أرنب وسلحفاة",
+        "tpr_and_props": "صفّقي بسرعة مع 'Fast, fast, fast!' ثم أبطئي حركتكِ وصوتكِ جداً مع 'Slooow...'.",
+        "teaching_notes": "الأداء الصوتي المعبّر (إبطاء كلمة slow عند نطقها) يرسخ المعنى فوراً في ذهن الطفل.",
+        "common_mistakes": "تجنبي إضافة همزة قبل 'sl' في 'slow'؛ ابدئي بالسين ثم اللام مباشرة."
+      }
+    },
+    {
+      "card_id": "L1-U8-08",
+      "card_type": "action_concept",
+      "taxonomy_refs": [
+        "voc.adj.fast_slow_loud_quiet",
+        "com.ask.naming_objects"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-08",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) holding one finger gently to her lips in a playful quiet 'shhh' pose beside a smiling plush sheep. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, smiling playfully while holding one index finger gently to her lips for a quiet whisper beside a cozy plush sheep on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["loud", "quiet"],
+        "main_dialogue": "MOO! Loud! Shhh... moo... quiet!",
+        "play_steps": [
+          {
+            "label": "Loud!",
+            "prompt": "Cup your hands and say in a big voice: \"LOUD! MOO!\"",
+            "icon": "say"
+          },
+          {
+            "label": "Quiet!",
+            "prompt": "Put a finger to your lips and whisper: \"Quiet... moo...\"",
+            "icon": "say"
+          },
+          {
+            "label": "Game",
+            "prompt": "Say animal sounds loud, then super quiet!",
+            "icon": "move"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Whisper vs big voice", "Loud! Quiet!", "Be quiet, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/laʊd/ · /ˈkwaɪ.ət/",
+        "audio_ref": "audio/L1-U8-08.mp3",
+        "prop_tag_ar": "طبلة أو دمية حيوان",
+        "tpr_and_props": "اضربي الطبلة بقوة لطيفة 'Loud!' ثم اهمسي ولمسيها برفق 'Quiet...'.",
+        "teaching_notes": "نطق 'quiet' يبدأ بـ /kw/ (مثل quick) وليس /k/ مفردة.",
+        "common_mistakes": "تجنبي نطق 'loud' كأنها 'load'؛ الصوت في الوسط مزدوج ومفتوح /aʊ/."
+      }
+    },
+    {
+      "card_id": "L1-U8-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.q.what_is_it",
+        "str.sent.i_see",
+        "voc.num.one_to_five",
+        "str.q.what_color"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-09",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) holding up three fingers cheerfully while looking at three bright pink stars floating above. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, holding up three fingers happily while looking up at three bright rose-pink five-pointed stars on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["what is it", "i see", "three", "pink", "star"],
+        "main_dialogue": "What is it? A star! What color is it? Pink! I see three pink stars!",
+        "pattern_chips": [
+          { "role": "Ask", "pattern": "What is it? / What color is it?" },
+          { "role": "Count", "pattern": "I see [three] [stars]!" },
+          { "role": "Describe", "pattern": "I see [two] [brown bunnies]!" }
+        ],
+        "play_steps": [
+          {
+            "label": "Ask",
+            "prompt": "Point to the stars: \"What is it? What color is it?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Count",
+            "prompt": "Count together on fingers: \"One, two, three!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Full line",
+            "prompt": "Say together: \"I see three pink stars!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Count 1-2-3",
+            "Three pink stars!",
+            "I see three pink stars!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/aɪ siː θriː pɪŋk stɑːrz/",
+        "audio_ref": "audio/L1-U8-09.mp3",
+        "prop_tag_ar": "٣ إلى ٥ نجوم أو حيوانات للعد",
+        "tpr_and_props": "ضعي ٣ نجوم وردية على الطاولة، واسألي 'What is it?' ثم 'What color is it?' ثم عدّاها معاً.",
+        "teaching_notes": "إعادة تدوير الأرقام ١ إلى ٥ مع الأشكال والألوان الجديدة تعمّق الجملة الكاملة 'I see...'.",
+        "common_mistakes": "لا تقلقي إذا نسي الطفل حرف s للجمع في 'stars'؛ ركّزي على وضوح العدد واللون والاسم."
+      }
+    },
+    {
+      "card_id": "L1-U8-10",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.animal_parade",
+        "voc.anim.cow_sheep_frog_bunny",
+        "voc.verb.up_down_hop"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-10",
+        "illustration_brief": "Flat-vector illustration of Zayd and Lina marching playfully behind a cute toy parade of a spotted cow, fluffy sheep, green frog, and brown bunny in a row on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) and 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) marching happily in a playful animal parade alongside a friendly cow, fluffy sheep, green frog, and brown bunny on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cow", "sheep", "frog", "bunny", "hop", "walk"],
+        "main_dialogue": "Look! Animal parade! Walk like a cow! Hop like a frog!",
+        "play_steps": [
+          {
+            "label": "Line up",
+            "prompt": "Line up 4 toy animals on the rug!",
+            "icon": "move"
+          },
+          {
+            "label": "March & hop",
+            "prompt": "Call out: \"Hop like a bunny! Walk like a sheep!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Narrate",
+            "prompt": "Child points and says: \"I see a cow! I see a frog!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["March & hop", "Hop, frog!", "Look! A hopping frog!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈæn.ɪ.məl pəˈreɪd/",
+        "audio_ref": "audio/L1-U8-10.mp3",
+        "prop_tag_ar": "دمى الحيوانات الأربعة مصفوفة في موكب",
+        "tpr_and_props": "رتّبا الحيوانات في صف طويل، وامشيا حول الغرفة وأنتما تقلدان مشي وقفز كل حيوان بالترتيب.",
+        "teaching_notes": "موكب الحيوانات يربط الأسماء والأفعال والأصوات في لعبة حركية جماعية محببة.",
+        "common_mistakes": "تجنبي البقاء جالسين؛ الحركة الجسدية هي سر تفاعل الطفل في هذا الموقف."
+      }
+    },
+    {
+      "card_id": "L1-U8-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.ask.naming_objects",
+        "str.q.what_is_it",
+        "voc.shape.star_triangle",
+        "voc.color.pink_purple_brown"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-11",
+        "illustration_brief": "Flat-vector illustration of Lina peeking playfully from behind a cute colorful mystery box while holding up a purple star for Zayd to guess. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) peeking playfully beside a cozy pastel-yellow mystery box while revealing a bright purple star to a curious smiling 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": [
+          "what is it",
+          "yes, it is",
+          "purple",
+          "star",
+          "triangle"
+        ],
+        "main_dialogue": "What is it? A star? Yes, it is! A purple star!",
+        "play_steps": [
+          {
+            "label": "Hide it",
+            "prompt": "Put a shape or toy inside the mystery box!",
+            "icon": "move"
+          },
+          {
+            "label": "Feel & guess",
+            "prompt": "Child touches without looking: \"What is it? A triangle?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Reveal",
+            "prompt": "Pull it out: \"Yes, it is! A purple star!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Pull out toy", "Star! Yes!", "Yes, it is! A purple star!"]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/jes ɪt ɪz/ · /ˈpɜːr.pəl stɑːr/",
+        "audio_ref": "audio/L1-U8-11.mp3",
+        "prop_tag_ar": "صندوق أو كيس تخمين مع أشكال وحيوانات",
+        "tpr_and_props": "ضعي شكلاً أو حيواناً داخل الصندوق، ودعي الطفل يتحسسه بيده ويخمن قبل أن يخرجه.",
+        "teaching_notes": "إجابة 'Yes, it is!' القصيرة هي أساس الرد الطبيعي على الأسئلة في الإنجليزية.",
+        "common_mistakes": "تجنبي الاكتفاء بـ 'Yes' دائماً؛ عوّدي الطفل سماع 'Yes, it is!' كاملة."
+      }
+    },
+    {
+      "card_id": "L1-U8-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.foundation_review",
+        "str.sent.look_at_the_adj",
+        "str.q.what_color",
+        "str.sent.i_see"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U8-12",
+        "illustration_brief": "Celebratory flat-vector illustration of Zayd and Lina cheering happily together in a sunny meadow surrounded by a friendly cow, sheep, frog, bunny, and floating pink, purple, and yellow stars. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) and a smiling 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) cheering together with raised arms in a bright sunny meadow, surrounded by a cute cow, fluffy sheep, green frog, brown bunny, and colorful floating stars (pink, purple, yellow) on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": [
+          "look",
+          "what is it",
+          "what color",
+          "i see",
+          "fast",
+          "big"
+        ],
+        "main_dialogue": "Look! A big cow! What is it? A fast bunny! What color is the star? Purple! I see four friends!",
+        "play_steps": [
+          {
+            "label": "Spot & cheer",
+            "prompt": "Spread all unit props on the rug: \"Look!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Mini Q&A",
+            "prompt": "Take turns asking: \"What is it?\" and \"What color is it?\"",
+            "icon": "say"
+          },
+          {
+            "label": "Celebrate!",
+            "prompt": "High-five and cheer: \"Yay! Great job!\"",
+            "icon": "move"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Point & name",
+            "Look! Fast bunny!",
+            "I see a fast brown bunny!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U8#L1-U8-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ɡreɪt dʒɑːb/ · /aɪ siː fɔːr frendz/",
+        "audio_ref": "audio/L1-U8-12.mp3",
+        "prop_tag_ar": "جميع دمى وأشكال الوحدة للاحتفال الختامي",
+        "tpr_and_props": "احتفلا بإتمام المستوى الأول (٨ وحدات كاملة!) عبر جولة حرة يصف فيها الطفل كل ما يراه بجمل بسيطة ومرحة.",
+        "teaching_notes": "بإتمام هذه البطاقة يكون الطفل قد امتلك أساساً سمعياً وشفهياً متيناً في الألوان، الأرقام، الحيوانات، الملابس، الطعام، الألعاب، والأفعال اليومية.",
+        "common_mistakes": "لا تختبري الطفل كاختبار مدرسي؛ اجعليها لحظة فخر وبهجة باللعب والكلام الحر."
+      }
+    }
+  ]
+}

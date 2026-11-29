@@ -151,3 +151,21 @@ export interface CatalogValidationResult {
   valid: boolean;
   errors: string[];
 }
+
+export type CurriculumUnitStatus = "authored" | "planned";
+
+export interface CurriculumUnitMapEntry {
+  unit_id: string;
+  level: AcquisitionLevelId;
+  order: number;
+  title: string;
+  title_ar: string;
+  theme_ar: string;
+  status: CurriculumUnitStatus;
+  taxonomy_refs: string[];
+}
+
+export interface CurriculumUnitMap {
+  schema_version: string;
+  units: CurriculumUnitMapEntry[];
+}

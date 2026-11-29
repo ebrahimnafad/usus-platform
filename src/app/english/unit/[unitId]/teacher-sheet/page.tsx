@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRightIcon } from "@/components/studio/icons";
 import { ENGLISH_UNITS, getEnglishUnit } from "@/curriculum/english-catalog";
+import { LEVEL_THEME } from "@/components/english/EnglishHubCards";
 import { EnglishTopbar } from "@/components/english/EnglishTopbar";
 import { PrintableEnglishTeacherSheet } from "@/components/english/PrintableEnglishTeacherSheet";
 import { EnglishTeacherSheetToolbar } from "@/components/english/EnglishTeacherSheetToolbar";
@@ -48,6 +49,7 @@ export default async function EnglishTeacherSheetPage({
   if (!unit) {
     notFound();
   }
+  const levelOrderLabelAr = LEVEL_THEME[unit.level].orderLabelAr;
 
   return (
     <div className="home-sky-bg min-h-screen pb-14 text-slate-900 print:min-h-0 print:bg-white print:pb-0">
@@ -56,6 +58,10 @@ export default async function EnglishTeacherSheetPage({
         segments={[
           { label: "الرئيسية", href: "/" },
           { label: "المحادثة الإنجليزية", href: "/english" },
+          {
+            label: `${levelOrderLabelAr} (${unit.level})`,
+            href: `/english/level/${unit.level}`,
+          },
           {
             label: `${unit.title_ar} (${unit.unit_id})`,
             href: `/english/unit/${unit.unit_id}`,

@@ -1,0 +1,643 @@
+{
+  "unit_id": "L1-U6",
+  "level": "L1",
+  "title": "Clothes & Getting Dressed",
+  "title_ar": "الملابس والاستعداد",
+  "description_ar": "قطع الملابس اليومية وأفعال الارتداء والخلع مع وصف الألوان والحجم والنظافة والملكية.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Everyday Clothes",
+      "title_ar": "الملابس اليومية",
+      "new_card_ids": ["L1-U6-01", "L1-U6-02", "L1-U6-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم قطع الملابس الأساسية (shirt, pants, shoes, socks, hat, coat, dress) مع لمس كل قطعة في خزانة الطفل أو سلة الملابس."
+    },
+    {
+      "session": 2,
+      "title": "Put On & Take Off",
+      "title_ar": "ارتداء الملابس وخلعها",
+      "new_card_ids": ["L1-U6-04", "L1-U6-05"],
+      "review_card_ids": ["L1-U6-01", "L1-U6-02"],
+      "focus_ar": "ممارسة فعلي put on و take off حركياً باستخدام قبعة وجوارب، ثم تطبيق نمط Put on your...!"
+    },
+    {
+      "session": 3,
+      "title": "Hot, Cold, Big & Clean",
+      "title_ar": "الطقس والحجم والنظافة",
+      "new_card_ids": ["L1-U6-06", "L1-U6-07", "L1-U6-08"],
+      "review_card_ids": ["L1-U6-03", "L1-U6-04"],
+      "focus_ar": "وصف الملابس والجو باستخدام صفات متضادة (hot / cold, big / small, clean / dirty) مع تمثيل حركي واضح."
+    },
+    {
+      "session": 4,
+      "title": "My Clothes & Colors",
+      "title_ar": "ملابسي وألوانها",
+      "new_card_ids": ["L1-U6-09", "L1-U6-10"],
+      "review_card_ids": ["L1-U6-05", "L1-U6-06"],
+      "focus_ar": "التعبير عن الملكية والألوان بجملة This is my... وسؤال What color is it?، ثم تمثيل روتين الاستعداد للخروج."
+    },
+    {
+      "session": 5,
+      "title": "Choosing Our Outfit",
+      "title_ar": "اختيار الملابس معاً",
+      "new_card_ids": ["L1-U6-11", "L1-U6-12"],
+      "review_card_ids": ["L1-U6-07", "L1-U6-08", "L1-U6-09", "L1-U6-10"],
+      "focus_ar": "موقف التجهّز حسب الطقس وحوار ختامي يختار فيه الطفل ملابسه ويصف لونها وحجمها ونظافتها."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "👕",
+      "label_ar": "قميص وبنطال وفستان أو معطف من ملابس الطفل",
+      "label_en": "Child's shirt, pants, dress, and coat"
+    },
+    {
+      "icon": "🧦",
+      "label_ar": "زوج جوارب وحذاء وقبعة شمسية سهلة اللبس",
+      "label_en": "Pair of socks, shoes, and an easy-to-wear hat"
+    },
+    {
+      "icon": "🧺",
+      "label_ar": "سلتان: سلة للملابس النظيفة وسلة للملابس المتسخة",
+      "label_en": "Two baskets: clean laundry basket and dirty laundry basket"
+    },
+    {
+      "icon": "🪞",
+      "label_ar": "مرآة منخفضة ليتفقد الطفل ملابسه بعد ارتدائها",
+      "label_en": "Low mirror for checking outfits"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U6-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.shirt_pants", "str.sent.this_is_my"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-01",
+        "illustration_brief": "Clean flat-vector illustration of a cheerful red short-sleeve shirt and cozy blue pants laid neatly side by side on a soft cream surface. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A bright red toddler t-shirt with a tiny yellow star pocket and neatly folded sky-blue pants side by side on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["shirt", "pants"],
+        "main_dialogue": "Look! Shirt! Pants! This is my shirt!",
+        "play_steps": [
+          {
+            "label": "Point & name",
+            "prompt": "Point to your shirt! Point to your pants!",
+            "icon": "point"
+          },
+          {
+            "label": "Hold & show",
+            "prompt": "Hold up a shirt and say: \"This is my shirt!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Shirt! Pants!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to shirt", "Shirt!", "This is my shirt."]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ʃɜːrt/ · /pænts/",
+        "audio_ref": "audio/L1-U6-01.mp3",
+        "prop_tag_ar": "قميص وبنطال الطفل",
+        "tpr_and_props": "ضعي قميصاً وبنطالاً أمام الطفل، واطلبي منه لمس كل قطعة وهو يردد اسمها ثم الإشارة إلى ملابسه.",
+        "teaching_notes": "كلمة 'pants' تُستخدم دائماً بصيغة الجمع في الإنجليزية الأمريكية للدلالة على البنطال الواحد.",
+        "common_mistakes": "تجنبي نطق 'shirt' كأنها 'short'؛ افتحي الفم قليلاً مع صوت /ɜːr/ الممدود."
+      }
+    },
+    {
+      "card_id": "L1-U6-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.shoes_socks_hat", "str.poss.my_your"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-02",
+        "illustration_brief": "Clean flat-vector illustration of a pair of bright yellow socks, red toddler sneakers, and a sky-blue sun hat arranged neatly on a warm cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A pair of sunny yellow striped socks, two cheerful red toddler sneakers, and a sky-blue sun hat arranged neatly on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["shoes", "socks", "hat"],
+        "main_dialogue": "My socks! My shoes! My hat!",
+        "play_steps": [
+          {
+            "label": "Tap & name",
+            "prompt": "Tap your shoes! Touch your socks! Pat your hat!",
+            "icon": "point"
+          },
+          {
+            "label": "Match pair",
+            "prompt": "Put the two socks together and the two shoes together!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"My shoes! My socks! My hat!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Touch shoes", "Shoes!", "My shoes!"]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ʃuːz/ · /sɑːks/ · /hæt/",
+        "audio_ref": "audio/L1-U6-02.mp3",
+        "prop_tag_ar": "جوارب وحذاء وقبعة",
+        "tpr_and_props": "ضعي الحذاء والجوارب والقبعة في صف، واجعلي الطفل يلمس قدميه لـ shoes/socks ورأسه لـ hat.",
+        "teaching_notes": "نطق 'shoes' و'socks' بصيغة الجمع الطبيعي /z/ و/s/ يرسّخ الأذن السليمة مبكراً دون شرح القواعد.",
+        "common_mistakes": "انتبهي لعدم إبدال /ʃ/ في 'shoes' بصوت /tʃ/ (مثل choose)."
+      }
+    },
+    {
+      "card_id": "L1-U6-03",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.coat_dress", "str.sent.this_is_my"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-03",
+        "illustration_brief": "Clean flat-vector illustration of a cozy coral-orange winter coat and a sky-blue toddler dress hanging side by side on rounded wooden pegs on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cozy coral-orange toddler coat with round wooden buttons and a sky-blue A-line dress hanging side by side on two rounded wooden wall pegs against a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["coat", "dress"],
+        "main_dialogue": "Look! A coat and a dress! This is my coat!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the coat! Point to the dress!",
+            "icon": "point"
+          },
+          {
+            "label": "Pretend",
+            "prompt": "Hug yourself for a warm coat! Twirl for a dress!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Coat! Dress!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to coat", "Coat!", "This is my coat."]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/koʊt/ · /dres/",
+        "audio_ref": "audio/L1-U6-03.mp3",
+        "prop_tag_ar": "معطف وفستان على علاّقة",
+        "tpr_and_props": "علّقي معطفاً وفستاناً على مقبض منخفض، واطلبي من الطفل اختيار أحدهما مع حركة درامية لطيفة.",
+        "teaching_notes": "صوت /oʊ/ في 'coat' مزدوج ومستدير الشفتين في الإنجليزية الأمريكية.",
+        "common_mistakes": "تجنبي كسر حرف 'd' أو إضافة همزة قبل 'dr' في 'dress'؛ انطقيها متصلة بسلاسة."
+      }
+    },
+    {
+      "card_id": "L1-U6-04",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.put_on_take_off", "voc.noun.shoes_socks_hat"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-04",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) sitting on a low wooden bench happily pulling on a bright blue sun hat and yellow socks. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, sitting on a low wooden bench while cheerfully putting a bright blue sun hat onto his head, with a pair of yellow socks beside him on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["put on", "take off"],
+        "main_dialogue": "Put on the hat! Now take off the hat!",
+        "play_steps": [
+          {
+            "label": "Put on",
+            "prompt": "Put the hat on your head and say: \"Put on!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Take off",
+            "prompt": "Take the hat off your head and say: \"Take off!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Freeze game",
+            "prompt": "Listen fast: \"Put on!\" ... \"Take off!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Put hat on", "Put on!", "Put on the hat!"]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/pʊt ɑːn/ · /teɪk ɔːf/",
+        "audio_ref": "audio/L1-U6-04.mp3",
+        "prop_tag_ar": "قبعة شمسية كبيرة سهلة اللبس",
+        "tpr_and_props": "لعبة سريعة بالقبعة: عند قول 'Put on!' يضعها الطفل فوراً، وعند 'Take off!' يرفعها ضاحكاً.",
+        "teaching_notes": "نربط الكلمتين كوحدة صوتية واحدة (put-on / take-off) دون فصل حرف الجر عن الفعل.",
+        "common_mistakes": "تجنبي خلط الطفل بين الاتجاهين؛ كرري الحركة الجسدية ببطء في البداية قبل تسريع اللعبة."
+      }
+    },
+    {
+      "card_id": "L1-U6-05",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.sent.put_on_my", "str.poss.my_your"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-05",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) putting on a sunny yellow hat while holding out a red hat toward the viewer. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, placing a sunny yellow hat on her own head with one hand and kindly holding out a bright red hat forward with the other hand on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["put on", "your", "my"],
+        "main_dialogue": "Put on your hat! Put on your shoes!",
+        "pattern_chips": [
+          { "role": "Item", "pattern": "Put on your [hat]!" },
+          { "role": "Swap", "pattern": "Put on your [shoes]!" },
+          { "role": "Warm", "pattern": "Put on your [coat]!" }
+        ],
+        "play_steps": [
+          {
+            "label": "Give & say",
+            "prompt": "Hand your child a hat: \"Put on your hat!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Do & reply",
+            "prompt": "Child puts it on and says: \"My hat!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Child hands you a hat: \"Put on your hat!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act it out", "Put on hat!", "Put on your hat!"]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/pʊt ɑːn jʊr/",
+        "audio_ref": "audio/L1-U6-05.mp3",
+        "prop_tag_ar": "قبعتان أو زوجان من الجوارب (لكِ وللطفل)",
+        "tpr_and_props": "تبادلا الأدوار: أنتِ تعطين القبعة وتقولين 'Put on your hat!' ثم يقلدكِ الطفل ويعطيكِ القبعة الثانية.",
+        "teaching_notes": "يتعلم الطفل الفرق بين 'my' (تخصه وهو يشير لنفسه) و'your' (تخص المخاطَب) عبر التبادل المباشر.",
+        "common_mistakes": "تجنبي ترجمة your/my حرفياً؛ يكفي ربط الإشارة باليد نحو الصدر لـ my ونحو الآخر لـ your."
+      }
+    },
+    {
+      "card_id": "L1-U6-06",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.adj.hot_cold", "voc.noun.coat_dress"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-06",
+        "illustration_brief": "Split-feel flat-vector illustration on soft cream background: on the left, Zayd smiling in the sun fanning himself with his hand (hot); on the right, Lina wrapped cozily in an orange coat hugging herself (cold). No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two side-by-side moments on a soft warm cream background (#FFFDF6): on the left, a 4-year-old boy with olive skin and curly dark-brown hair in an amber-yellow t-shirt fanning his face happily under a warm sun; on the right, a 4-year-old girl with olive skin and two dark-brown hair puffs bundled cozily in an orange winter coat hugging her shoulders under a tiny snowflake. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["hot", "cold"],
+        "main_dialogue": "Oooo, hot! Brrr, cold! Put on your coat!",
+        "play_steps": [
+          {
+            "label": "Fan (hot)",
+            "prompt": "Fan your face and say: \"Whew! Hot!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Shiver (cold)",
+            "prompt": "Hug yourself and shiver: \"Brrr! Cold!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Choose",
+            "prompt": "When I say \"Cold!\", grab the coat!",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act hot/cold", "Cold!", "It is cold!"]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/hɑːt/ · /koʊld/",
+        "audio_ref": "audio/L1-U6-06.mp3",
+        "prop_tag_ar": "معطف دافئ ومروحة ورقية",
+        "tpr_and_props": "اجعلي الطفل يهوي بيده عند 'Hot!' ويهتز حاضناً نفسه عند 'Cold!' ثم يركض لارتداء المعطف.",
+        "teaching_notes": "نطق 'hot' في الأمريكية مفتوح /hɑːt/ دون تفخيم مبالغ فيه، و'cold' تنتهي بصوت /ld/ واضح.",
+        "common_mistakes": "تجنبي إسقاط حرف /d/ في نهاية 'cold'؛ أظهريه بنعومة في نهاية الكلمة."
+      }
+    },
+    {
+      "card_id": "L1-U6-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.big_small", "voc.noun.shoes_socks_hat"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-07",
+        "illustration_brief": "Clean flat-vector illustration showing a giant oversized adult blue sun hat next to a tiny miniature doll-sized blue sun hat side by side on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A giant oversized sky-blue sun hat with a yellow ribbon sitting next to a tiny miniature doll-sized sky-blue sun hat side by side on a soft warm cream background (#FFFDF6), clear size contrast, centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["big", "small"],
+        "main_dialogue": "Look! A big hat and a small hat!",
+        "play_steps": [
+          {
+            "label": "Show big",
+            "prompt": "Open your arms wide for the big hat: \"Big!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Show small",
+            "prompt": "Pinch two fingers together for the small hat: \"Small!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Compare",
+            "prompt": "Compare Dad's big shoe and your small shoe!",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Show with hands", "Big hat!", "It is a big hat."]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bɪɡ/ · /smɔːl/",
+        "audio_ref": "audio/L1-U6-07.mp3",
+        "prop_tag_ar": "حذاء كبير للكبار وحذاء صغير للطفل",
+        "tpr_and_props": "ضعي حذاءً كبيراً بجانب حذاء الطفل الصغير، ودعي الطفل يجرب لبس الحذاء الكبير ضاحكاً وهو يقول 'Big shoe!'.",
+        "teaching_notes": "إعادة تدوير صفة big / small من الوحدة ٤ في سياق الملابس ترسّخ المفهوم في مواقف جديدة.",
+        "common_mistakes": "تجنبي إطالة حرف i في 'big'؛ الكسرة خفيفة وقصيرة /ɪ/."
+      }
+    },
+    {
+      "card_id": "L1-U6-08",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.clean_dirty", "voc.noun.shirt_pants"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-08",
+        "illustration_brief": "Clean flat-vector illustration of two folded t-shirts side by side: on the left, a sparkling crisp white t-shirt with little yellow shine stars (clean); on the right, a white t-shirt with cute brown mud spots (dirty). Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two neatly laid white toddler t-shirts side by side on a soft warm cream background (#FFFDF6): the left shirt is sparkling fresh and clean with three tiny golden sparkle stars around it; the right shirt has three playful brown mud splashes on the front. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["clean", "dirty"],
+        "main_dialogue": "This shirt is clean! Uh-oh, this shirt is dirty!",
+        "play_steps": [
+          {
+            "label": "Spot it",
+            "prompt": "Point to the clean shirt! Point to the dirty shirt!",
+            "icon": "point"
+          },
+          {
+            "label": "Sort it",
+            "prompt": "Put dirty clothes in the basket! Fold clean clothes!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Clean! Dirty!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to clean", "Clean!", "It is clean."]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kliːn/ · /ˈdɜːr.t̬i/",
+        "audio_ref": "audio/L1-U6-08.mp3",
+        "prop_tag_ar": "سلة غسيل وقميص نظيف وآخر متسخ",
+        "tpr_and_props": "لعبة فرز الغسيل: يضع الطفل القطع في سلة النظيف أو المتسخ مع نطق 'Clean!' أو 'Dirty!'.",
+        "teaching_notes": "في النطق الأمريكي، حرف t في 'dirty' يُنطق خفيفاً قريباً من /d/ السريعة (/ˈdɜːr.t̬i/).",
+        "common_mistakes": "تجنبي كسر حرف c في 'clean'؛ يبدأ الصوت بـ /kl/ مباشرة دون همزة."
+      }
+    },
+    {
+      "card_id": "L1-U6-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.sent.this_is_my",
+        "str.q.what_color",
+        "str.poss.my_your"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-09",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) pointing proudly to his amber-yellow shirt with one hand while holding a bright red cap in the other. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, proudly pointing to his own yellow t-shirt with one hand and holding up a bright red cap with the other hand on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["this is my", "what color", "shirt"],
+        "main_dialogue": "This is my shirt! What color is it? It is yellow!",
+        "pattern_chips": [
+          { "role": "Own", "pattern": "This is my [shirt]." },
+          { "role": "Swap", "pattern": "This is my [hat]." },
+          { "role": "Ask", "pattern": "What color is it?" }
+        ],
+        "play_steps": [
+          {
+            "label": "Show & tell",
+            "prompt": "Touch your shirt and say: \"This is my shirt.\"",
+            "icon": "point"
+          },
+          {
+            "label": "Ask color",
+            "prompt": "Ask your child: \"What color is it?\"",
+            "icon": "say"
+          },
+          {
+            "label": "Answer",
+            "prompt": "Child answers: \"It is blue!\" (or red / yellow)",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Touch shirt",
+            "My yellow shirt",
+            "This is my yellow shirt."
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ðɪs ɪz maɪ/ · /wʌt ˈkʌl.ər ɪz ɪt/",
+        "audio_ref": "audio/L1-U6-09.mp3",
+        "prop_tag_ar": "قطع ملابس بألوان مختلفة (أحمر، أزرق، أصفر)",
+        "tpr_and_props": "اجعلي الطفل يختار قطعة من ملابسه ويستعرضها أمام المرآة قائلاً 'This is my...' ثم اسأليه عن لونها.",
+        "teaching_notes": "نطق 'this' يبدأ بصوت ذال ملامس للسان /ð/، و'color' بضمة خفيفة قصيرة /ˈkʌl.ər/.",
+        "common_mistakes": "تجنبي تحويل 'this' إلى /z/ أو /d/؛ مرّني الطفل على إخراج طرف اللسان بلطف."
+      }
+    },
+    {
+      "card_id": "L1-U6-10",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.getting_dressed",
+        "str.sent.put_on_my",
+        "voc.noun.shoes_socks_hat"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-10",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) sitting on a soft round rug by a front door, putting on his red sneakers while his socks are on and his blue hat rests beside him. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt, denim shorts, and yellow socks, sitting cheerfully on a cozy round rug near a wooden front door while slipping on his red sneakers, with a sky-blue sun hat beside him on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["socks", "shoes", "hat", "put on"],
+        "main_dialogue": "Time to go! Put on your socks. Put on your shoes. Put on your hat!",
+        "play_steps": [
+          {
+            "label": "Step 1: Socks",
+            "prompt": "Say: \"Put on your socks!\" Child puts on socks.",
+            "icon": "move"
+          },
+          {
+            "label": "Step 2: Shoes",
+            "prompt": "Say: \"Put on your shoes!\" Child steps into shoes.",
+            "icon": "move"
+          },
+          {
+            "label": "Ready!",
+            "prompt": "Say: \"Put on your hat! Ready! Let's go!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act step by step", "Shoes! Hat!", "Put on your shoes!"]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/taɪm tuː ɡoʊ/ · /ˈred.i/",
+        "audio_ref": "audio/L1-U6-10.mp3",
+        "prop_tag_ar": "جوارب وحذاء وقبعة عند باب الغرفة",
+        "tpr_and_props": "حوّلي وقت الخروج الفعلي من المنزل إلى لعبة من ٣ خطوات: جوارب ثم حذاء ثم قبعة بالترتيب.",
+        "teaching_notes": "استخدام الجملة في الروتين اليومي الحقيقي (عند الباب قبل الخروج) هو أسرع طريق للاكتساب التلقائي.",
+        "common_mistakes": "تجنبي الاستعجال؛ دعي الطفل ينفذ كل خطوة قبل الانتقال للجملة التالية."
+      }
+    },
+    {
+      "card_id": "L1-U6-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.getting_dressed",
+        "voc.adj.hot_cold",
+        "voc.noun.coat_dress"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-11",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) standing by a window with falling autumn leaves, slipping her arms into a warm coral-orange coat. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, looking happily toward a small window with a few gentle falling leaves while slipping her arms into a cozy coral-orange coat on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cold", "hot", "coat", "dress"],
+        "main_dialogue": "Brrr! It is cold! Put on your coat!",
+        "play_steps": [
+          {
+            "label": "Check weather",
+            "prompt": "Look out the window: \"Is it hot or cold?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Dress up",
+            "prompt": "Say: \"It is cold! Put on your coat!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Take off",
+            "prompt": "Pretend the sun comes out: \"Hot! Take off your coat!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Shiver & point",
+            "Cold! Coat!",
+            "It is cold. Put on your coat!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ɪt ɪz koʊld/ · /pʊt ɑːn jʊr koʊt/",
+        "audio_ref": "audio/L1-U6-11.mp3",
+        "prop_tag_ar": "معطف الطفل بجانب النافذة",
+        "tpr_and_props": "تظاهري بتغيير الجو: عند 'Cold!' يرتدي الطفل المعطف بسرعة، وعند 'Hot!' يخلعه ويهوي لنفسه.",
+        "teaching_notes": "الربط بين السبب (cold) والنتيجة (put on your coat) ينمّي الفهم الوظيفي للغة.",
+        "common_mistakes": "تجنبي تقديم جمل طويلة عن الطقس في هذه المرحلة؛ يكفي 'It is hot' أو 'It is cold'."
+      }
+    },
+    {
+      "card_id": "L1-U6-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.choosing_clothes",
+        "str.q.what_color",
+        "voc.adj.big_small",
+        "voc.adj.clean_dirty"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U6-12",
+        "illustration_brief": "Flat-vector illustration of Zayd and Lina standing happily together in front of a low wooden wardrobe holding up a clean red shirt and a blue hat, smiling at each other. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) and a 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) standing together in front of a low wooden wardrobe, happily holding a clean red shirt and a sky-blue sun hat on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["shirt", "hat", "clean", "big", "red", "blue"],
+        "main_dialogue": "What color is it? Red shirt! Is it clean? Yes! Put on your red shirt!",
+        "play_steps": [
+          {
+            "label": "Pick 2 items",
+            "prompt": "Hold two shirts: \"Which one? Red shirt or blue shirt?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Check clean",
+            "prompt": "Check together: \"Clean or dirty? Clean!\"",
+            "icon": "say"
+          },
+          {
+            "label": "Mini chat",
+            "prompt": "Say: \"This is my red shirt!\" — \"Put on your hat!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Pick shirt",
+            "Red shirt! Clean!",
+            "This is my clean red shirt."
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U6#L1-U6-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kliːn red ʃɜːrt/ · /bɪɡ bluː hæt/",
+        "audio_ref": "audio/L1-U6-12.mp3",
+        "prop_tag_ar": "قطع ملابس متعددة الألوان والأحجام",
+        "tpr_and_props": "خزانة الصباح: اعرضي على الطفل خيارين من ملابسه وساعديه على اختيار ملابسه ووصفها باللغة الإنجليزية.",
+        "teaching_notes": "في الإنجليزية تأتي الصفة قبل الاسم دائماً (red shirt, big hat) — يتشربها الطفل بالسماع والتكرار.",
+        "common_mistakes": "تجنبي تصحيح ترتيب الصفة والاسم بقاعدة نحوية؛ فقط أعيدي الجملة بالترتيب الصحيح بابتسامة."
+      }
+    }
+  ]
+}

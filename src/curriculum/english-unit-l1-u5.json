@@ -1,0 +1,632 @@
+{
+  "unit_id": "L1-U5",
+  "level": "L1",
+  "title": "Food & Mealtime",
+  "title_ar": "الطعام ووقت الأكل",
+  "description_ar": "مفردات الطعام والشراب اليومية مع أفعال الأكل والشرب وطلب المزيد بأدب على المائدة.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Bread, Milk & Eating",
+      "title_ar": "الخبز والحليب والفطور",
+      "new_card_ids": ["L1-U5-01", "L1-U5-02", "L1-U5-04"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم مفردات الفطور (bread, milk, banana, egg, juice) وربطها بالفعلين الجسديين eat و drink."
+    },
+    {
+      "session": 2,
+      "title": "Lunch Foods & Commands",
+      "title_ar": "طعام الغداء وجمل الأكل",
+      "new_card_ids": ["L1-U5-03", "L1-U5-05"],
+      "review_card_ids": ["L1-U5-01", "L1-U5-04"],
+      "focus_ar": "تعلّم أطعمة الغداء (rice, chicken, cheese) وبناء جمل الأمر اللطيفة (Eat bread! / Drink milk!)."
+    },
+    {
+      "session": 3,
+      "title": "Tableware, Yummy & Hungry",
+      "title_ar": "الأدوات والمشاعر اللذيذة",
+      "new_card_ids": ["L1-U5-06", "L1-U5-07", "L1-U5-08"],
+      "review_card_ids": ["L1-U5-02", "L1-U5-05"],
+      "focus_ar": "مراجعة cup و spoon و water وربطها بمفاهيم yummy / more والتعبير عن الجوع والعطش (hungry / thirsty)."
+    },
+    {
+      "session": 4,
+      "title": "Offering & Mealtime",
+      "title_ar": "العرض والقبول بأدب",
+      "new_card_ids": ["L1-U5-09", "L1-U5-10"],
+      "review_card_ids": ["L1-U5-03", "L1-U5-06", "L1-U5-07"],
+      "focus_ar": "التدرّب على سؤال Do you want...? والإجابة بـ Yes, please! أو No, thank you. في موقف وجبة خفيفة."
+    },
+    {
+      "session": 5,
+      "title": "Family Table & Sharing",
+      "title_ar": "مائدة العائلة والمشاركة",
+      "new_card_ids": ["L1-U5-11", "L1-U5-12"],
+      "review_card_ids": ["L1-U5-08", "L1-U5-09", "L1-U5-10"],
+      "focus_ar": "تمثيل مائدة غداء كاملة وطلب الطعام بأدب، ثم حوار تشاركي يجمع سؤال العرض والشكر."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "🍞",
+      "label_ar": "مجسمات أو صور طعام (خبز، موز، بيض، جبن، تفاحة)",
+      "label_en": "Play food (bread, banana, egg, cheese, apple)"
+    },
+    {
+      "icon": "🥛",
+      "label_ar": "كوب ماء وعلبة حليب أو عصير لعبة",
+      "label_en": "Toy cup of water, milk, and juice"
+    },
+    {
+      "icon": "🥄",
+      "label_ar": "ملعقة وطبق بلاستيكي آمن للتمثيل",
+      "label_en": "Child-safe spoon and small plate"
+    },
+    {
+      "icon": "🧺",
+      "label_ar": "سلة نزهة أو صينية تقديم صغيرة",
+      "label_en": "Small serving tray or picnic basket"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U5-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.food.bread_milk", "str.sent.i_want"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-01",
+        "illustration_brief": "Clean flat-vector illustration of a warm golden slice of bread on a pastel plate beside a tall glass of white milk on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A warm golden toasted slice of bread resting on a soft coral plate beside a clear glass filled with fresh white milk, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["bread", "milk"],
+        "main_dialogue": "Look! Bread and milk! I want bread! I want milk!",
+        "play_steps": [
+          {
+            "label": "Point",
+            "prompt": "Point to the bread! Point to the milk!",
+            "icon": "point"
+          },
+          {
+            "label": "Pretend",
+            "prompt": "Pretend to nibble bread and sip milk!",
+            "icon": "cup"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Bread! Milk! I want milk!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to food", "Bread!", "I want bread."]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bred/ · /mɪlk/",
+        "audio_ref": "audio/L1-U5-01.mp3",
+        "prop_tag_ar": "قطعة خبز وكوب حليب للتمثيل",
+        "tpr_and_props": "ضعي مجسم الخبز وكوب الحليب على الطاولة، ودعي الطفل يشير إليهما ويمثّل شرب الحليب بلطف.",
+        "teaching_notes": "نطق 'bread' يبدأ بـ /br/ المتصل وينتهي بدال واضحة، بينما 'milk' كسرتها خفيفة قصيرة /mɪlk/.",
+        "common_mistakes": "تجنبي مدّ الكسرة في 'milk' لتصبح 'ميلك'؛ اجعليها قصيرة وخفيفة."
+      }
+    },
+    {
+      "card_id": "L1-U5-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.food.banana_egg_juice", "str.art.a_an"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-02",
+        "illustration_brief": "Clean flat-vector illustration of a bright yellow banana, a smooth brown-and-white egg in a small cup, and an orange glass of juice with a striped straw on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful bright yellow banana, a smooth egg sitting in a sky-blue egg cup, and a glass of sunny orange juice with a cute coral straw arranged together, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["banana", "egg", "juice"],
+        "main_dialogue": "A banana! An egg! Orange juice! I see a yellow banana!",
+        "play_steps": [
+          {
+            "label": "Peel",
+            "prompt": "Pretend to peel a banana slowly!",
+            "icon": "apple"
+          },
+          {
+            "label": "Tap",
+            "prompt": "Tap an egg gently, then sip your juice!",
+            "icon": "cup"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"A banana! An egg! Juice!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Peel / sip", "Banana!", "A banana, please."]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bəˈnæn.ə/ · /eɡ/ · /dʒuːs/",
+        "audio_ref": "audio/L1-U5-02.mp3",
+        "prop_tag_ar": "موزة وبيضة وكوب عصير لعبة",
+        "tpr_and_props": "مثّلي تقشير الموزة ثم رشف العصير بالماصة، ومرّري الأدوات ليختار الطفل فطوره الصباحي.",
+        "teaching_notes": "تُسبق 'egg' بـ 'an' لأنها تبدأ بصوت متحرك (/ən eɡ/)، بينما 'juice' كلمة غير معدودة تُقال بدون 'a'.",
+        "common_mistakes": "تجنبي تصحيح 'a egg' بقسوة؛ أعيدي الصياغة بسلاسة: 'Yes, an egg!'."
+      }
+    },
+    {
+      "card_id": "L1-U5-03",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.food.rice_chicken_cheese", "str.sent.i_want"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-03",
+        "illustration_brief": "Clean flat-vector illustration of a cozy bowl of fluffy white rice, a golden roasted chicken drumstick on a plate, and a sunny yellow wedge of cheese on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cozy sky-blue bowl filled with fluffy white rice, a cute rounded plate with a warm golden chicken drumstick, and a bright sunny yellow triangle wedge of cheese, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["rice", "chicken", "cheese"],
+        "main_dialogue": "Mmm, rice! Chicken! Cheese! I want rice and chicken!",
+        "play_steps": [
+          {
+            "label": "Point",
+            "prompt": "Point to rice! Point to chicken! Point to cheese!",
+            "icon": "point"
+          },
+          {
+            "label": "Pick",
+            "prompt": "Pick your favorite lunch food from the tray!",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"I want cheese!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Pick food", "Cheese!", "I want cheese."]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/raɪs/ · /ˈtʃɪk.ɪn/ · /tʃiːz/",
+        "audio_ref": "audio/L1-U5-03.mp3",
+        "prop_tag_ar": "صور أو مجسمات أرز ودجاج وجبن",
+        "tpr_and_props": "ضعي الأطعمة الثلاثة على صينية التقديم واسألي الطفل عمّا يختاره للغداء.",
+        "teaching_notes": "نطق 'chicken' و'cheese' يبدأ بصوت /tʃ/، وتنتهي 'cheese' بصوت زاي ناعمة /z/ لا سين.",
+        "common_mistakes": "انتبهي لتمييز /tʃ/ في 'cheese' عن صوت /ʃ/ (شين)، ونطق النهاية بصوت /z/."
+      }
+    },
+    {
+      "card_id": "L1-U5-04",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.eat_drink", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-04",
+        "illustration_brief": "Clean flat-vector illustration of Zayd happily biting a red apple on the left and Lina happily sipping water from a blue cup on the right, on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two 4-year-old companions with warm olive skin: Zayd (curly dark-brown hair, amber-yellow t-shirt, denim shorts) happily biting a red apple on the left, and Lina (two dark-brown puffs with coral ties, sky-blue tunic dress) cheerfully drinking from a cup on the right, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["eat", "drink"],
+        "main_dialogue": "Eat! Munch, munch! Drink! Sip, sip! Eat your apple! Drink your water!",
+        "play_steps": [
+          {
+            "label": "Eat",
+            "prompt": "Pretend to eat: \"Eat! Munch, munch!\"",
+            "icon": "apple"
+          },
+          {
+            "label": "Drink",
+            "prompt": "Pretend to drink: \"Drink! Sip, sip!\"",
+            "icon": "cup"
+          },
+          {
+            "label": "Freeze",
+            "prompt": "Call out \"Eat!\" or \"Drink!\" and act fast!",
+            "icon": "move"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act eat/drink", "Eat!", "Eat an apple!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/iːt/ · /drɪŋk/",
+        "audio_ref": "audio/L1-U5-04.mp3",
+        "prop_tag_ar": "تفاحة لعبة وكوب",
+        "tpr_and_props": "العبي مع الطفل لعبة التبديل السريع: عند سماع 'Eat!' يمثّل المضغ، وعند سماع 'Drink!' يرفع الكوب التخيّلي.",
+        "teaching_notes": "نطق 'eat' طويل ومشدود /iːt/، بينما 'drink' قصيرة وتبدأ بـ /dr/ وتنتهي بصوت الغنّة الخلفية /ŋk/.",
+        "common_mistakes": "تجنبي إدخال همزة قبل 'eat' أو إطالة الكسرة في 'drink'."
+      }
+    },
+    {
+      "card_id": "L1-U5-05",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.sent.eat_drink",
+        "voc.verb.eat_drink",
+        "voc.food.bread_milk"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-05",
+        "illustration_brief": "Clean flat-vector illustration of a friendly teacher offering a plate with bread and banana on one side and a cup of milk and juice on the other to Zayd at a small table. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling Zayd (4-year-old boy with warm olive skin, curly dark-brown hair, amber-yellow t-shirt) seated happily at a cozy small table with a plate of bread and banana in front of him and a glass of milk beside it, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["eat", "drink", "bread", "milk"],
+        "pattern_chips": [
+          { "role": "Food", "pattern": "Eat [bread]!" },
+          { "role": "Drink", "pattern": "Drink [milk]!" }
+        ],
+        "main_dialogue": "Eat your bread! Drink your milk! Eat a banana! Drink your juice!",
+        "play_steps": [
+          {
+            "label": "Show",
+            "prompt": "Hold up a food or drink prop!",
+            "icon": "switch"
+          },
+          {
+            "label": "Match",
+            "prompt": "Pick \"Eat\" for food or \"Drink\" for cups!",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Eat bread! Drink milk!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act verb", "Drink milk!", "I drink my milk."]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/iːt jʊr bred/ · /drɪŋk jʊr mɪlk/",
+        "audio_ref": "audio/L1-U5-05.mp3",
+        "prop_tag_ar": "مجموعة أطعمة ومشروبات للفرز",
+        "tpr_and_props": "ارفعي بطاقة أو مجسماً واختبري الطفل بمزاح: 'Drink cheese?!' ليضحك ويصحّح: 'No! Eat cheese!'.",
+        "teaching_notes": "أسلوب الدعابة (Eat milk?!) يرسّخ التمييز التلقائي بين ما يُؤكل وما يُشرب دون شرح قواعدي.",
+        "common_mistakes": "لا تطلبي حفظ القاعدة؛ اجعلي الطفل يكتشف الخطأ المضحك عبر اللعب والحركة."
+      }
+    },
+    {
+      "card_id": "L1-U5-06",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.cup_spoon", "voc.food.water"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-06",
+        "illustration_brief": "Clean flat-vector illustration of a sky-blue cup filled with clear water beside a round wooden spoon on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful sky-blue cup filled with clear fresh water resting beside a smooth rounded wooden spoon, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cup", "spoon", "water"],
+        "main_dialogue": "Look! A blue cup! A little spoon! Drink water from the cup!",
+        "play_steps": [
+          {
+            "label": "Hold",
+            "prompt": "Hold the cup and stir with the spoon!",
+            "icon": "cup"
+          },
+          {
+            "label": "Pour",
+            "prompt": "Pretend to pour water: \"Water in the cup!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Cup! Spoon! Water!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Stir with spoon", "Spoon!", "A cup and a spoon."]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kʌp/ · /spuːn/ · /ˈwɔː.t̬ɚ/",
+        "audio_ref": "audio/L1-U5-06.mp3",
+        "prop_tag_ar": "كوب ماء وملعقة بلاستيكية",
+        "tpr_and_props": "راجعي cup و spoon و water من الوحدات السابقة عبر تمثيل تحريك الحساء بالملعقة وصبّ الماء في الكوب.",
+        "teaching_notes": "نطق 'water' بالأمريكية يعتمد على التاء المرقّقة /t̬/ (تشبه دالاً خفيفة سريعة) وراء أمريكية في النهاية /ˈwɔː.t̬ɚ/.",
+        "common_mistakes": "تجنبي نطق 'spoon' بصوت الألف قبل السين ('إسبون')؛ ابدئي مباشرة بالسين /spuːn/."
+      }
+    },
+    {
+      "card_id": "L1-U5-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.yummy_more", "com.social.please_thank_you"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-07",
+        "illustration_brief": "Clean flat-vector illustration of Lina smiling widely and rubbing her tummy with one hand while holding out her small bowl with the other hand for more fruit, on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Lina (4-year-old girl with warm olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) smiling delightedly while gently rubbing her tummy with one hand and holding out a small bowl of colorful fruit with the other, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["yummy", "more", "please"],
+        "main_dialogue": "Mmm! Yummy! I want more, please! More banana, please!",
+        "play_steps": [
+          {
+            "label": "Rub",
+            "prompt": "Rub your tummy with a big smile: \"Mmm, yummy!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Ask",
+            "prompt": "Hold out your plate: \"More, please!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Yummy! More, please!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Rub tummy", "Yummy!", "More, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈjʌm.i/ · /mɔːr pliːz/",
+        "audio_ref": "audio/L1-U5-07.mp3",
+        "prop_tag_ar": "طبق صغير وقطع فاكهة لعبة",
+        "tpr_and_props": "ضعي قطعة فاكهة واحدة في طبق الطفل، وعندما يبتسم ويمسح بطنه قولي 'Yummy!' وشجّعيه على قول 'More, please!'.",
+        "teaching_notes": "إعطاء الطفل قطعة واحدة فقط أولاً يصنع حاجة حقيقية ومبهجة لاستخدام كلمة 'more' مع 'please'.",
+        "common_mistakes": "لا تعطيه كل القطع دفعة واحدة؛ التوزيع قطعة بقطعة يخلق فرص كلام متكررة."
+      }
+    },
+    {
+      "card_id": "L1-U5-08",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.feel.happy_sad_hungry", "voc.food.apple"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-08",
+        "illustration_brief": "Clean flat-vector illustration of Zayd holding both hands over his tummy looking hungry toward a red apple on the left, and Lina reaching happily for a cup of water looking thirsty on the right, on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two 4-year-old companions with warm olive skin: on the left Zayd (curly dark-brown hair, amber-yellow t-shirt) gently patting his tummy while eyeing a bright red apple, and on the right Lina (two dark-brown puffs, sky-blue dress) reaching eagerly for a cool glass of water, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["hungry", "thirsty", "apple", "water"],
+        "main_dialogue": "I am hungry! I want an apple! I am thirsty! I want water!",
+        "play_steps": [
+          {
+            "label": "Hungry",
+            "prompt": "Hold your tummy gently: \"I am hungry!\"",
+            "icon": "apple"
+          },
+          {
+            "label": "Thirsty",
+            "prompt": "Point to your throat and cup: \"I am thirsty!\"",
+            "icon": "cup"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Match the need: \"I am hungry! I want bread!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hold tummy", "Hungry!", "I am hungry!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈhʌŋ.ɡri/ · /ˈθɜːr.sti/",
+        "audio_ref": "audio/L1-U5-08.mp3",
+        "prop_tag_ar": "تفاحة وكوب ماء",
+        "tpr_and_props": "راجعي hungry من الوحدة الثالثة وأضيفي thirsty، ودعي الطفل يختار التفاحة عند الجوع والماء عند العطش.",
+        "teaching_notes": "نطق 'thirsty' يبدأ بصوت الثاء اللطيف /θ/ يليه صوت /ɜːr/ بدون نطق الياء.",
+        "common_mistakes": "تجنبي نطق 'thirsty' بالسين ('سيرستي')؛ أظهري طرف اللسان برفق لصوت /θ/."
+      }
+    },
+    {
+      "card_id": "L1-U5-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.q.do_you_want",
+        "str.sent.i_want",
+        "com.social.please_thank_you"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-09",
+        "illustration_brief": "Clean flat-vector illustration of a warm teacher holding out two hands—offering a red apple in one hand and a yellow banana in the other—to a smiling child who reaches for the banana. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A kind smiling teacher holding out a red apple in one hand and a bright yellow banana in the other to a cheerful young child who reaches happily toward the banana, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["do you want", "yes please", "no thank you"],
+        "pattern_chips": [
+          { "role": "Offer", "pattern": "Do you want [bread]?" },
+          { "role": "Reply", "pattern": "Yes, please! / No, thank you." }
+        ],
+        "main_dialogue": "Do you want an apple? No, thank you. Do you want a banana? Yes, please!",
+        "play_steps": [
+          {
+            "label": "Offer",
+            "prompt": "Hold out a food item: \"Do you want cheese?\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Nod / Shake",
+            "prompt": "Nod for \"Yes, please!\" or shake head for \"No, thank you.\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Practice both polite answers clearly!",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Nod or shake", "Please!", "Yes, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/duː jʊ wɑːnt/ · /jes pliːz/ · /noʊ ˈθæŋk juː/",
+        "audio_ref": "audio/L1-U5-09.mp3",
+        "prop_tag_ar": "طعامان مختلفان للعرض والاختيار",
+        "tpr_and_props": "اعرضي طعاماً يحبه الطفل وآخر لا يريده ليتدرّب على الرفض اللطيف 'No, thank you.' والقبول 'Yes, please!'.",
+        "teaching_notes": "نغمة السؤال ترتفع في نهاية 'Do you want an apple?'، وتستقر بنبرة دافئة في الإجابة.",
+        "common_mistakes": "لا تكتفي بتعليم 'No!' وحدها؛ علّمي الطفل منذ البداية أن الرفض المهذب هو 'No, thank you.'."
+      }
+    },
+    {
+      "card_id": "L1-U5-10",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.mealtime",
+        "voc.food.banana_egg_juice",
+        "voc.adj.yummy_more"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-10",
+        "illustration_brief": "Clean flat-vector illustration of Zayd and Lina sitting at a sunny breakfast table with a small tray holding bread, a banana, an egg, and two little cups of juice. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd and Lina (4-year-old boy in amber-yellow t-shirt and 4-year-old girl in sky-blue dress) sitting happily together at a sunny low breakfast table set with bread, a yellow banana, an egg, and two cups of orange juice, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["snack time", "more", "yummy", "juice"],
+        "main_dialogue": "Sit down! Time to eat! Do you want juice? Yes, please! Mmm, yummy!",
+        "play_steps": [
+          {
+            "label": "Sit",
+            "prompt": "Invite the child to the snack table: \"Sit down!\"",
+            "icon": "chair"
+          },
+          {
+            "label": "Serve",
+            "prompt": "Pass the egg, bread, or juice one by one!",
+            "icon": "cup"
+          },
+          {
+            "label": "Cheer",
+            "prompt": "Say together: \"Mmm, yummy! More juice, please!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Sit & point", "Juice!", "More juice, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/taɪm tuː iːt/ · /mɔːr dʒuːs pliːz/",
+        "audio_ref": "audio/L1-U5-10.mp3",
+        "prop_tag_ar": "صينية وجبة الفطور كاملة",
+        "tpr_and_props": "رتّبي ركن وجبة خفيفة حقيقي أو تمثيلي، وابدئي بـ 'Sit down! Time to eat!' ليطلب الطفل ما يريد.",
+        "teaching_notes": "هذا الموقف يربط حركات الجلوس من الوحدة الأولى مع مفردات الفطور وطلب المزيد.",
+        "common_mistakes": "تجنبي تقديم الطعام قبل أن يعبّر الطفل بإشارة أو كلمة أو عبارة تناسب مستواه."
+      }
+    },
+    {
+      "card_id": "L1-U5-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.mealtime",
+        "voc.food.rice_chicken_cheese",
+        "com.social.please_thank_you"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-11",
+        "illustration_brief": "Clean flat-vector illustration of a teacher handing a small plate of rice and chicken to a polite smiling child using both hands, with a spoon and cup of water on the table. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A warm smiling teacher handing a small plate of rice and chicken across a tidy table to a happy young child holding a spoon, with a cup of water nearby, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["rice", "chicken", "please", "thank you"],
+        "main_dialogue": "I want rice and chicken, please. Here you go! Thank you! Eat with your spoon!",
+        "play_steps": [
+          {
+            "label": "Ask",
+            "prompt": "Hold your plate and ask: \"Rice, please!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Pass",
+            "prompt": "Hand it over warmly: \"Here you go!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Thank",
+            "prompt": "Smile and say: \"Thank you! You're welcome!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hold plate", "Rice, please!", "I want rice, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/hɪr jʊ ɡoʊ/ · /ˈθæŋk juː/ · /jʊr ˈwel.kəm/",
+        "audio_ref": "audio/L1-U5-11.mp3",
+        "prop_tag_ar": "طبق وملعقة وأرز ودجاج وجبن",
+        "tpr_and_props": "تبادلي دور النادل والضيف مع الطفل: مرة تطلبين أنتِ 'Chicken, please!' ومرة يطلب هو وتشكران بعضكما.",
+        "teaching_notes": "عبارة 'Here you go!' تُقال طبيعياً بالأمريكية عند مناولة أي شيء لشخص آخر.",
+        "common_mistakes": "تجنبي الاقتصار على دور المعلمة كمقدّمة فقط؛ دعِي الطفل يمرّر الطبق ويقول 'Here you go!' أيضاً."
+      }
+    },
+    {
+      "card_id": "L1-U5-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.snack_sharing",
+        "str.q.do_you_want",
+        "com.social.please_thank_you"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U5-12",
+        "illustration_brief": "Clean flat-vector illustration of Zayd and Lina sharing snacks from a picnic basket on a cozy mat—Zayd offering a red apple to Lina while a banana and juice sit between them. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Zayd and Lina sitting cross-legged on a cozy woven mat beside an open picnic basket; Zayd smiles while offering a bright red apple to Lina as a banana, bread, and cups sit neatly between them, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["hungry", "do you want", "please", "thank you"],
+        "main_dialogue": "A: Are you hungry? B: Yes! I want bread! A: Do you want juice? B: Yes, please! Thank you!",
+        "play_steps": [
+          {
+            "label": "Open",
+            "prompt": "Open the picnic basket and ask: \"Are you hungry?\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Offer",
+            "prompt": "Offer two snacks: \"Do you want bread or juice?\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Share",
+            "prompt": "Switch roles so the child offers a snack to you!",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Offer snack", "Yes, please!", "Yes! I want bread, please!"]
+        },
+        "qr_target": "teacher-sheet-L1-U5#L1-U5-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ɑːr jʊ ˈhʌŋ.ɡri/ · /duː jʊ wɑːnt dʒuːs/ · /jes pliːz/",
+        "audio_ref": "audio/L1-U5-12.mp3",
+        "prop_tag_ar": "سلة النزهة ومجسمات الطعام والشراب",
+        "tpr_and_props": "افتحا سلة النزهة على السجادة وأديري حواراً متبادلاً من ٤ أدوار: الجوع، الاختيار، المناولة، والشكر.",
+        "teaching_notes": "هذه البطاقة تجمع مفردات الوحدة وأسلوب العرض والقبول في نزهة حقيقية مبهجة للطفل.",
+        "common_mistakes": "لا تطلبي حفظ الحوار بالترتيب؛ دعي الطفل يبدّل أسماء الطعام بحرية حسب اختياره."
+      }
+    }
+  ]
+}

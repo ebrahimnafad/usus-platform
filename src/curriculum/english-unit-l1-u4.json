@@ -1,0 +1,636 @@
+{
+  "unit_id": "L1-U4",
+  "level": "L1",
+  "title": "Colors, Numbers & Animals",
+  "title_ar": "الألوان والأرقام والحيوانات",
+  "description_ar": "الألوان والأشكال والعد من ١ إلى ٥ وأسماء الحيوانات الأليفة مع جمل الوصف والعد.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Colors & Asking",
+      "title_ar": "الألوان والسؤال عن اللون",
+      "new_card_ids": ["L1-U4-01", "L1-U4-02", "L1-U4-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم الألوان الخمسة الأساسية (red, blue, yellow, green, orange) من خلال اللعب بالأشياء المحيطة وسؤال What color is it?."
+    },
+    {
+      "session": 2,
+      "title": "Shapes & Size",
+      "title_ar": "الأشكال والحجم واللون",
+      "new_card_ids": ["L1-U4-04", "L1-U4-05"],
+      "review_card_ids": ["L1-U4-01", "L1-U4-03"],
+      "focus_ar": "التعرّف على الدائرة والمربع (circle / square) بالرسم في الهواء، ثم دمجهما مع الحجم واللون (big red circle)."
+    },
+    {
+      "session": 3,
+      "title": "Counting 1 to 5",
+      "title_ar": "العد من ١ إلى ٥",
+      "new_card_ids": ["L1-U4-06", "L1-U4-07"],
+      "review_card_ids": ["L1-U4-02", "L1-U4-04"],
+      "focus_ar": "العد الحركي بالأصابع والمكعبات من ١ إلى ٥، ثم استخدام نمط الملاحظة I see... لوصف ما يراه الطفل."
+    },
+    {
+      "session": 4,
+      "title": "Friendly Animals",
+      "title_ar": "الحيوانات الأليفة وأصواتها",
+      "new_card_ids": ["L1-U4-08", "L1-U4-09", "L1-U4-10"],
+      "review_card_ids": ["L1-U4-06", "L1-U4-07"],
+      "focus_ar": "تقديم الحيوانات الخمسة (cat, dog, bird, fish, duck) مع أصواتها وحركاتها، ولعبة التخمين بسؤال What is it?."
+    },
+    {
+      "session": 5,
+      "title": "Spot, Count & Share",
+      "title_ar": "لعبة البحث والعدّ",
+      "new_card_ids": ["L1-U4-11", "L1-U4-12"],
+      "review_card_ids": ["L1-U4-03", "L1-U4-05", "L1-U4-08", "L1-U4-09"],
+      "focus_ar": "رحلة بحث في الغرفة عن الألوان والأشكال، ثم حوار ختامي يجمع العدد واللون والحيوانات في جملة I see..."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "🧱",
+      "label_ar": "٥ مكعبات ملوّنة (أحمر، أزرق، أصفر، أخضر، برتقالي)",
+      "label_en": "5 colored blocks (red, blue, yellow, green, orange)"
+    },
+    {
+      "icon": "🟠",
+      "label_ar": "بطاقات أو مجسمات دائرة ومربع بأحجام مختلفة",
+      "label_en": "Big and small circle & square cutouts"
+    },
+    {
+      "icon": "🐱",
+      "label_ar": "دمى أو مجسمات حيوانات (قطة، كلب، طائر، سمكة، بطة)",
+      "label_en": "Toy animals (cat, dog, bird, fish, duck)"
+    },
+    {
+      "icon": "🧺",
+      "label_ar": "سلة صغيرة للبحث عن الألوان والأشكال",
+      "label_en": "Small basket for color & shape hunt"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U4-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.color.red_blue_yellow", "str.sent.it_is_a"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-01",
+        "illustration_brief": "Clean flat-vector illustration of three cheerful paint splashes or round balloons in bright red, sky blue, and sunny yellow on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Three cheerful floating balloons side by side in bright red, sky blue, and sunny yellow with soft curly ribbons, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["red", "blue", "yellow"],
+        "main_dialogue": "Look! Red! Blue! Yellow! It is a red balloon!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to red! Point to blue! Point to yellow!",
+            "icon": "point"
+          },
+          {
+            "label": "Touch it",
+            "prompt": "Find something red or blue in the room!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Red! Blue! Yellow!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Touch color", "Blue!", "It is blue."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/red/ · /bluː/ · /ˈjel.oʊ/",
+        "audio_ref": "audio/L1-U4-01.mp3",
+        "prop_tag_ar": "مكعبات أو بالونات حمراء وزرقاء وصفراء",
+        "tpr_and_props": "امسكي ٣ مكعبات ملوّنة واطلبي من الطفل لمس اللون الذي تنطقينه في الغرفة (Touch something red!).",
+        "teaching_notes": "تبدأ 'yellow' بصوت الياء الانجليزية /j/، بينما 'red' تبدأ براء أمريكية مستديرة /r/.",
+        "common_mistakes": "تجنبي الخلط بين نطق 'red' و'read' أو مدّ 'blue' بزيادة؛ التزمي بنطق قصير وواضح."
+      }
+    },
+    {
+      "card_id": "L1-U4-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.color.green_orange", "str.sent.it_is_a"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-02",
+        "illustration_brief": "Clean flat-vector illustration of a fresh bright green leaf next to a cheerful plump orange fruit on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A fresh bright green rounded leaf beside a cheerful plump orange citrus fruit, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["green", "orange"],
+        "main_dialogue": "Green! A green leaf! Orange! An orange! Green and orange!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to green! Point to orange!",
+            "icon": "point"
+          },
+          {
+            "label": "Match it",
+            "prompt": "Hold up a green block and an orange block!",
+            "icon": "apple"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Green! Orange!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hold block", "Green!", "It is green."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ɡriːn/ · /ˈɔːr.ɪndʒ/",
+        "audio_ref": "audio/L1-U4-02.mp3",
+        "prop_tag_ar": "مكعب أخضر وبرتقالي أو برتقالة",
+        "tpr_and_props": "ضعي الألوان الخمسة معاً على الطاولة وأضيفي الأخضر والبرتقالي تدريجياً في لعبة الفرز السريع.",
+        "teaching_notes": "نطق 'orange' بالأمريكية يتكوّن من مقطعين واضحين /ˈɔːr.ɪndʒ/ وينتهي بصوت الجيم المعطشة /dʒ/.",
+        "common_mistakes": "تجنبي نطق نهاية 'orange' بصوت /ʒ/؛ الصوت النهائي هو /dʒ/."
+      }
+    },
+    {
+      "card_id": "L1-U4-03",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.q.what_color", "str.be.is", "str.pron.it"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-03",
+        "illustration_brief": "Clean flat-vector illustration of a curious child peeking into a colorful mystery bag with a bright blue ball peeking out from the top. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A curious smiling child peeking joyfully into an open cloth mystery bag as a bright blue ball peeks out from inside, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["what color", "it is", "red", "blue"],
+        "pattern_chips": [
+          { "role": "Ask", "pattern": "What color is it?" },
+          { "role": "Answer", "pattern": "It is [blue]." }
+        ],
+        "main_dialogue": "What color is it? It is blue! What color is it? It is yellow!",
+        "play_steps": [
+          {
+            "label": "Hide",
+            "prompt": "Hide a colored block behind your back!",
+            "icon": "switch"
+          },
+          {
+            "label": "Ask",
+            "prompt": "Ask curiously: \"What color is it?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Reveal and cheer: \"It is blue!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to object", "Blue!", "It is blue."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/wʌt ˈkʌl.ɚ ɪz ɪt/ · /ɪt ɪz bluː/",
+        "audio_ref": "audio/L1-U4-03.mp3",
+        "prop_tag_ar": "كيس قماش ومكعبات ملوّنة",
+        "tpr_and_props": "أخفي مكعباً ملوّناً في الكيس أو خلف ظهركِ، واسألي 'What color is it?' ليتوقّع الطفل اللون قبل كشفه.",
+        "teaching_notes": "هذا السؤال البسيط يربط بين سؤال 'What is it?' السابق وتسمية الألوان في محادثة طبيعية.",
+        "common_mistakes": "لا ترفضي إجابة الكلمة الواحدة مثل 'Blue!' — بل أثني عليها ثم وسّعيها: 'Yes! It is blue.'."
+      }
+    },
+    {
+      "card_id": "L1-U4-04",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.shape.circle_square", "str.art.a_an"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-04",
+        "illustration_brief": "Clean flat-vector illustration of a friendly bright yellow circle beside a neat sky-blue square with rounded corners on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A bright sunny yellow circle shape resting beside a neat sky-blue square shape with softly rounded corners, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["circle", "square"],
+        "main_dialogue": "A circle! Round and round! A square! One, two, three, four sides!",
+        "play_steps": [
+          {
+            "label": "Trace",
+            "prompt": "Draw a big circle in the air with your finger!",
+            "icon": "move"
+          },
+          {
+            "label": "Build",
+            "prompt": "Trace four sides in the air: \"A square!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"A circle! A square!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Trace in air", "Circle!", "It is a circle."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈsɜːr.kəl/ · /skwer/",
+        "audio_ref": "audio/L1-U4-04.mp3",
+        "prop_tag_ar": "قصاصات دائرة ومربع",
+        "tpr_and_props": "ارسمَا الدائرة والمربع في الهواء وبأصابعكما على الطاولة، ثم ابحثَا عن دوائر ومربعات في الغرفة (ساعة، كتاب).",
+        "teaching_notes": "نطق 'circle' يبدأ بصوت /s/ وليس /k/، بينما 'square' تبدأ بـ /skw/ متصلة.",
+        "common_mistakes": "تجنبي إضافة همزة مكسورة قبل 'square' (إسكوير)؛ ابدئي بصوت السين مباشرة."
+      }
+    },
+    {
+      "card_id": "L1-U4-05",
+      "card_type": "action_concept",
+      "taxonomy_refs": [
+        "voc.adj.big_small",
+        "voc.shape.circle_square",
+        "voc.color.red_blue_yellow"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-05",
+        "illustration_brief": "Clean flat-vector illustration showing a large bright red circle next to a tiny sky-blue circle, and a large yellow square next to a tiny green square. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Visual size and color contrast: a big bright red circle beside a tiny sky-blue circle on top, and a big sunny yellow square beside a tiny green square below, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["big", "small", "circle", "square"],
+        "main_dialogue": "A big red circle! A small blue circle! A big yellow square!",
+        "play_steps": [
+          {
+            "label": "Big",
+            "prompt": "Stretch arms wide: \"Big red circle!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Small",
+            "prompt": "Pinch fingers tiny: \"Small blue circle!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Point and match: \"Big! Small!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Wide / tiny hands", "Big circle!", "A big red circle!"]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bɪɡ red ˈsɜːr.kəl/ · /smɔːl bluː ˈsɜːr.kəl/",
+        "audio_ref": "audio/L1-U4-05.mp3",
+        "prop_tag_ar": "أشكال كبيرة وصغيرة ملوّنة",
+        "tpr_and_props": "ادمجِي الحجم من الوحدة الأولى مع اللون والشكل: اطلبي من الطفل اختيار 'small blue circle' من بين ٤ قصاصات.",
+        "teaching_notes": "يتعلّم الطفل هنا ترتيب الصفات في الإنجليزية طبيعياً (الحجم ثم اللون ثم الاسم) بالسماع دون أي قاعدة.",
+        "common_mistakes": "تجنبي تدريس ترتيب الصفات نظرياً؛ دعي الأذن تعتاد جملة 'big red circle' بالتكرار اللطيف."
+      }
+    },
+    {
+      "card_id": "L1-U4-06",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.num.one_to_five", "voc.verb.look_point"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-06",
+        "illustration_brief": "Clean flat-vector illustration of a friendly open child's hand holding up five fingers with five colorful wooden counting blocks lined up neatly underneath. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. An open cheerful child's hand holding up all five fingers above a tidy horizontal row of five colorful wooden toy blocks (red, blue, yellow, green, orange), centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["one", "two", "three", "four", "five"],
+        "main_dialogue": "Count with me! One, two, three, four, five! Five blocks!",
+        "play_steps": [
+          {
+            "label": "Fingers",
+            "prompt": "Pop up one finger at a time: \"One, two, three, four, five!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Tap",
+            "prompt": "Tap each block as you count to five!",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Clap five times together: \"One, two, three, four, five!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Hold up fingers",
+            "One, two, three!",
+            "One, two, three, four, five!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/wʌn/ · /tuː/ · /θriː/ · /fɔːr/ · /faɪv/",
+        "audio_ref": "audio/L1-U4-06.mp3",
+        "prop_tag_ar": "٥ مكعبات ملوّنة",
+        "tpr_and_props": "اربطي كل عدد بلمس مكعب حقيقي أو رفع إصبع واحد كي لا يكون العد مجرد نشيد آلي.",
+        "teaching_notes": "نطق 'three' يبدأ بثاء لطيفة /θ/، و'five' تنتهي بصوت /v/ (اهتزاز الشفة السفلى مع الأسنان العليا).",
+        "common_mistakes": "تجنبي عدّ الأشياء بسرعة قبل أن تلامس يد الطفل كل مكعب في العدّ الواحد-لواحد."
+      }
+    },
+    {
+      "card_id": "L1-U4-07",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.sent.i_see", "str.art.a_an"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-07",
+        "illustration_brief": "Clean flat-vector illustration of a smiling child holding a hands-cupped pretend binoculars gesture, looking happily at three bright red apples lined up in front of them. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A playful smiling child holding curved fingers around their eyes like pretend binoculars, happily spotting three bright red apples in front of them, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["I see", "one", "two", "three"],
+        "pattern_chips": [
+          { "role": "Single", "pattern": "I see a [ball]." },
+          { "role": "Count", "pattern": "I see [three] apples." }
+        ],
+        "main_dialogue": "Look! What do you see? I see one ball! I see three apples!",
+        "play_steps": [
+          {
+            "label": "Binoculars",
+            "prompt": "Make circle hands over your eyes: \"I see...!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Spot",
+            "prompt": "Point to objects in the room!",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"I see a book! I see two cups!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Binoculars gesture",
+            "Three apples!",
+            "I see three apples."
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/aɪ siː ə bɔːl/ · /aɪ siː θriː ˈæp.əlz/",
+        "audio_ref": "audio/L1-U4-07.mp3",
+        "prop_tag_ar": "تفاحات أو كرات أو مكعبات",
+        "tpr_and_props": "اصنعا منظاراً باليدين حول العينين، وتجوّلا في الغرفة لتسمية ما تريانه بعبارة 'I see...'.",
+        "teaching_notes": "نطق 'I see' يفتح باب الملاحظة لكل مفردات الوحدات الأربع (ball, book, cup, chair, colors).",
+        "common_mistakes": "تجنبي تصحيح صوت الجمع '-s' بشدة في هذا المستوى؛ ركّزي على نجاح الطفل في تركيب 'I see...'."
+      }
+    },
+    {
+      "card_id": "L1-U4-08",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.anim.cat_dog_bird", "str.art.a_an"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-08",
+        "illustration_brief": "Clean flat-vector illustration of a cute orange tabby cat, a friendly brown puppy dog, and a cheerful little blue bird perched together on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cute smiling orange cat, a friendly floppy-eared brown puppy, and a cheerful little sky-blue bird grouped warmly together, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cat", "dog", "bird"],
+        "main_dialogue": "A cat! Meow! A dog! Woof! A bird! Tweet, tweet!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the cat, the dog, and the bird!",
+            "icon": "point"
+          },
+          {
+            "label": "Act it",
+            "prompt": "Meow like a cat! Woof like a dog! Flap like a bird!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"A cat! A dog! A bird!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Animal sound/flap", "Cat!", "It is a cat."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kæt/ · /dɔːɡ/ · /bɜːrd/",
+        "audio_ref": "audio/L1-U4-08.mp3",
+        "prop_tag_ar": "مجسمات قطة وكلب وطائر",
+        "tpr_and_props": "استخدمي أصوات الحيوانات وحركاتها (رفرفة الجناحين لـ bird) ليخفّ خجل الطفل وينطق الكلمة بحماس.",
+        "teaching_notes": "نطق 'bird' بالأمريكية يعتمد على صوت الراء الملوّنة /bɜːrd/ دون نطق الياء.",
+        "common_mistakes": "انتبهي إلى نطق /dɔːɡ/ بصوت الجيم غير المعطشة في النهاية وليس بصوت الكاف."
+      }
+    },
+    {
+      "card_id": "L1-U4-09",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.anim.fish_duck", "str.sent.i_see"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-09",
+        "illustration_brief": "Clean flat-vector illustration of a bright orange goldfish swimming with little bubbles beside a cheerful yellow duckling on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful bright orange fish with tiny bubbles beside a cute sunny yellow duckling, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["fish", "duck"],
+        "main_dialogue": "I see a fish! Swim, swim! I see a yellow duck! Quack, quack!",
+        "play_steps": [
+          {
+            "label": "Swim",
+            "prompt": "Put palms together and wiggle like a fish!",
+            "icon": "move"
+          },
+          {
+            "label": "Quack",
+            "prompt": "Make a duck beak with your hand: \"Quack, quack!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"I see a fish! I see a duck!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Swim / quack", "Fish!", "I see a fish."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/fɪʃ/ · /dʌk/",
+        "audio_ref": "audio/L1-U4-09.mp3",
+        "prop_tag_ar": "دمية سمكة وبطة",
+        "tpr_and_props": "ضمّي كفّيكِ وحرّكيهما كسمكة تسبح، ثم اثنِي أصابعكِ كمنقار البطة مع 'Quack, quack!'.",
+        "teaching_notes": "نطق 'fish' قصير وسريع وينتهي بصوت /ʃ/؛ و'duck' تفتح فيها الحنجرة بفتحة قصيرة /ʌ/.",
+        "common_mistakes": "تجنبي إطالة حرف العلة في 'fish' مثل 'فيش'؛ الكسر خفيف وسريع /fɪʃ/."
+      }
+    },
+    {
+      "card_id": "L1-U4-10",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.anim.cat_dog_bird", "com.ask.naming_objects"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-10",
+        "illustration_brief": "Clean flat-vector illustration of a playful child flapping both elbows like little bird wings while another smiling child guesses happily. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A playful young child flapping both arms like a little bird with a big grin while a friend points and guesses happily, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["what is it", "yes it is", "cat", "bird"],
+        "main_dialogue": "Listen! Tweet, tweet! What is it? Is it a bird? Yes, it is!",
+        "play_steps": [
+          {
+            "label": "Act",
+            "prompt": "Act out a cat, dog, bird, fish, or duck silently!",
+            "icon": "move"
+          },
+          {
+            "label": "Guess",
+            "prompt": "Ask: \"What is it? Is it a bird?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Cheer together: \"Yes, it is! A bird!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Act animal", "Bird!", "Yes, it is a bird!"]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/wʌt ɪz ɪt/ · /jes ɪt ɪz/",
+        "audio_ref": "audio/L1-U4-10.mp3",
+        "prop_tag_ar": "مجسمات الحيوانات مخبّأة",
+        "tpr_and_props": "تظاهري بحيوان بالتمثيل الصامت أو الصوت فقط واسألي 'What is it?'، ثم بدّلي الدور ليُمثّل الطفل وأنتِ تخمّنين.",
+        "teaching_notes": "لعبة التمثيل الصامت تدفع الطفل إلى التفكير بالمعنى مباشرة ثم التعبير بـ 'A cat!' أو 'Yes, it is!'.",
+        "common_mistakes": "تجنبي كشف الإجابة سريعاً؛ دعي الطفل يحاول التخمين أولاً مع تلميح صوتي لطيف."
+      }
+    },
+    {
+      "card_id": "L1-U4-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "voc.color.green_orange",
+        "voc.shape.circle_square",
+        "com.ask.naming_objects"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-11",
+        "illustration_brief": "Clean flat-vector illustration of a happy child placing a green square block and a yellow circle ball into a small woven discovery basket. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful young child holding a bright green square block over a small woven treasure basket that already holds a sunny yellow ball and a red apple, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["find", "green", "circle", "square"],
+        "main_dialogue": "Find something green! Look, a green square! Find a circle! A yellow ball!",
+        "play_steps": [
+          {
+            "label": "Hunt",
+            "prompt": "Call out a mission: \"Find something blue!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Drop in",
+            "prompt": "Put each found treasure in the basket!",
+            "icon": "ball"
+          },
+          {
+            "label": "Name it",
+            "prompt": "Hold it up and say: \"A blue cup!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Bring object", "Green!", "It is a green square."]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/faɪnd ˈsʌm.θɪŋ ɡriːn/ · /ə ˈjel.oʊ ˈsɜːr.kəl/",
+        "audio_ref": "audio/L1-U4-11.mp3",
+        "prop_tag_ar": "سلة صغيرة للبحث في الغرفة",
+        "tpr_and_props": "أرسلي الطفل في مهمة قصيرة ممتعة داخل الغرفة: 'Find something red!' أو 'Find a circle!' ليُحضرها في السلة.",
+        "teaching_notes": "هذا النشاط يدمج الألوان والأشكال ومفردات الوحدات السابقة (apple, cup, ball, book) في موقف حقيقي.",
+        "common_mistakes": "تجنبي جعل المهمة صعبة بأشياء بعيدة؛ اختاري ألواناً وأشكالاً متوفرة بوضوح أمام الطفل."
+      }
+    },
+    {
+      "card_id": "L1-U4-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.counting_animals",
+        "str.q.what_color",
+        "str.sent.i_see"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U4-12",
+        "illustration_brief": "Clean flat-vector illustration of a teacher and child kneeling together beside three little yellow ducks and two orange fish lined up in a row, counting with fingers. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling teacher and a young child kneeling warmly side by side pointing and counting three cute yellow toy ducks and two orange toy fish arranged neatly on a soft mat, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["how many", "what color", "I see", "ducks"],
+        "main_dialogue": "What do you see? I see ducks! How many? One, two, three! What color? Yellow!",
+        "play_steps": [
+          {
+            "label": "Spot",
+            "prompt": "Ask: \"What do you see?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Count",
+            "prompt": "Count them together: \"One, two, three ducks!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Describe",
+            "prompt": "Ask: \"What color?\" — \"Three yellow ducks!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Count on fingers",
+            "Three ducks!",
+            "I see three yellow ducks!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U4#L1-U4-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/haʊ ˈmen.i/ · /wʌt ˈkʌl.ɚ/ · /aɪ siː θriː ˈjel.oʊ dʌks/",
+        "audio_ref": "audio/L1-U4-12.mp3",
+        "prop_tag_ar": "٣ بطات صفراء وسمكتان برتقاليتان",
+        "tpr_and_props": "رتّبي ٢ إلى ٥ حيوانات لعبة على السجادة وأديري حواراً ثلاثياً مع الطفل: ماذا نرى؟ كم عددها؟ وما لونها؟",
+        "teaching_notes": "هذه البطاقة تتوّج المستوى الأول (Foundation) بالكامل، وتُمهّد طبيعياً للمستوى الثاني (How many? وPlural -s).",
+        "common_mistakes": "لا تتوقعي نطقاً كاملاً من المرة الأولى لـ 'three yellow ducks'؛ يكفي أن يجيب الطفل على كل سؤال بكلمة أو عبارة قصيرة."
+      }
+    }
+  ]
+}

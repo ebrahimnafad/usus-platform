@@ -4,79 +4,21 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@/components/studio/icons";
 import {
   MASTER_TAXONOMY,
   getAcquisitionLevels,
+  getUnitMapEntriesByLevel,
   getUnitsByLevel,
 } from "@/curriculum/english-catalog";
-import { BidiText, LtrIsolate } from "@/components/english/bidi-text";
+import { LtrIsolate } from "@/components/english/bidi-text";
 import { EnglishTopbar } from "@/components/english/EnglishTopbar";
-import { TeachingCardIllustration } from "@/components/english/TeachingCardIllustrations";
-import { getAvailableEnglishCardThumbMap } from "@/lib/english-card-art";
+import {
+  EnglishHubCardShell,
+  LEVEL_THEME,
+} from "@/components/english/EnglishHubCards";
 import { formatEasternNumber, toEasternArabicNumerals } from "@/lib/numerals";
 import type {
   AcquisitionLevel,
   AcquisitionLevelId,
   EnglishUnit,
-  TeachingCard,
 } from "@/domain/english-types";
-
-interface CardPalette {
-  artGradient: string;
-  badgeBg: string;
-  borderHover: string;
-  glowShadow: string;
-  buttonBg: string;
-  titleText: string;
-  subtitleText: string;
-}
-
-const LEVEL_THEME: Record<
-  AcquisitionLevelId,
-  CardPalette & { orderLabelAr: string }
-> = {
-  L1: {
-    orderLabelAr: "المستوى الأول",
-    artGradient: "radial-gradient(circle at 50% 40%, #FEF3C7, #E2EEF6)",
-    badgeBg: "bg-amber-500",
-    borderHover: "hover:border-amber-300",
-    glowShadow: "hover:shadow-[0_32px_60px_-24px_rgba(217,119,6,0.35)]",
-    buttonBg:
-      "bg-amber-600 hover:bg-amber-700 shadow-[0_12px_22px_-10px_rgba(217,119,6,0.7)]",
-    titleText: "text-amber-950",
-    subtitleText: "text-amber-700",
-  },
-  L2: {
-    orderLabelAr: "المستوى الثاني",
-    artGradient: "radial-gradient(circle at 50% 40%, #E0F2FE, #DCEAF5)",
-    badgeBg: "bg-sky-500",
-    borderHover: "hover:border-sky-300",
-    glowShadow: "hover:shadow-[0_32px_60px_-24px_rgba(2,132,199,0.35)]",
-    buttonBg:
-      "bg-sky-600 hover:bg-sky-700 shadow-[0_12px_22px_-10px_rgba(2,132,199,0.7)]",
-    titleText: "text-sky-950",
-    subtitleText: "text-sky-700",
-  },
-  L3: {
-    orderLabelAr: "المستوى الثالث",
-    artGradient: "radial-gradient(circle at 50% 40%, #D1FAE5, #E2EEF6)",
-    badgeBg: "bg-emerald-500",
-    borderHover: "hover:border-emerald-300",
-    glowShadow: "hover:shadow-[0_32px_60px_-24px_rgba(5,150,105,0.35)]",
-    buttonBg:
-      "bg-emerald-600 hover:bg-emerald-700 shadow-[0_12px_22px_-10px_rgba(5,150,105,0.7)]",
-    titleText: "text-emerald-950",
-    subtitleText: "text-emerald-700",
-  },
-};
-
-const UNIT_CARD_THEME: CardPalette = {
-  artGradient: "radial-gradient(circle at 50% 40%, #FFEDD5, #E2EEF6)",
-  badgeBg: "bg-orange-500",
-  borderHover: "hover:border-orange-300",
-  glowShadow: "hover:shadow-[0_32px_60px_-24px_rgba(234,88,12,0.35)]",
-  buttonBg:
-    "bg-orange-600 hover:bg-orange-700 shadow-[0_12px_22px_-10px_rgba(234,88,12,0.7)]",
-  titleText: "text-orange-950",
-  subtitleText: "text-orange-700",
-};
 
 function AcquisitionLevelVisualModel({
   levelId,
@@ -308,156 +250,32 @@ function AcquisitionLevelVisualModel({
   );
 }
 
-/**
- * Selects up to 3 representative cards across a Unit's deck (opening vocabulary,
- * early play object, and later functional phrase) for the fanned Unit preview.
- */
-function selectUnitPreviewCards(
-  cards: readonly TeachingCard[]
-): TeachingCard[] {
-  if (cards.length <= 3) return [...cards];
-  const preferredIndices = [0, 2, Math.min(8, cards.length - 1)];
-  const seen = new Set<number>();
-  return preferredIndices
-    .filter((idx) => {
-      if (seen.has(idx) || idx < 0 || idx >= cards.length) return false;
-      seen.add(idx);
-      return true;
-    })
-    .map((idx) => cards[idx]);
-}
-
-function UnitCardFannedPreview({
-  unit,
-  thumbMap,
-}: {
-  unit: EnglishUnit;
-  thumbMap: Record<string, string>;
-}): React.ReactElement {
-  const previewCards = selectUnitPreviewCards(unit.cards);
-
-  const transforms = [
-    "-rotate-12 translate-x-2 translate-y-1",
-    "z-10 -translate-y-1 scale-105",
-    "rotate-12 -translate-x-2 translate-y-1",
-  ];
-
-  return (
-    <div
-      data-unit-card-preview={unit.unit_id}
-      className="flex items-center justify-center"
-    >
-      {previewCards.map((card, idx) => {
-        const thumbSrc = thumbMap[card.card_id];
-        return (
-          <div
-            key={card.card_id}
-            className={`flex aspect-[3/4] w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-[#FFFDF8] shadow-md transition-transform duration-300 ${transforms[idx] ?? ""}`}
-          >
-            {thumbSrc ? (
-              <img
-                src={thumbSrc}
-                alt={card.front.illustration_brief}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <TeachingCardIllustration cardId={card.card_id} />
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-interface EnglishHubCardShellProps {
-  id?: string;
-  dataAttributes: Record<string, string>;
-  palette: CardPalette;
-  badgeContent: React.ReactNode;
-  statContent: React.ReactNode;
-  visualContent: React.ReactNode;
-  titleAr: string;
-  subtitleEn: string;
-  descriptionAr: string;
-  ctaContent: React.ReactNode;
-}
-
-function EnglishHubCardShell({
-  id,
-  dataAttributes,
-  palette,
-  badgeContent,
-  statContent,
-  visualContent,
-  titleAr,
-  subtitleEn,
-  descriptionAr,
-  ctaContent,
-}: EnglishHubCardShellProps): React.ReactElement {
-  return (
-    <div
-      id={id}
-      {...dataAttributes}
-      className={`group relative flex flex-col overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_24px_48px_-24px_rgba(30,60,100,0.38)] transition-all duration-300 hover:-translate-y-1 ${palette.borderHover} ${palette.glowShadow}`}
-    >
-      {/* Pastel Art Header matching GradeCard */}
-      <div
-        className="relative flex h-40 w-full flex-col justify-between overflow-hidden rounded-t-[32px] px-5 pt-4 pb-8"
-        style={{ background: palette.artGradient }}
-      >
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black text-white shadow-xs ${palette.badgeBg}`}
-          >
-            {badgeContent}
-          </span>
-
-          <div className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-extrabold text-slate-700 shadow-2xs">
-            {statContent}
-          </div>
-        </div>
-
-        <div className="relative z-10 flex flex-1 items-center justify-center pt-1 transition-transform duration-200 group-hover:scale-105">
-          {visualContent}
-        </div>
-      </div>
-
-      {/* Curved Lip Body */}
-      <div className="home-card-lip relative flex flex-1 flex-col justify-between bg-white px-6 pt-1 pb-6">
-        <div>
-          <h3 className={`mb-1 text-xl font-black ${palette.titleText}`}>
-            {titleAr}
-          </h3>
-          <p
-            className={`mb-1.5 text-xs font-extrabold ${palette.subtitleText}`}
-          >
-            <LtrIsolate lang="en">{subtitleEn}</LtrIsolate>
-          </p>
-          <p className="mb-5 line-clamp-2 text-xs leading-relaxed font-semibold text-slate-600">
-            <BidiText text={descriptionAr} />
-          </p>
-        </div>
-
-        {ctaContent}
-      </div>
-    </div>
-  );
+function formatLevelStatLabel(
+  authoredUnits: EnglishUnit[],
+  plannedTotal: number
+): string {
+  const totalCards = authoredUnits.reduce((sum, u) => sum + u.cards.length, 0);
+  if (authoredUnits.length === 0) {
+    return `${formatEasternNumber(plannedTotal)} وحدات مخططة • قيد الإعداد`;
+  }
+  if (authoredUnits.length < plannedTotal) {
+    return `${formatEasternNumber(authoredUnits.length)} من ${formatEasternNumber(plannedTotal)} وحدات • ${formatEasternNumber(totalCards)} بطاقة`;
+  }
+  return `${authoredUnits.length === 1 ? "وحدة واحدة" : `${formatEasternNumber(authoredUnits.length)} وحدات`} • ${formatEasternNumber(totalCards)} بطاقة`;
 }
 
 function AcquisitionLevelCard({
   level,
   units,
+  plannedTotal,
 }: {
   level: AcquisitionLevel;
   units: EnglishUnit[];
+  plannedTotal: number;
 }): React.ReactElement {
   const theme = LEVEL_THEME[level.id];
-  const totalCards = units.reduce((sum, u) => sum + u.cards.length, 0);
-  const statLabel =
-    units.length === 0
-      ? "قيد الإعداد"
-      : `${units.length === 1 ? "وحدة واحدة" : `${formatEasternNumber(units.length)} وحدات`} • ${formatEasternNumber(totalCards)} بطاقة`;
+  const hasAuthored = units.length > 0;
+  const statLabel = formatLevelStatLabel(units, plannedTotal);
 
   return (
     <EnglishHubCardShell
@@ -478,67 +296,19 @@ function AcquisitionLevelCard({
       subtitleEn={level.name}
       descriptionAr={level.focus_ar}
       ctaContent={
-        units.length > 0 ? (
-          <a
-            href={`#level-${level.id}-units`}
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-black text-white transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm ${theme.buttonBg}`}
-          >
-            <span>تصفح وحدات {theme.orderLabelAr}</span>
-            <ArrowLeftIcon size={16} />
-          </a>
-        ) : (
-          <div className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-slate-100 px-5 py-3 text-xs font-black text-slate-500 sm:text-sm">
-            <span>قريباً في هذا المستوى</span>
-          </div>
-        )
-      }
-    />
-  );
-}
-
-function UnitSummaryCard({
-  unit,
-  unitIndex,
-}: {
-  unit: EnglishUnit;
-  unitIndex: number;
-}): React.ReactElement {
-  const thumbMap = getAvailableEnglishCardThumbMap(unit.cards);
-  const sessionCount = unit.pacing?.length ?? 5;
-
-  return (
-    <EnglishHubCardShell
-      id={`unit-${unit.unit_id}`}
-      dataAttributes={{
-        "data-unit-id": unit.unit_id,
-        "data-unit-card": unit.unit_id.toLowerCase(),
-      }}
-      palette={UNIT_CARD_THEME}
-      badgeContent={
-        <>
-          <span>الوحدة {formatEasternNumber(unitIndex)}</span>
-          <span>·</span>
-          <LtrIsolate>{unit.unit_id}</LtrIsolate>
-        </>
-      }
-      statContent={
-        <>
-          <span>{formatEasternNumber(sessionCount)} جلسات</span>
-          <span className="text-slate-300">•</span>
-          <span>{formatEasternNumber(unit.cards.length)} بطاقة</span>
-        </>
-      }
-      visualContent={<UnitCardFannedPreview unit={unit} thumbMap={thumbMap} />}
-      titleAr={unit.title_ar}
-      subtitleEn={unit.title}
-      descriptionAr={unit.description_ar}
-      ctaContent={
         <Link
-          href={`/english/unit/${unit.unit_id}`}
-          aria-label={`تصفح بطاقات ${unit.title_ar}`}
-          className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-black text-white transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm ${UNIT_CARD_THEME.buttonBg}`}
+          href={`/english/level/${level.id}`}
+          className={
+            hasAuthored
+              ? `inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-black text-white transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm ${theme.buttonBg}`
+              : "inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-slate-100 px-5 py-3 text-xs font-black text-slate-700 transition-all duration-200 hover:bg-slate-200/70 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm"
+          }
         >
-          <span>تصفح بطاقات الوحدة</span>
+          <span>
+            {hasAuthored
+              ? `تصفح وحدات ${theme.orderLabelAr}`
+              : `استعرض خطة ${theme.orderLabelAr}`}
+          </span>
           <ArrowLeftIcon size={16} />
         </Link>
       }
@@ -546,19 +316,23 @@ function UnitSummaryCard({
   );
 }
 
+/**
+ * Spoken English Level Hub (/english).
+ * Displays the three Acquisition Levels (L1, L2, L3), linking each into /english/level/[levelId].
+ */
 export function EnglishLevelHub(): React.ReactElement {
   const levels = getAcquisitionLevels();
   const unitsByLevel = new Map(
     levels.map((level) => [level.id, getUnitsByLevel(level.id)])
   );
-  const activeLevels = levels.filter(
-    (level) => (unitsByLevel.get(level.id) ?? []).length > 0
+  const mapCountByLevel = new Map(
+    levels.map((level) => [level.id, getUnitMapEntriesByLevel(level.id).length])
   );
-  const totalActiveUnits = activeLevels.reduce(
+  const totalActiveUnits = levels.reduce(
     (sum, level) => sum + (unitsByLevel.get(level.id)?.length ?? 0),
     0
   );
-  const totalActiveCards = activeLevels.reduce(
+  const totalActiveCards = levels.reduce(
     (sum, level) =>
       sum +
       (unitsByLevel.get(level.id) ?? []).reduce(
@@ -684,54 +458,11 @@ export function EnglishLevelHub(): React.ReactElement {
                 key={level.id}
                 level={level}
                 units={unitsByLevel.get(level.id) ?? []}
+                plannedTotal={mapCountByLevel.get(level.id) ?? 0}
               />
             ))}
           </div>
         </section>
-
-        {/* ── Active Units Sections per Level ── */}
-        {activeLevels.map((level) => {
-          const units = unitsByLevel.get(level.id) ?? [];
-          const levelTheme = LEVEL_THEME[level.id];
-          return (
-            <section
-              key={level.id}
-              id={`level-${level.id}-units`}
-              aria-labelledby={`level-${level.id}-units-heading`}
-            >
-              <div className="mb-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h2
-                    id={`level-${level.id}-units-heading`}
-                    className="text-2xl font-black text-slate-900"
-                  >
-                    وحدات {levelTheme.orderLabelAr}
-                  </h2>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-black text-white shadow-2xs ${levelTheme.badgeBg}`}
-                  >
-                    <LtrIsolate lang="en">{`${level.id} · ${level.name}`}</LtrIsolate>
-                  </span>
-                </div>
-                <p className="mt-1 text-sm font-medium text-slate-500">
-                  اختر الوحدة لتصفح البطاقات التعليمية ذات الوجهين (
-                  <LtrIsolate>A6</LtrIsolate>) أو طباعتها أو فتح دليل المعلمة (
-                  <LtrIsolate>A4</LtrIsolate>)
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {units.map((unit, idx) => (
-                  <UnitSummaryCard
-                    key={unit.unit_id}
-                    unit={unit}
-                    unitIndex={idx + 1}
-                  />
-                ))}
-              </div>
-            </section>
-          );
-        })}
       </main>
     </div>
   );

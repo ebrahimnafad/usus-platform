@@ -1,0 +1,625 @@
+{
+  "unit_id": "L1-U2",
+  "level": "L1",
+  "title": "My Family & Home",
+  "title_ar": "عائلتي وبيتي",
+  "description_ar": "أفراد الأسرة وأثاث البيت وأدوات المائدة مع الإشارة والسؤال البسيط وروتين النوم.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Family Faces",
+      "title_ar": "أفراد العائلة",
+      "new_card_ids": ["L1-U2-01", "L1-U2-02", "L1-U2-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم أفراد الأسرة (Mom / Dad / baby / brother / sister) مع سؤال الإشارة التفاعلي Who is this? عبر الصور أو دمى الأصابع."
+    },
+    {
+      "session": 2,
+      "title": "Around the Home",
+      "title_ar": "أثاث البيت والأبواب",
+      "new_card_ids": ["L1-U2-04", "L1-U2-05", "L1-U2-06"],
+      "review_card_ids": ["L1-U2-01", "L1-U2-03"],
+      "focus_ar": "مراجعة سريعة لأفراد الأسرة، ثم ربط الكرسي والطاولة والسرير والباب والنافذة بفعلَي الفتح والإغلاق (open / close)."
+    },
+    {
+      "session": 3,
+      "title": "At the Table",
+      "title_ar": "على المائدة والطلب",
+      "new_card_ids": ["L1-U2-07", "L1-U2-08"],
+      "review_card_ids": ["L1-U2-04", "L1-U2-06"],
+      "focus_ar": "تقديم الكوب والملعقة (cup / spoon) وممارسة الطلب المهذّب الفعلي: Give me the cup, please."
+    },
+    {
+      "session": 4,
+      "title": "Pointing & Answering",
+      "title_ar": "الإشارة والسؤال",
+      "new_card_ids": ["L1-U2-09", "L1-U2-10"],
+      "review_card_ids": ["L1-U2-02", "L1-U2-05", "L1-U2-08"],
+      "focus_ar": "التمييز البصري بين القريب والبعيد (This / That) وإجراء حوار قصير حول ألبوم صور العائلة."
+    },
+    {
+      "session": 5,
+      "title": "Bedtime Routine",
+      "title_ar": "روتين النوم",
+      "new_card_ids": ["L1-U2-11", "L1-U2-12"],
+      "review_card_ids": ["L1-U2-04", "L1-U2-07", "L1-U2-10"],
+      "focus_ar": "تمثيل أفعال النوم والاستيقاظ (sleep / wake up) وجمع مفردات العائلة والبيت في روتين ما قبل النوم (Good night)."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "🖼️",
+      "label_ar": "صور عائلية أو دمى أصابع (أم، أب، طفل)",
+      "label_en": "Family photos or finger puppets"
+    },
+    {
+      "icon": "🪑",
+      "label_ar": "كرسي وطاولة الغرفة",
+      "label_en": "Room chair and table"
+    },
+    {
+      "icon": "🚪",
+      "label_ar": "باب أو علبة بغطاء للفتح والإغلاق",
+      "label_en": "Door or lidded box to open and close"
+    },
+    {
+      "icon": "🥄",
+      "label_ar": "كوب وملعقة آمنة للأطفال",
+      "label_en": "Child-safe cup and spoon"
+    },
+    {
+      "icon": "🛏️",
+      "label_ar": "وسادة أو بطانية صغيرة لتمثيل النوم",
+      "label_en": "Small pillow or blanket"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U2-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.fam.mom_dad_me", "str.sent.this_is_my"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-01",
+        "illustration_brief": "Clean flat-vector illustration of a smiling mother and father standing warmly side by side on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling mother in a soft coral top and a smiling father in a warm sky-blue shirt standing side by side, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["mom", "dad", "me"],
+        "main_dialogue": "This is Mom. This is Dad. And this is me!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to Mom! Now point to Dad!",
+            "icon": "point"
+          },
+          {
+            "label": "Show it",
+            "prompt": "Put your hand on your chest: \"Me!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"This is Mom! This is Dad!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point", "Mom! / Dad!", "This is Mom."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/mɑːm/ · /dæd/ · /miː/",
+        "audio_ref": "audio/L1-U2-01.mp3",
+        "prop_tag_ar": "صور العائلة أو دمى الأصابع",
+        "tpr_and_props": "استخدمي صورة عائلية أو دميتي أصابع، وأشيري إلى كل فرد بابتسامة واضحة ثم إلى نفسكِ عند قول 'me'.",
+        "teaching_notes": "اربطي الكلمة مباشرة بصورة الأم والأب الحقيقيَّين لدى الطفل؛ فالتعلّم العاطفي يثبّت المفردات بسرعة.",
+        "common_mistakes": "تجنبي الخلط بين 'me' و'I' بالشرح النظري؛ اكتفي بالإشارة إلى الصدر مع 'me!'."
+      }
+    },
+    {
+      "card_id": "L1-U2-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.fam.baby_sibling", "str.dem.this_that"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-02",
+        "illustration_brief": "Clean flat-vector illustration of a happy toddler sister, a friendly young brother, and a tiny baby wrapped in a soft blanket. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful young girl, a smiling young boy, and a cute baby wrapped in a pastel yellow blanket sitting together on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["baby", "sister", "brother"],
+        "main_dialogue": "Look! A baby! This is my sister. That is my brother.",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the tiny baby!",
+            "icon": "point"
+          },
+          {
+            "label": "Act it",
+            "prompt": "Rock your arms gently for the baby!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"A baby! My sister! My brother!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Rock arms", "Baby!", "This is my baby."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈbeɪ.bi/ · /ˈsɪs.tɚ/ · /ˈbrʌð.ɚ/",
+        "audio_ref": "audio/L1-U2-02.mp3",
+        "prop_tag_ar": "دمية طفل صغير",
+        "tpr_and_props": "احتضني دمية صغيرة وهزّيها برفق أثناء نطق 'baby'، ثم أشيري إلى صور الأخ والأخت.",
+        "teaching_notes": "نطق 'brother' يبدأ بصوت /b/ وليس /p/، وحرف 'th' فيه ينطق ذالاً لطيفة /ð/.",
+        "common_mistakes": "تجنبي مطالبة الطفل بنطق الكلمات الثلاث دفعة واحدة؛ ابدئي بـ 'baby' لأنها الأسهل نطقاً."
+      }
+    },
+    {
+      "card_id": "L1-U2-03",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.q.who_is_this",
+        "str.be.is",
+        "str.sent.this_is_my"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-03",
+        "illustration_brief": "Clean flat-vector illustration of a child pointing playfully at a framed family portrait showing a smiling mother. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A curious smiling child pointing with one finger toward a framed family photo showing a mother's smiling face, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["who", "this", "is"],
+        "pattern_chips": [
+          { "role": "Ask", "pattern": "Who is this?" },
+          { "role": "Answer", "pattern": "This is [Mom]." }
+        ],
+        "main_dialogue": "Who is this? This is Mom! Who is this? This is Dad!",
+        "play_steps": [
+          {
+            "label": "Ask it",
+            "prompt": "Cover half the photo and ask: \"Who is this?\"",
+            "icon": "point"
+          },
+          {
+            "label": "Reveal",
+            "prompt": "Uncover the face with a big smile!",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Answer together: \"This is Mom!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to face", "Mom!", "This is Mom."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/huː ɪz ðɪs/ · /ðɪs ɪz mɑːm/",
+        "audio_ref": "audio/L1-U2-03.mp3",
+        "prop_tag_ar": "صور عائلية مغطاة بورقة",
+        "tpr_and_props": "غطّي صورة أحد أفراد الأسرة بيدكِ، واسألي بنبرة فضول مرحة 'Who is this?' ثم اكشفيها.",
+        "teaching_notes": "كلمة 'Who' تبدأ بصوت /h/ وليس /w/، فالصوت الصحيح هو /huː/.",
+        "common_mistakes": "لا تشرحي الفرق بين 'Who' و'What' نظرياً؛ دعِي السؤال يتكرّر مع الأشخاص فقط ليلتقطه الطفل طبيعياً."
+      }
+    },
+    {
+      "card_id": "L1-U2-04",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.home.chair_table_bed", "str.dem.this_that"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-04",
+        "illustration_brief": "Clean flat-vector illustration of a cozy wooden chair, a small round table, and a tidy bed with a soft blue blanket. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A small rounded wooden chair, a clean round table, and a cozy child's bed with a soft blue blanket arranged neatly on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["chair", "table", "bed"],
+        "main_dialogue": "This is a chair. This is a table. That is a bed!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the chair, then the table, then the bed!",
+            "icon": "point"
+          },
+          {
+            "label": "Touch it",
+            "prompt": "Tap a real chair and a real table in the room!",
+            "icon": "chair"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Chair! Table! Bed!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Tap object", "Chair!", "This is a chair."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/tʃer/ · /ˈteɪ.bəl/ · /bed/",
+        "audio_ref": "audio/L1-U2-04.mp3",
+        "prop_tag_ar": "كرسي وطاولة الغرفة",
+        "tpr_and_props": "اطلبي من الطفل لمس الكرسي ثم الطاولة أثناء الترديد، وتمثيل النوم عند كلمة 'bed'.",
+        "teaching_notes": "استغلي الأثاث الحقيقي في الغرفة قبل العودة للبطاقة، فالحركة بين الأثاث تحافظ على تركيز الطفل.",
+        "common_mistakes": "انتبهي لنطق /tʃ/ في 'chair' بوضوح (مثل تش) لا بصوت /ʃ/ (ش)."
+      }
+    },
+    {
+      "card_id": "L1-U2-05",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.home.door_window", "str.q.what_is_it"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-05",
+        "illustration_brief": "Clean flat-vector illustration of a cheerful yellow wooden front door next to a bright blue-framed window showing sunny sky. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A friendly yellow wooden door with a round knob beside a clean blue-framed window showing soft sky and a cloud, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["door", "window"],
+        "main_dialogue": "What is it? It is a door! What is it? It is a window!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the real door and window in your room!",
+            "icon": "point"
+          },
+          {
+            "label": "Knock it",
+            "prompt": "Knock-knock on the door! Peek out the window!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"It is a door! It is a window!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Knock-knock", "Door!", "It is a door."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/dɔːr/ · /ˈwɪn.doʊ/",
+        "audio_ref": "audio/L1-U2-05.mp3",
+        "prop_tag_ar": "باب ونافذة الغرفة",
+        "tpr_and_props": "اطلبي من الطفل طرق الباب الحقيقي بلطف (knock-knock) ثم النظر عبر النافذة مع كلمة 'window'.",
+        "teaching_notes": "استخدمي سؤال 'What is it?' قبل الإجابة 'It is a...' لتعويد أذن الطفل على السؤال الوظيفي.",
+        "common_mistakes": "تجنبي إسقاط صوت الراء الأمريكية في نهاية 'door' (/dɔːr/)."
+      }
+    },
+    {
+      "card_id": "L1-U2-06",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.open_close", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-06",
+        "illustration_brief": "Clean flat-vector split illustration: left side shows a wooden door swinging open with warm sunlight; right side shows the door closed tight. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Split scene: on the left a wooden door swinging open with bright sunlight streaming in, on the right the same wooden door firmly closed, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["open", "close"],
+        "main_dialogue": "Open the door! Close the door! Open... close!",
+        "play_steps": [
+          {
+            "label": "Open",
+            "prompt": "Spread both arms wide: \"Open!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Close",
+            "prompt": "Clap your hands shut gently: \"Close!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Play with a box or book: \"Open! Close!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Open/close hands", "Open!", "Open the door."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈoʊ.pən/ · /kloʊz/",
+        "audio_ref": "audio/L1-U2-06.mp3",
+        "prop_tag_ar": "علبة بغطاء أو كتاب من الوحدة ١",
+        "tpr_and_props": "افتحي يديكِ أو علبة بغطاء عند 'open' وأغلقيهما عند 'close'، ويمكنكِ الربط بكتاب الوحدة الأولى (Open the book).",
+        "teaching_notes": "نهاية 'close' كفعل تنطق بصوت /z/ (زاي) وليس /s/، على عكس الصفة 'close' (قريب).",
+        "common_mistakes": "تجنبي السرعة الزائدة في اللعبة قبل أن يربط الطفل الحركة باللفظ الصحيح."
+      }
+    },
+    {
+      "card_id": "L1-U2-07",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.cup_spoon", "str.art.a_an"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-07",
+        "illustration_brief": "Clean flat-vector illustration of a cheerful sky-blue cup next to a rounded silver-gray spoon on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful rounded sky-blue drinking cup resting beside a shiny rounded silver spoon, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["cup", "spoon"],
+        "main_dialogue": "A cup! A spoon! This is my cup and my spoon.",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Point to the cup! Point to the spoon!",
+            "icon": "point"
+          },
+          {
+            "label": "Act it",
+            "prompt": "Pretend to stir with the spoon and sip from the cup!",
+            "icon": "cup"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"A cup! A spoon!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Mime stirring", "Spoon!", "A cup and a spoon."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kʌp/ · /spuːn/",
+        "audio_ref": "audio/L1-U2-07.mp3",
+        "prop_tag_ar": "كوب وملعقة حقيقية",
+        "tpr_and_props": "ضعي كوباً وملعقة حقيقيَّين أمام الطفل، ومثّلا التحريك بالملعقة ثم الشرب من الكوب.",
+        "teaching_notes": "تبدأ كلمة 'spoon' بصوتين ساكنين (/sp/)؛ انطقيها بسلاسة دون إضافة همزة مكسورة قبل السين.",
+        "common_mistakes": "تجنبي نطق 'spoon' كـ 'إسبون' — ابدئي بصوت السين مباشرةً متبوعاً بالباء."
+      }
+    },
+    {
+      "card_id": "L1-U2-08",
+      "card_type": "situation",
+      "taxonomy_refs": ["com.req.give_me", "com.social.please_thank_you"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-08",
+        "illustration_brief": "Clean flat-vector illustration of a smiling mother handing a blue cup across a small table to a polite happy child reaching out with open hands. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling mother warmly handing a sky-blue cup across a small table to a happy young child reaching out politely with open hands, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["give me", "please", "thank you"],
+        "main_dialogue": "Give me the cup, please. Here you go! Thank you!",
+        "play_steps": [
+          {
+            "label": "Reach",
+            "prompt": "Hold out both hands gently: \"Give me, please!\"",
+            "icon": "cup"
+          },
+          {
+            "label": "Swap",
+            "prompt": "Pass the cup and spoon back and forth!",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Give me the cup, please!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Open hands", "Please!", "Give me the cup, please."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈɡɪv miː ðə kʌp pliːz/ · /ˈθæŋk juː/",
+        "audio_ref": "audio/L1-U2-08.mp3",
+        "prop_tag_ar": "كوب وملعقة للتمرير",
+        "tpr_and_props": "امسكي الكوب أو الملعقة، وانتظري من الطفل مدّ يده وقول 'Please!' على الأقل قبل تسليمه.",
+        "teaching_notes": "نطق 'Give me' في الكلام الطبيعي السريع يأتي متصلاً بلطف، ومع 'please' يتحوّل لأسلوب طلب مهذّب.",
+        "common_mistakes": "تجنبي قبول 'Give me!' وحدها بدون 'please' في التمثيل؛ ذكّري الطفل بلطف بمدّ اليد وقول 'Please'."
+      }
+    },
+    {
+      "card_id": "L1-U2-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.dem.this_that",
+        "str.q.what_is_it",
+        "str.be.am_are"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-09",
+        "illustration_brief": "Clean flat-vector illustration of a child touching a nearby chair with one hand while pointing across the room toward a far yellow door. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling young child standing next to a wooden chair touching it with one hand, while pointing across the room toward a distant yellow door, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["this", "that", "here", "there"],
+        "pattern_chips": [
+          { "role": "Near", "pattern": "This is a [chair]." },
+          { "role": "Far", "pattern": "That is a [door]." }
+        ],
+        "main_dialogue": "This is a chair. That is a door! What is that? A window!",
+        "play_steps": [
+          {
+            "label": "Near",
+            "prompt": "Touch something close: \"This is a chair!\"",
+            "icon": "chair"
+          },
+          {
+            "label": "Far",
+            "prompt": "Point across the room: \"That is a door!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Switch near and far: \"This! ... That!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Touch / point far", "This! / That!", "That is a door."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ðɪs ɪz/ · /ðæt ɪz/",
+        "audio_ref": "audio/L1-U2-09.mp3",
+        "prop_tag_ar": "أثاث الغرفة القريب والبعيد",
+        "tpr_and_props": "اجلسي بجانب الطفل: المسَا الكرسي القريب مع 'This is a chair'، وأشيرَا بذراع ممدودة للباب البعيد مع 'That is a door'.",
+        "teaching_notes": "المسافة الجسدية (اللمس للقريب، ومدّ الذراع للبعيد) تُفهم الطفل الفرق بين This وThat دون أي شرح نحوي.",
+        "common_mistakes": "تجنبي شرح 'اسم إشارة للقريب واسم إشارة للبعيد' — اجعلي المسافة الحركية هي الشرح الوحيد."
+      }
+    },
+    {
+      "card_id": "L1-U2-10",
+      "card_type": "conversation",
+      "taxonomy_refs": ["com.conv.family_album", "str.q.who_is_this"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-10",
+        "illustration_brief": "Clean flat-vector illustration of a parent and child sitting together looking happily at an open family photo album with warm portraits. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling parent and young child sitting close together looking happily at an open photo album showing warm little family portraits, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["who", "mom", "dad", "baby"],
+        "main_dialogue": "Who is this? This is my mom! Who is that? That is my baby brother!",
+        "play_steps": [
+          {
+            "label": "Ask",
+            "prompt": "Point to a family photo: \"Who is this?\"",
+            "icon": "book"
+          },
+          {
+            "label": "Answer",
+            "prompt": "Let the child name the family member!",
+            "icon": "point"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Now the child points and asks YOU: \"Who is this?\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Point to photo", "My mom!", "This is my mom."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/huː ɪz ðɪs/ · /ðɪs ɪz maɪ mɑːm/",
+        "audio_ref": "audio/L1-U2-10.mp3",
+        "prop_tag_ar": "ألبوم صور العائلة",
+        "tpr_and_props": "تصفّحي ألبوم صور حقيقي مع الطفل، وتبادلا الأدوار بحيث يسألكِ الطفل أحياناً ويجيب أحياناً.",
+        "teaching_notes": "هذه البطاقة تجمع مفردات العائلة مع سؤال 'Who is this?' في حوار ثنائي طبيعي من دورين.",
+        "common_mistakes": "تجنبي تصحيح 'Mom' إلى 'This is my mom' بحدة؛ تقبّلي 'Mom!' ثم أعيدي صياغتها بابتسامة: 'Yes! This is my mom.'."
+      }
+    },
+    {
+      "card_id": "L1-U2-11",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.sleep_wake", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-11",
+        "illustration_brief": "Clean flat-vector split illustration: left side shows a child sleeping peacefully with eyes closed and hands under cheek; right side shows the child stretching awake with a big smile. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Split scene: on the left a peaceful young child sleeping with eyes closed and hands tucked under one cheek, on the right the same child stretching arms up happily wide awake, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["sleep", "wake up"],
+        "main_dialogue": "Shh... sleep! ... Ding-dong! Wake up!",
+        "play_steps": [
+          {
+            "label": "Sleep",
+            "prompt": "Put hands under your cheek, close eyes: \"Sleep!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Wake up",
+            "prompt": "Clap once and stretch arms high: \"Wake up!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Play Sleep / Wake up together!",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Close eyes / stretch", "Sleep!", "Wake up!"]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/sliːp/ · /weɪk ʌp/",
+        "audio_ref": "audio/L1-U2-11.mp3",
+        "prop_tag_ar": "وسادة أو بطانية صغيرة",
+        "tpr_and_props": "اخفضي صوتكِ مع 'Shh... sleep!' وضعي خدكِ على يديكِ، ثم صفّقي بلطف عند 'Wake up!' لينهض الطفل مبتسماً.",
+        "teaching_notes": "لعبة 'Sleep / Wake up' من أنجح ألعاب الـ TPR لتثبيت الأفعال المتضادة لدى الأطفال.",
+        "common_mistakes": "تجنبي نطق 'sleep' بهمزة في البداية؛ ابدئي بصوت /s/ متصلاً باللام."
+      }
+    },
+    {
+      "card_id": "L1-U2-12",
+      "card_type": "situation",
+      "taxonomy_refs": ["com.sit.bedtime_l1", "voc.home.chair_table_bed"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U2-12",
+        "illustration_brief": "Clean flat-vector illustration of a cozy bedroom at dusk with a smiling mother tucking a sleepy child into bed under a soft blue blanket, a warm moon outside the window. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cozy child's bedroom at bedtime with a smiling mother gently tucking a happy child into bed under a soft blue blanket, with a gentle crescent moon visible through the window, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["bed", "sleep", "good night"],
+        "main_dialogue": "Time for bed! Good night, Mom. Good night, Dad.",
+        "play_steps": [
+          {
+            "label": "Tuck in",
+            "prompt": "Pull up a pretend blanket: \"Time for bed!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Wave",
+            "prompt": "Wave softly to Mom and Dad!",
+            "icon": "wave"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Whisper together: \"Good night, Mom!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Wave softly", "Good night!", "Good night, Mom."]
+        },
+        "qr_target": "teacher-sheet-L1-U2#L1-U2-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/taɪm fɔːr bed/ · /ɡʊd naɪt/",
+        "audio_ref": "audio/L1-U2-12.mp3",
+        "prop_tag_ar": "وسادة أو بطانية صغيرة",
+        "tpr_and_props": "مثّلي تغطية دمية أو الطفل ببطانية صغيرة، ولوّحي بهدوء مع همس 'Good night, Mom!'.",
+        "teaching_notes": "استخدمي 'Good night' لوداع النوم الفعلي في المنزل ليتحوّل الإنجليزي إلى عادة عائلية دافئة.",
+        "common_mistakes": "تجنبي الخلط بين 'Good evening' (تحية المساء عند اللقاء) و'Good night' (وداع النوم)."
+      }
+    }
+  ]
+}

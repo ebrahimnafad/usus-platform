@@ -1,0 +1,653 @@
+{
+  "unit_id": "L1-U7",
+  "level": "L1",
+  "title": "Toys, Play & Turn-Taking",
+  "title_ar": "الألعاب واللعب معاً",
+  "description_ar": "ألعاب الطفل اليومية وأفعال اللعب والتوقّف والانطلاق مع تنظيم الدور والمشاركة.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "My Favorite Toys",
+      "title_ar": "ألعابي المفضلة",
+      "new_card_ids": ["L1-U7-01", "L1-U7-02", "L1-U7-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم أسماء الألعاب الأساسية (ball, blocks, teddy bear, drum, puzzle) عبر اللمس واللعب المباشر."
+    },
+    {
+      "session": 2,
+      "title": "Throw, Catch, Build & This/That",
+      "title_ar": "الرمي والالتقاط والبناء",
+      "new_card_ids": ["L1-U7-04", "L1-U7-05"],
+      "review_card_ids": ["L1-U7-01", "L1-U7-02"],
+      "focus_ar": "ممارسة أفعال اللعب الحركية (throw, catch, build) مع الإشارة للقريب والبعيد باستخدام This و That."
+    },
+    {
+      "session": 3,
+      "title": "Bubbles, Stop, Go & Wait",
+      "title_ar": "الفقاعات ولعبة التوقف والانطلاق",
+      "new_card_ids": ["L1-U7-06", "L1-U7-07", "L1-U7-08"],
+      "review_card_ids": ["L1-U7-03", "L1-U7-04"],
+      "focus_ar": "لعب فقاعات الصابون ولعبة الإشارة الحركية (Stop! / Go! / Wait!) مع أوامر اللفت والدعوة (Look! / Come here!)."
+    },
+    {
+      "session": 4,
+      "title": "Let's Play & Take Turns",
+      "title_ar": "هيّا نلعب ونتبادل الأدوار",
+      "new_card_ids": ["L1-U7-09", "L1-U7-10"],
+      "review_card_ids": ["L1-U7-05", "L1-U7-07"],
+      "focus_ar": "تشجيع الطفل على المبادرة بجملة Let's play! / Let's build! وتنظيم الدور بعبارة My turn / Your turn."
+    },
+    {
+      "session": 5,
+      "title": "Play & Share Together",
+      "title_ar": "المشاركة واللعب معاً",
+      "new_card_ids": ["L1-U7-11", "L1-U7-12"],
+      "review_card_ids": ["L1-U7-06", "L1-U7-08", "L1-U7-09", "L1-U7-10"],
+      "focus_ar": "موقف دحرجة الكرة والمشاركة، ثم حوار ختامي يجمع اللعب الجماعي وتبادل الأدوار وأوامر التوقف والانطلاق."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "⚽",
+      "label_ar": "كرة لينة ملوّنة للرمي والدحرجة",
+      "label_en": "Soft colorful ball for throwing and rolling"
+    },
+    {
+      "icon": "🧸",
+      "label_ar": "دبدوب محشو ومكعبات بناء خشبية",
+      "label_en": "Soft teddy bear and wooden building blocks"
+    },
+    {
+      "icon": "🥁",
+      "label_ar": "طبلة صغيرة أو أحجية خشبية (بازل)",
+      "label_en": "Small toy drum or chunky wooden puzzle"
+    },
+    {
+      "icon": "🫧",
+      "label_ar": "علبة فقاعات صابون للّعب التفاعلي",
+      "label_en": "Bottle of soap bubbles for interactive play"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U7-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.ball", "str.dem.this_that"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-01",
+        "illustration_brief": "Clean flat-vector illustration of a bright, cheerful bouncy ball with red, yellow, and sky-blue stripes resting on a soft cream playroom rug. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A bright bouncy playground ball with cheerful red, sunny yellow, and sky-blue curved stripes resting on a soft warm cream background (#FFFDF6) with a subtle gentle shadow underneath, centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["ball"],
+        "main_dialogue": "Look! A ball! Roll the ball! This is a ball!",
+        "play_steps": [
+          {
+            "label": "Tap & name",
+            "prompt": "Tap the ball and say: \"Ball!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Roll it",
+            "prompt": "Roll the ball back and forth on the floor!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"My ball! Your ball!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Roll the ball", "Ball!", "This is a ball."]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/bɔːl/",
+        "audio_ref": "audio/L1-U7-01.mp3",
+        "prop_tag_ar": "كرة لينة ملوّنة",
+        "tpr_and_props": "دحرجي الكرة نحو الطفل وقولي 'Ball!' ثم اطلبي منه دحرجتها إليكِ وهو يردد الكلمة.",
+        "teaching_notes": "اللام في نهاية 'ball' في الإنجليزية الأمريكية عميقة ومفخمة قليلاً (/bɔːl/).",
+        "common_mistakes": "تجنبي كسر حرف اللام أو إغلاق الفم بسرعة قبل صوت /ɔː/ الطويل."
+      }
+    },
+    {
+      "card_id": "L1-U7-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.blocks_teddy", "str.poss.my_your"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-02",
+        "illustration_brief": "Clean flat-vector illustration of a cozy caramel-brown teddy bear sitting next to a small colorful stack of red, yellow, and blue wooden blocks on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cuddly caramel-brown plush teddy bear with a friendly smile sitting next to a neat stack of three colorful wooden blocks (red, yellow, sky-blue) on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["blocks", "teddy bear"],
+        "main_dialogue": "My teddy bear! Look at my blocks!",
+        "play_steps": [
+          {
+            "label": "Hug & stack",
+            "prompt": "Hug the teddy bear! Stack three blocks!",
+            "icon": "move"
+          },
+          {
+            "label": "Point & name",
+            "prompt": "Point to the blocks! Point to the teddy bear!",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Teddy bear! Blocks!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hug teddy", "Teddy! Blocks!", "This is my teddy bear."]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/blɑːks/ · /ˈted.i ber/",
+        "audio_ref": "audio/L1-U7-02.mp3",
+        "prop_tag_ar": "دبدوب ومكعبات خشبية",
+        "tpr_and_props": "احتضنا الدبدوب عند 'Teddy bear!' ثم رصّا المكعبات واحداً فوق الآخر عند 'Blocks!'.",
+        "teaching_notes": "نطق 'blocks' بصيغة الجمع الطبيعي لأن الأطفال يلعبون عادةً بمجموعة مكعبات.",
+        "common_mistakes": "تجنبي إضافة همزة قبل 'bl' في 'blocks'؛ ابدئي بصوت الباء واللام متصلين."
+      }
+    },
+    {
+      "card_id": "L1-U7-03",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.noun.drum_puzzle_bubbles", "str.dem.this_that"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-03",
+        "illustration_brief": "Clean flat-vector illustration of a colorful toy drum with two wooden drumsticks beside a chunky four-piece wooden star-and-circle puzzle on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful red and yellow toy drum with two small wooden drumsticks resting beside a chunky wooden toddler shape puzzle on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["drum", "puzzle"],
+        "main_dialogue": "Boom, boom! A drum! And a puzzle!",
+        "play_steps": [
+          {
+            "label": "Tap the drum",
+            "prompt": "Tap the drum gently: \"Boom, boom! Drum!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Fit a piece",
+            "prompt": "Put one piece in the puzzle and say: \"Puzzle!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Drum! Puzzle!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Tap drum", "Drum!", "This is a drum."]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/drʌm/ · /ˈpʌz.əl/",
+        "audio_ref": "audio/L1-U7-03.mp3",
+        "prop_tag_ar": "طبلة صغيرة وأحجية (بازل)",
+        "tpr_and_props": "اضربي على الطبلة بلطف مع إيقاع 'Boom, boom, drum!' ثم ركّبا قطعة بازل واحدة معاً.",
+        "teaching_notes": "في 'puzzle' حرف z مزدوج وصوته /z/ واضح مع نهاية خفيفة /əl/.",
+        "common_mistakes": "تجنبي نطق 'drum' بضم الواو الممدودة؛ الفتحة قصيرة ومختصرة /ʌ/."
+      }
+    },
+    {
+      "card_id": "L1-U7-04",
+      "card_type": "action_concept",
+      "taxonomy_refs": [
+        "voc.verb.throw_catch_build",
+        "voc.noun.ball",
+        "voc.noun.blocks_teddy"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-04",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) happily tossing a bright red ball into the air next to a tall tower of colorful blocks. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, playfully throwing a bright red ball into the air with both hands raised beside a tall colorful tower of wooden blocks on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["throw", "catch", "build"],
+        "main_dialogue": "Throw the ball! Catch! Now let's build!",
+        "play_steps": [
+          {
+            "label": "Throw",
+            "prompt": "Gently toss the soft ball: \"Throw!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Catch",
+            "prompt": "Catch the ball with both hands: \"Catch!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Build",
+            "prompt": "Stack 3 blocks together: \"Build, build, build!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Toss & catch", "Throw! Catch!", "Throw the ball!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/θroʊ/ · /kætʃ/ · /bɪld/",
+        "audio_ref": "audio/L1-U7-04.mp3",
+        "prop_tag_ar": "كرة لينة ومكعبات بناء",
+        "tpr_and_props": "اقذفي الكرة بخفة وأنتِ تقولين 'Throw!' والتقطيها وأنتِ تقولين 'Catch!' ثم ابنيا برجاً عند 'Build!'.",
+        "teaching_notes": "تبدأ 'throw' بصوت الثاء /θ/ مع إخراج طرف اللسان بلطف ثم الراء المستديرة.",
+        "common_mistakes": "تجنبي نطق 'throw' بالسين أو التاء؛ مرّني اللسان على الثاء الخفيفة."
+      }
+    },
+    {
+      "card_id": "L1-U7-05",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.dem.this_that",
+        "voc.noun.ball",
+        "str.poss.my_your"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-05",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) hugging a brown teddy bear close to her chest while pointing across the room at a colorful ball. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, hugging a cute brown teddy bear close with one arm while pointing across the soft cream space toward a bright striped ball further away on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["this", "that"],
+        "main_dialogue": "This is my teddy. That is your ball!",
+        "pattern_chips": [
+          { "role": "Near", "pattern": "This is my [teddy]." },
+          { "role": "Far", "pattern": "That is your [ball]." },
+          { "role": "Show", "pattern": "This is a [block]." }
+        ],
+        "play_steps": [
+          {
+            "label": "Close (this)",
+            "prompt": "Hold a toy close and say: \"This is my teddy.\"",
+            "icon": "point"
+          },
+          {
+            "label": "Far (that)",
+            "prompt": "Point to a toy across the rug: \"That is your ball.\"",
+            "icon": "point"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Point to near and far toys: \"This! That!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hold vs point", "This! That!", "This is my teddy."]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ðɪs/ · /ðæt/",
+        "audio_ref": "audio/L1-U7-05.mp3",
+        "prop_tag_ar": "دبدوب في اليد وكرة في الطرف الآخر من الغرفة",
+        "tpr_and_props": "احتضني الدبدوب قريباً وقولي 'This!' ثم مدّي ذراعكِ بعيداً نحو الكرة وقولي 'That!'.",
+        "teaching_notes": "يتعلم الطفل المسافة (قريب = this / بعيد = that) بالإحساس الجسدي دون الحاجة لشرح نحوي.",
+        "common_mistakes": "تجنبي نطق 'this' و'that' بحرف /z/ أو /d/؛ كلاهما يبدأ بذال صريحة /ð/."
+      }
+    },
+    {
+      "card_id": "L1-U7-06",
+      "card_type": "vocabulary",
+      "taxonomy_refs": [
+        "voc.noun.drum_puzzle_bubbles",
+        "voc.verb.stop_go_wait"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-06",
+        "illustration_brief": "Clean flat-vector illustration of a bright yellow bubble wand with shimmering pastel rainbow soap bubbles floating upward on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A bright sunny-yellow bubble wand with seven translucent iridescent soap bubbles of different sizes floating joyfully upward on a soft warm cream background (#FFFDF6), centered with generous breathing room. 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["bubbles"],
+        "main_dialogue": "Look! Bubbles! Pop, pop, pop!",
+        "play_steps": [
+          {
+            "label": "Blow bubbles",
+            "prompt": "Blow bubbles and say: \"Look! Bubbles!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Pop them",
+            "prompt": "Pop the bubbles with one finger: \"Pop! Pop!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"More bubbles, please!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Pop bubbles", "Bubbles!", "Look! Bubbles!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈbʌb.əlz/",
+        "audio_ref": "audio/L1-U7-06.mp3",
+        "prop_tag_ar": "علبة فقاعات صابون",
+        "tpr_and_props": "انفخي الفقاعات ودعي الطفل يلاحقها ويفقعها بأصابعه وهو يردد 'Bubbles! Pop!'.",
+        "teaching_notes": "نشاط الفقاعات مثالي لطلب المزيد ('More bubbles, please!') ولإعادة تدوير الكلمات السابقة.",
+        "common_mistakes": "تجنبي كسر حرف الباء في 'bubbles'؛ الفتحة الأولى خفيفة جداً /ʌ/."
+      }
+    },
+    {
+      "card_id": "L1-U7-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.stop_go_wait", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-07",
+        "illustration_brief": "Flat-vector illustration of Lina (4yo girl, olive skin, two dark-brown puffs with coral ties, sky-blue tunic dress) frozen mid-step with a big giggle and both palms raised playfully in a stop-and-go freeze game. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful 4-year-old girl with olive skin, two dark-brown hair puffs with coral ties, wearing a sky-blue tunic dress, frozen playfully mid-step in a freeze-dance pose with both open hands raised and a happy giggle on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["stop", "go", "wait"],
+        "main_dialogue": "Go, go, go! ... Stop! ... Wait!",
+        "play_steps": [
+          {
+            "label": "Go!",
+            "prompt": "March or dance in place: \"Go, go, go!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Stop!",
+            "prompt": "Freeze like a statue when you hear: \"Stop!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Wait!",
+            "prompt": "Hold still for 3 seconds: \"Wait... wait... Go!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Freeze & move", "Stop! Go!", "Wait... Go!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/stɑːp/ · /ɡoʊ/ · /weɪt/",
+        "audio_ref": "audio/L1-U7-07.mp3",
+        "prop_tag_ar": "مساحة صغيرة للمشي والتوقف",
+        "tpr_and_props": "لعبة التجميد: يمشي الطفل أو يدور عند 'Go!' ويتجمد فوراً كالتمثال عند 'Stop!' وينتظر عند 'Wait!'.",
+        "teaching_notes": "تعلّم كلمات الضبط الحركي (Stop / Wait / Go) يساعد الطفل في اللعب الجماعي والحياة اليومية.",
+        "common_mistakes": "تجنبي إضافة همزة قبل 'st' في 'stop'؛ ابدئي بصوت السين ثم التاء مباشرة."
+      }
+    },
+    {
+      "card_id": "L1-U7-08",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["com.req.imperative", "voc.noun.ball"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-08",
+        "illustration_brief": "Flat-vector illustration of Zayd (4yo boy, olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) kneeling happily beside a colorful block castle, waving one hand to invite a friend over and pointing with the other. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy with olive skin, curly dark-brown hair, wearing an amber-yellow t-shirt and denim shorts, kneeling happily beside a colorful wooden block castle, waving one hand to beckon someone closer and pointing at the castle with the other on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["look", "come here", "sit down"],
+        "main_dialogue": "Come here! Sit down! Look at my castle!",
+        "play_steps": [
+          {
+            "label": "Beckon",
+            "prompt": "Wave your hand gently: \"Come here!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Sit together",
+            "prompt": "Pat the rug beside you: \"Sit down!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Show",
+            "prompt": "Point to a toy and say: \"Look!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Wave & pat rug", "Come here! Look!", "Come here and look!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/lʊk/ · /kʌm hɪr/ · /sɪt daʊn/",
+        "audio_ref": "audio/L1-U7-08.mp3",
+        "prop_tag_ar": "سجادة اللعب وبعض المكعبات",
+        "tpr_and_props": "اشيري بيدكِ للطفل 'Come here!' ثم اربتي على السجادة 'Sit down!' وأظهري له لعبة مفاجئة 'Look!'.",
+        "teaching_notes": "نطق 'look' بقصرة قصيرة /ʊ/، وليس مداً طويلاً مثل 'luke'.",
+        "common_mistakes": "تجنبي نطق الأوامر بنبرة حادة؛ استخدمي نبرة دافئة ودعوة للعب."
+      }
+    },
+    {
+      "card_id": "L1-U7-09",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.sent.lets_play", "voc.verb.throw_catch_build"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-09",
+        "illustration_brief": "Flat-vector illustration of Zayd and Lina sitting happily cross-legged across from each other on a soft rug, reaching together to place the top yellow block on a shared tower. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) and a 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) sitting cross-legged together on a cozy rug, smiling as they jointly place a yellow block atop a shared wooden tower on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["let's play", "let's build"],
+        "main_dialogue": "Let's play! Let's build a big tower!",
+        "pattern_chips": [
+          { "role": "Invite", "pattern": "Let's [play]!" },
+          { "role": "Build", "pattern": "Let's [build]!" },
+          { "role": "Action", "pattern": "Let's [roll the ball]!" }
+        ],
+        "play_steps": [
+          {
+            "label": "Invite",
+            "prompt": "Hold up two blocks and say: \"Let's build!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Play together",
+            "prompt": "Build a tower together block by block!",
+            "icon": "move"
+          },
+          {
+            "label": "Repeat",
+            "prompt": "Child invites you: \"Let's play!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Hold out toy", "Let's play!", "Let's build a tower!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/lets pleɪ/ · /lets bɪld/",
+        "audio_ref": "audio/L1-U7-09.mp3",
+        "prop_tag_ar": "مكعبات أو كرة للبدء باللعب",
+        "tpr_and_props": "في كل مرة تبدآن فيها نشاطاً، شجعي الطفل أن يرفع يديه بحماس ويقول 'Let's play!' أو 'Let's build!'.",
+        "teaching_notes": "صيغة 'Let's...' هي أسهل وألطف دعوة للمشاركة الجماعية في اللغة الإنجليزية للطفل.",
+        "common_mistakes": "تجنبي تفكيك 'let's' إلى 'let us'؛ الصيغة الطبيعية في الحديث اليومي هي 'let's'."
+      }
+    },
+    {
+      "card_id": "L1-U7-10",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.req.my_turn_your_turn",
+        "str.poss.my_your",
+        "voc.noun.drum_puzzle_bubbles"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-10",
+        "illustration_brief": "Flat-vector illustration of Zayd happily handing two wooden drumsticks over a red toy drum to Lina, who smiles and reaches out to take her turn. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) kindly handing two wooden drumsticks across a bright red toy drum to a smiling 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["my turn", "your turn"],
+        "main_dialogue": "My turn! Boom, boom! Now your turn!",
+        "play_steps": [
+          {
+            "label": "My turn",
+            "prompt": "Tap the drum twice: \"My turn!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Pass it",
+            "prompt": "Hand the drumstick to your child: \"Your turn!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Take turns",
+            "prompt": "Child taps and passes back: \"Your turn!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Pass drumstick",
+            "My turn! Your turn!",
+            "Now it is your turn!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/maɪ tɜːrn/ · /jʊr tɜːrn/",
+        "audio_ref": "audio/L1-U7-10.mp3",
+        "prop_tag_ar": "طبلة أو لعبة واحدة يتبادلانها",
+        "tpr_and_props": "اضربي الطبلة مرتين 'My turn!' ثم مرري العصا للطفل 'Your turn!' ليضرب مرتين ويعيدها.",
+        "teaching_notes": "نطق 'turn' بصوت /ɜːr/ ممدود مع التفاف خفيف للسان في الأمريكية.",
+        "common_mistakes": "تجنبي تحويل 'turn' إلى 'torn'؛ الصوت أقرب إلى /ɜːr/ مثل 'bird'."
+      }
+    },
+    {
+      "card_id": "L1-U7-11",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.conv.play_and_share",
+        "com.req.my_turn_your_turn",
+        "voc.noun.ball"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-11",
+        "illustration_brief": "Flat-vector illustration of Lina and Zayd sitting opposite each other on a cozy rug, rolling a bright striped ball back and forth with big happy smiles. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) and a smiling 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) sitting across from each other on a soft cream floor, happily rolling a colorful striped ball back and forth on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["ball", "my turn", "your turn", "thank you"],
+        "main_dialogue": "Roll the ball! Your turn! Thank you!",
+        "play_steps": [
+          {
+            "label": "Roll",
+            "prompt": "Roll the ball to your child: \"Your turn!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Catch & say",
+            "prompt": "Child catches and says: \"Thank you! My turn!\"",
+            "icon": "say"
+          },
+          {
+            "label": "Roll back",
+            "prompt": "Child rolls it back: \"Your turn!\"",
+            "icon": "move"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Roll ball", "Your turn!", "Thank you! Your turn!"]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/roʊl ðə bɔːl/ · /θæŋk juː/",
+        "audio_ref": "audio/L1-U7-11.mp3",
+        "prop_tag_ar": "كرة لينة للدحرجة على الأرض",
+        "tpr_and_props": "اجلسا متقابلين على الأرض ودحرجا الكرة ذهاباً وإياباً مع ترديد 'Your turn!' و'Thank you!'.",
+        "teaching_notes": "دمج عبارة الشكر 'Thank you!' من الوحدة ١ مع تبادل الأدوار يبني عادة تواصلية مهذبة.",
+        "common_mistakes": "تجنبي نسيان الـ 'thank you' أثناء حماس اللعب؛ ذكّري الطفل بنعومة عند استلام الكرة."
+      }
+    },
+    {
+      "card_id": "L1-U7-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "com.conv.toy_play",
+        "voc.verb.stop_go_wait",
+        "str.sent.lets_play",
+        "com.req.my_turn_your_turn"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U7-12",
+        "illustration_brief": "Flat-vector illustration of Zayd holding a yellow bubble wand blowing shimmering bubbles while Lina playfully catches them, surrounded by blocks and a teddy bear on a warm rug. Soft cream background, no text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful 4-year-old boy (olive skin, curly dark-brown hair, amber-yellow t-shirt, denim shorts) blowing shimmering soap bubbles from a yellow wand while a laughing 4-year-old girl (olive skin, two dark-brown hair puffs with coral ties, sky-blue tunic dress) reaches up to pop them, with wooden blocks and a brown teddy bear nearby on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": [
+          "let's play",
+          "bubbles",
+          "stop",
+          "go",
+          "my turn",
+          "your turn"
+        ],
+        "main_dialogue": "Let's play! Bubbles! Go, go, go! Stop! My turn! Your turn!",
+        "play_steps": [
+          {
+            "label": "Start",
+            "prompt": "Say together: \"Let's play with bubbles!\"",
+            "icon": "say"
+          },
+          {
+            "label": "Stop & Go",
+            "prompt": "Pop bubbles on \"Go!\" and freeze on \"Stop!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Pass the bubble wand: \"Your turn!\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Play together",
+            "Let's play! Go!",
+            "Let's play! Now your turn!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U7#L1-U7-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/lets pleɪ/ · /stɑːp ænd ɡoʊ/",
+        "audio_ref": "audio/L1-U7-12.mp3",
+        "prop_tag_ar": "فقاعات صابون ومكعبات لعب",
+        "tpr_and_props": "احتفلا بختام الوحدة بلعبة الفقاعات: الطفل يقول 'Let's play!' ثم تتناوبان النفخ والفرقعة مع 'Stop!' و'Go!'.",
+        "teaching_notes": "الحوار الختامي يجمع كل عناصر الوحدة (الدعوة، الألعاب، التوقف والانطلاق، وتبادل الدور) في لعب حر.",
+        "common_mistakes": "تجنبي تحويل الحوار إلى تسميع؛ اتركي اللعب يقود الكلام بشكل عفوي وممتع."
+      }
+    }
+  ]
+}

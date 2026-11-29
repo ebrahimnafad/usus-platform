@@ -9,6 +9,7 @@ import {
   getEnglishUnit,
 } from "@/curriculum/english-catalog";
 import { BidiText, LtrIsolate } from "@/components/english/bidi-text";
+import { LEVEL_THEME } from "@/components/english/EnglishHubCards";
 import { EnglishTopbar } from "@/components/english/EnglishTopbar";
 import { UnitCardDeck } from "@/components/english/TeachingCardView";
 import { EnglishTeacherSheetToolbar } from "@/components/english/EnglishTeacherSheetToolbar";
@@ -49,6 +50,7 @@ export default async function EnglishUnitPage({
   }
 
   const level = getAcquisitionLevel(unit.level);
+  const levelOrderLabelAr = LEVEL_THEME[unit.level].orderLabelAr;
   const cardArtMap = getAvailableEnglishCardArtMap(unit.cards);
   const sessionCount = unit.pacing?.length ?? 5;
 
@@ -63,15 +65,19 @@ export default async function EnglishUnitPage({
         segments={[
           { label: "الرئيسية", href: "/" },
           { label: "المحادثة الإنجليزية", href: "/english" },
+          {
+            label: `${levelOrderLabelAr} (${unit.level})`,
+            href: `/english/level/${unit.level}`,
+          },
           { label: `${unit.title_ar} (${unit.unit_id})` },
         ]}
         actions={
           <Link
-            href="/english"
+            href={`/english/level/${unit.level}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50"
           >
             <ArrowRightIcon size={14} />
-            <span>جميع المستويات والوحدات</span>
+            <span>وحدات {levelOrderLabelAr}</span>
           </Link>
         }
       />

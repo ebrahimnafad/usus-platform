@@ -1,0 +1,637 @@
+{
+  "unit_id": "L1-U3",
+  "level": "L1",
+  "title": "My Body & Feelings",
+  "title_ar": "جسمي ومشاعري",
+  "description_ar": "أعضاء الجسم والحركات الجسدية والمشاعر اليومية مع النظافة وروتين غسل اليدين.",
+  "card_size": "A6",
+  "print_layout": "4-up on A4",
+  "teacher_sheet_size": "A4",
+  "pacing": [
+    {
+      "session": 1,
+      "title": "Body Parts & Movement",
+      "title_ar": "أعضاء الجسم والحركة",
+      "new_card_ids": ["L1-U3-01", "L1-U3-02", "L1-U3-03"],
+      "review_card_ids": [],
+      "focus_ar": "تقديم أعضاء الوجه والجسم (head, hands, eyes, nose, mouth, ears) عبر اللمس والتقليد ثم ربطها بأفعال الحركة (clap / jump / touch)."
+    },
+    {
+      "session": 2,
+      "title": "Feelings & Checking In",
+      "title_ar": "المشاعر والسؤال عن الحال",
+      "new_card_ids": ["L1-U3-04", "L1-U3-05", "L1-U3-06"],
+      "review_card_ids": ["L1-U3-01", "L1-U3-03"],
+      "focus_ar": "تمثيل المشاعر بالوجه والجسم (happy / sad / hungry) ثم إدخال نمط I am... وسؤال How are you? في حوار قصير."
+    },
+    {
+      "session": 3,
+      "title": "Hot, Cold & Me/You",
+      "title_ar": "الحار والبارد وتبادل الانتباه",
+      "new_card_ids": ["L1-U3-07", "L1-U3-08"],
+      "review_card_ids": ["L1-U3-02", "L1-U3-05"],
+      "focus_ar": "مقارنة الإحساس بالحرارة والبرودة (hot / cold) وتوجيه الانتباه باستخدام ضمائر المفعول (Look at me / Look at you / it)."
+    },
+    {
+      "session": 4,
+      "title": "Clean Hands Routine",
+      "title_ar": "النظافة وغسل اليدين",
+      "new_card_ids": ["L1-U3-09", "L1-U3-10"],
+      "review_card_ids": ["L1-U3-01", "L1-U3-07"],
+      "focus_ar": "التمييز البصري بين النظيف والمتسخ (clean / dirty) وممارسة خطوات غسل اليدين وتجفيفهما باللغة الإنجليزية."
+    },
+    {
+      "session": 5,
+      "title": "Routine & Body Play",
+      "title_ar": "الروتين اليومي ولعبة الحركة",
+      "new_card_ids": ["L1-U3-11", "L1-U3-12"],
+      "review_card_ids": ["L1-U3-03", "L1-U3-06", "L1-U3-10"],
+      "focus_ar": "تطبيق روتين الترتيب بعد اللعب (Clean up) ثم جمع مفردات الجسم والمشاعر في لعبة قيادة وتبادل أدوار (Look at me / How are you?)."
+    }
+  ],
+  "unit_props": [
+    {
+      "icon": "🪞",
+      "label_ar": "مرآة يد صغيرة آمنة",
+      "label_en": "Small child-safe hand mirror"
+    },
+    {
+      "icon": "🧼",
+      "label_ar": "صابون ومنشفة صغيرة لليدين",
+      "label_en": "Soap and small hand towel"
+    },
+    {
+      "icon": "🧊",
+      "label_ar": "مكعب ثلج أو كوب ماء بارد وآخر دافئ",
+      "label_en": "Cold cup and warm cup (safe touch)"
+    },
+    {
+      "icon": "🧸",
+      "label_ar": "دمية لتمثيل المشاعر وغسل اليدين",
+      "label_en": "Plush toy for feelings and washing up"
+    },
+    {
+      "icon": "🧺",
+      "label_ar": "سلة ألعاب لروتين الترتيب",
+      "label_en": "Toy basket for clean-up routine"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "L1-U3-01",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.body.head_hands_eyes", "str.poss.my_your"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-01",
+        "illustration_brief": "Clean flat-vector illustration of a joyful child tapping their head while raising one open hand with bright smiling eyes on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful young child with bright expressive eyes gently touching the top of their head with one hand and waving the other open hand forward, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["head", "hands", "eyes"],
+        "main_dialogue": "My head! My hands! My eyes! Touch your head.",
+        "play_steps": [
+          {
+            "label": "Touch",
+            "prompt": "Put both hands on your head: \"My head!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Show",
+            "prompt": "Wiggle your ten fingers: \"My hands!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Blink twice and say: \"My eyes!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Touch head/hands", "Hands!", "My hands!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-01"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/hed/ · /hændz/ · /aɪz/",
+        "audio_ref": "audio/L1-U3-01.mp3",
+        "prop_tag_ar": "مرآة يد صغيرة",
+        "tpr_and_props": "قفي أمام المرآة مع الطفل، والمسَا الرأس واليدين والعينين بالتزامن مع الكلمات دون استعجال.",
+        "teaching_notes": "الجمع في 'hands' و'eyes' ينطق بصوت /z/ ناعم في النهاية، لذا قدّميهما بصيغتهما الطبيعية المزدوجة.",
+        "common_mistakes": "تجنبي الخلط بين 'head' و'hand' في السمع؛ أبرزي حركة مد اليد للأمام مع 'hands' ولمس الرأس مع 'head'."
+      }
+    },
+    {
+      "card_id": "L1-U3-02",
+      "card_type": "vocabulary",
+      "taxonomy_refs": ["voc.body.nose_mouth_ears", "str.sent.this_is_my"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-02",
+        "illustration_brief": "Clean flat-vector close-up portrait of a smiling child pointing playfully to their nose with clear rounded ears and happy mouth. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A friendly close-up portrait of a smiling young child pointing playfully to their nose while showing clear ears and a happy mouth, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["nose", "mouth", "ears"],
+        "main_dialogue": "This is my nose! This is my mouth! These are my ears!",
+        "play_steps": [
+          {
+            "label": "Find it",
+            "prompt": "Beep-beep! Gently tap your nose!",
+            "icon": "point"
+          },
+          {
+            "label": "Act it",
+            "prompt": "Cup your hands behind your ears and listen!",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"Nose! Mouth! Ears!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Tap nose", "Nose!", "This is my nose."]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-02"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/noʊz/ · /maʊθ/ · /ɪrz/",
+        "audio_ref": "audio/L1-U3-02.mp3",
+        "prop_tag_ar": "مرآة يد أو دمية",
+        "tpr_and_props": "استخدمي لعبة 'Beep-beep on your nose!' أو أشيري إلى أنف الدمية وفمها وأذنيها ليقلّدكِ الطفل.",
+        "teaching_notes": "نهاية 'mouth' تنطق ثاءً واضحة /θ/ بإخراج طرف اللسان بلطف، بينما 'nose' تنتهي بصوت /z/.",
+        "common_mistakes": "تجنبي نطق 'mouth' بسين أو تاء؛ دعي الطفل يلاحظ حركة اللسان في المرآة بمرح دون ضغط."
+      }
+    },
+    {
+      "card_id": "L1-U3-03",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.verb.clap_jump_touch", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-03",
+        "illustration_brief": "Clean flat-vector illustration of a lively child jumping joyfully in mid-air while clapping both hands together above a soft shadow. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. An energetic smiling child jumping joyfully off the ground while clapping both hands together, with a soft oval shadow underneath, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["clap", "jump", "touch"],
+        "main_dialogue": "Clap your hands! Jump up high! Touch your nose!",
+        "play_steps": [
+          {
+            "label": "Clap",
+            "prompt": "Clap, clap, clap your hands together!",
+            "icon": "move"
+          },
+          {
+            "label": "Jump",
+            "prompt": "Count one, two, three — JUMP!",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Call out: \"Clap! Jump! Touch your head!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Clap or jump", "Jump!", "Clap your hands!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-03"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/klæp/ · /dʒʌmp/ · /tʌtʃ/",
+        "audio_ref": "audio/L1-U3-03.mp3",
+        "prop_tag_ar": "مساحة آمنة للقفز",
+        "tpr_and_props": "قودِي حركة التصفيق والقفز ولمس الرأس بإيقاع مرح: 'Clap, clap! Jump! Touch your eyes!'.",
+        "teaching_notes": "دمج الأفعال الحركية مع أعضاء الجسم من البطاقتين ٠١ و٠٢ يثبّت كلتيهما في الذاكرة الحركية.",
+        "common_mistakes": "تجنبي إصدار الأوامر بسرعة متلاحقة؛ امنحي الطفل ثانيتين للاستجابة الجسدية قبل الأمر التالي."
+      }
+    },
+    {
+      "card_id": "L1-U3-04",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.feel.happy_sad_hungry", "str.be.am_are"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-04",
+        "illustration_brief": "Clean flat-vector trio illustration showing three expressive child faces: a beaming happy smile, a gentle teary sad face, and a hungry child rubbing their tummy thinking of an apple. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Three side-by-side circular portrait vignettes of a child showing feelings: left beaming happy smile, middle gentle pouting sad face, right child rubbing their tummy cheerfully imagining a red apple, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["happy", "sad", "hungry"],
+        "main_dialogue": "Look! Happy! Aw, sad! Mmm, hungry!",
+        "play_steps": [
+          {
+            "label": "Happy",
+            "prompt": "Show your biggest smile: \"Happy!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Sad & Hungry",
+            "prompt": "Make a sad face, then rub your tummy: \"Hungry!\"",
+            "icon": "apple"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Match each face and say: \"Happy! Sad! Hungry!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Make the face", "Happy!", "I am happy!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-04"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈhæp.i/ · /sæd/ · /ˈhʌŋ.ɡri/",
+        "audio_ref": "audio/L1-U3-04.mp3",
+        "prop_tag_ar": "مرآة يد أو دمية",
+        "tpr_and_props": "بالغي بلطف في تعبيرات الوجه أمام المرآة، وافركي بطنكِ مع كلمة 'hungry' قبل وقت الوجبة.",
+        "teaching_notes": "نطق 'happy' يبدأ بصوت /h/ مسموع وخفيف؛ و'hungry' تنتهي بصوت /ɡri/ وليس /ɡi/.",
+        "common_mistakes": "تجنبي اختصار المشاعر في صور جامدة — اربطي 'hungry' بوقت الجوع الحقيقي قبل الأكل."
+      }
+    },
+    {
+      "card_id": "L1-U3-05",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": [
+        "str.sent.i_am_feeling",
+        "str.pron.i_you",
+        "str.be.am_are"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-05",
+        "illustration_brief": "Clean flat-vector illustration of a cheerful child placing both hands gently over their heart with a warm sunny glow around them. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A joyful young child placing both hands softly on their chest with a bright warm smile and gentle golden rays behind them, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["I am", "happy", "sad", "hungry"],
+        "pattern_chips": [
+          { "role": "Express", "pattern": "I am [happy]." },
+          { "role": "Swap", "pattern": "I am [hungry]." }
+        ],
+        "main_dialogue": "I am happy! Are you happy? Yes! I am hungry!",
+        "play_steps": [
+          {
+            "label": "Point to self",
+            "prompt": "Tap your chest gently: \"I am...\"",
+            "icon": "point"
+          },
+          {
+            "label": "Act feeling",
+            "prompt": "Pick a feeling face and show it!",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Say together: \"I am happy!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Tap chest + smile", "Happy!", "I am happy!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-05"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/aɪ æm ˈhæp.i/ · /aɪm ˈhʌŋ.ɡri/",
+        "audio_ref": "audio/L1-U3-05.mp3",
+        "prop_tag_ar": "بطاقة المشاعر (٠٤)",
+        "tpr_and_props": "ضعي يدكِ على صدركِ مع 'I am...' ثم اختاري وجهاً من البطاقة ٠٤ ليكمل الطفل الصفة.",
+        "teaching_notes": "اسمحي للطفل بسماع الصيغتين الطبيعيتين 'I am happy' و'I'm happy' دون شرح الاختصار.",
+        "common_mistakes": "تجنبي تصحيح 'I happy' بنبرة سلبية؛ بل أعِديه مبتسمة: 'Yes! I am happy!'."
+      }
+    },
+    {
+      "card_id": "L1-U3-06",
+      "card_type": "conversation",
+      "taxonomy_refs": ["com.feel.how_are_you", "str.sent.i_am_feeling"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-06",
+        "illustration_brief": "Clean flat-vector illustration of two friendly children waving hello face-to-face with warm bright smiles on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Two friendly young children standing face to face waving warmly at each other with cheerful expressions, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["how are you", "I'm happy", "good"],
+        "main_dialogue": "Hello! How are you? I'm happy! How are you? I'm good!",
+        "play_steps": [
+          {
+            "label": "Wave",
+            "prompt": "Wave with the puppet: \"Hello! How are you?\"",
+            "icon": "wave"
+          },
+          {
+            "label": "Answer",
+            "prompt": "Show your feeling: \"I'm happy!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Ask back",
+            "prompt": "Point to your partner: \"How are you?\"",
+            "icon": "switch"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Wave + smile", "Happy!", "I'm happy!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-06"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/haʊ ɑːr juː/ · /aɪm ˈhæp.i/",
+        "audio_ref": "audio/L1-U3-06.mp3",
+        "prop_tag_ar": "دمية يد للتحية",
+        "tpr_and_props": "استخدمي دمية اليد لتسأل الطفل كل صباح: 'Hello! How are you?' ثم تبدّل الأدوار ليجيب الطفل ويسأل الدمية.",
+        "teaching_notes": "شجّعي الطفل في نهاية هذه الجلسة على عدم الاكتفاء بـ 'Fine' فقط، بل التنويع بين 'I'm happy!' و'I'm hungry!'.",
+        "common_mistakes": "تجنبي تحفيظ الرد الآلي 'I'm fine, thank you, and you?'؛ اجعلي السؤال مرتبطاً بشعور الطفل الحقيقي."
+      }
+    },
+    {
+      "card_id": "L1-U3-07",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.hot_cold", "str.pron.it", "str.be.is"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-07",
+        "illustration_brief": "Clean flat-vector split illustration: left side shows a warm steaming orange mug with gentle steam swirls; right side shows a frosty blue ice cube with cool sparkles. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Split scene: on the left a cozy warm orange mug with soft white steam rising, on the right a cool sky-blue ice cube with gentle frosty sparkles, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["hot", "cold", "it is"],
+        "main_dialogue": "Ooh! It is hot! Brr! It is cold!",
+        "play_steps": [
+          {
+            "label": "Hot",
+            "prompt": "Fan your face with your hand: \"Ooh, hot!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Cold",
+            "prompt": "Hug your arms and shiver: \"Brr, cold!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Touch the warm or cool cup: \"It is hot! It is cold!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Fan / shiver", "Hot! / Cold!", "It is cold."]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-07"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/hɑːt/ · /koʊld/ · /ɪt ɪz/",
+        "audio_ref": "audio/L1-U3-07.mp3",
+        "prop_tag_ar": "كوب بارد وآخر دافئ بأمان",
+        "tpr_and_props": "المسا خارج كوب بارد وآخر دافئ برفق، ومثّلا الارتجاف 'Brr, cold!' والنفخ اللطيف 'Ooh, hot!'.",
+        "teaching_notes": "ضمير غير العاقل 'it' يظهر طبيعياً هنا لوصف الجو أو الطعام: 'It is hot'، 'It is cold'.",
+        "common_mistakes": "انتبهي لفتح الفم في 'hot' باللهجة الأمريكية (/hɑːt/) وعدم تفخيم اللام في 'cold' (/koʊld/)."
+      }
+    },
+    {
+      "card_id": "L1-U3-08",
+      "card_type": "grammar_pattern",
+      "taxonomy_refs": ["str.obj.me_you", "str.pron.it", "voc.verb.look_point"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-08",
+        "illustration_brief": "Clean flat-vector illustration of a smiling child standing proudly balancing a small toy ball on one hand while another friend watches cheerfully. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A proud smiling child showing off a colorful ball held up high while a friend looks closely and claps happily, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["me", "you", "it"],
+        "pattern_chips": [
+          { "role": "Self", "pattern": "Look at me!" },
+          { "role": "Friend", "pattern": "Look at you!" }
+        ],
+        "main_dialogue": "Look at me! Look at you! Look at it!",
+        "play_steps": [
+          {
+            "label": "Me",
+            "prompt": "Do a silly pose and call: \"Look at me!\"",
+            "icon": "wave"
+          },
+          {
+            "label": "You",
+            "prompt": "Clap for your child's pose: \"Look at you!\"",
+            "icon": "point"
+          },
+          {
+            "label": "It",
+            "prompt": "Roll a ball and point: \"Look at it!\"",
+            "icon": "ball"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Strike a pose", "Me!", "Look at me!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-08"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈlʊk æt miː/ · /ˈlʊk æt juː/ · /ˈlʊk æt ɪt/",
+        "audio_ref": "audio/L1-U3-08.mp3",
+        "prop_tag_ar": "كرة أو دمية",
+        "tpr_and_props": "اقفزي قفزة مرحة وقولي 'Look at me!' ثم اطلبي من الطفل القيام بحركة ليقول 'Look at me!' وأنتِ تصفقين بـ 'Look at you!'.",
+        "teaching_notes": "ضمائر المفعول (me / you / it) تدخل تلقائياً بعد 'Look at' دون أي حاجة لمصطلحات نحوية.",
+        "common_mistakes": "تجنبي قول 'Look me!' بدون 'at'؛ حافظي على العبارة كاملة ومتصلة 'Look at me!'."
+      }
+    },
+    {
+      "card_id": "L1-U3-09",
+      "card_type": "action_concept",
+      "taxonomy_refs": ["voc.adj.clean_dirty", "str.be.is"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-09",
+        "illustration_brief": "Clean flat-vector split illustration: left side shows two playful hands with brown mud spots; right side shows two sparkling clean hands with tiny soap bubbles. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. Split scene: on the left two child hands with playful brown mud smudges, on the right two bright clean child hands surrounded by gentle shiny soap bubbles, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["clean", "dirty"],
+        "main_dialogue": "Uh-oh! Dirty hands! Scrub, scrub! Now clean hands!",
+        "play_steps": [
+          {
+            "label": "Dirty",
+            "prompt": "Hold out hands with a funny face: \"Dirty!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Clean",
+            "prompt": "Rub hands together like washing, then shine: \"Clean!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Check your hands: \"Dirty! ... Clean!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Show hands", "Clean!", "Clean hands!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-09"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kliːn/ · /ˈdɜːr.t̬i/",
+        "audio_ref": "audio/L1-U3-09.mp3",
+        "prop_tag_ar": "دمية أو مناديل للتمثيل",
+        "tpr_and_props": "ضعي نقطة صغيرة من الصلصال أو امسكي يدي الدمية لتمثيل 'dirty'، ثم امسحيهما لتظهرا 'clean!'.",
+        "teaching_notes": "نطق 'dirty' بالأمريكية يحتوي على راء ملوّنة /ɜːr/ وتاء خفيفة /t̬/.",
+        "common_mistakes": "تجنبي تعنيف الطفل عند قول 'dirty'؛ اجعليها كلمة وصف محايدة وممتعة في اللعب."
+      }
+    },
+    {
+      "card_id": "L1-U3-10",
+      "card_type": "situation",
+      "taxonomy_refs": [
+        "com.sit.wash_up_l1",
+        "voc.routine.classroom",
+        "com.social.please_thank_you"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-10",
+        "illustration_brief": "Clean flat-vector illustration of a happy child washing foamy soapy hands under a running blue water faucet at a kid-sized sink. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A smiling young child washing soapy bubble-covered hands under gentle running water from a sink faucet with a soft towel hanging nearby, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["wash hands", "soap", "dry hands"],
+        "main_dialogue": "Wash your hands! Scrub with soap. Dry your hands. Clean!",
+        "play_steps": [
+          {
+            "label": "Wash",
+            "prompt": "Rub soapy palms together: \"Wash, wash, wash!\"",
+            "icon": "cup"
+          },
+          {
+            "label": "Dry",
+            "prompt": "Pat hands with a soft towel: \"Dry your hands!\"",
+            "icon": "move"
+          },
+          {
+            "label": "Say it",
+            "prompt": "Show shiny hands: \"Clean hands! Thank you!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Rub & pat hands",
+            "Wash hands!",
+            "Wash your hands, please."
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-10"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/wɑːʃ jʊr hændz/ · /draɪ jʊr hændz/",
+        "audio_ref": "audio/L1-U3-10.mp3",
+        "prop_tag_ar": "صابون ومنشفة صغيرة",
+        "tpr_and_props": "مارسي هذه البطاقة عند المغسلة الحقيقية قبل الأكل أو بعد الرسم ليسمع الطفل العبارات في سياقها الفعلي.",
+        "teaching_notes": "تحققي من وضوح صوت /ʃ/ في 'wash' و/s/ في 'soap'.",
+        "common_mistakes": "تجنبي تحويل وقت غسل اليدين إلى امتحان؛ ردّدي الخطوات بإيقاع لطيف بينما تغسلان معاً."
+      }
+    },
+    {
+      "card_id": "L1-U3-11",
+      "card_type": "situation",
+      "taxonomy_refs": ["voc.routine.classroom", "com.req.imperative"],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-11",
+        "illustration_brief": "Clean flat-vector illustration of a smiling child placing a colorful ball and a picture book neatly into a woven toy basket on a soft cream background. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A cheerful young child neatly placing a striped playground ball and a picture book into a warm woven toy basket, centered with generous breathing room on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["clean up", "put away", "good job"],
+        "main_dialogue": "Time to clean up! Put the ball away. Good job!",
+        "play_steps": [
+          {
+            "label": "Spot",
+            "prompt": "Point to a toy on the floor!",
+            "icon": "point"
+          },
+          {
+            "label": "Put away",
+            "prompt": "Drop it neatly in the basket: \"Clean up!\"",
+            "icon": "ball"
+          },
+          {
+            "label": "Cheer",
+            "prompt": "High-five together: \"Good job!\"",
+            "icon": "wave"
+          }
+        ],
+        "support_ladder": {
+          "steps": ["Put toy in basket", "Clean up!", "Time to clean up!"]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-11"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/kliːn ʌp/ · /pʊt əˈweɪ/ · /ɡʊd dʒɑːb/",
+        "audio_ref": "audio/L1-U3-11.mp3",
+        "prop_tag_ar": "سلة ألعاب وكرة وكتاب",
+        "tpr_and_props": "في نهاية كل جلسة، غنّي بنغمة خفيفة 'Clean up, clean up!' وجمعَا الألعاب معاً في السلة.",
+        "teaching_notes": "عبارة 'clean up' متصلة النطق (/kliːˈnʌp/)؛ استغليها لإعادة تدوير كلمات ball وbook من الوحدة الأولى.",
+        "common_mistakes": "تجنبي استخدام 'Clean up!' كأمر صارم؛ حوّليها إلى سباق لطيف ومشترك."
+      }
+    },
+    {
+      "card_id": "L1-U3-12",
+      "card_type": "conversation",
+      "taxonomy_refs": [
+        "voc.verb.clap_jump_touch",
+        "com.feel.how_are_you",
+        "str.obj.me_you"
+      ],
+      "front": {
+        "text_free": true,
+        "corner_id": "L1-U3-12",
+        "illustration_brief": "Clean flat-vector illustration of a teacher and child playing a joyful copycat movement game, both touching their ears with big happy smiles. No text.",
+        "image_prompt": "Warm flat-vector children's book illustration, soft rounded shapes, gentle matte texture, no harsh black outlines. A warm smiling teacher and a joyful young child facing each other playing a mirror movement game, both playfully touching their ears with big smiles, centered on a soft warm cream background (#FFFDF6). 3:4 vertical portrait aspect ratio. Strictly no text, no letters, no numbers, no speech bubbles, no watermarks."
+      },
+      "back": {
+        "target_vocabulary": ["look at me", "touch", "how are you", "happy"],
+        "main_dialogue": "Look at me! Touch your ears! Clap your hands! How are you? I'm happy!",
+        "play_steps": [
+          {
+            "label": "Lead",
+            "prompt": "Say: \"Look at me! Touch your nose!\"",
+            "icon": "point"
+          },
+          {
+            "label": "Switch",
+            "prompt": "Let the child be the leader: \"Look at me!\"",
+            "icon": "switch"
+          },
+          {
+            "label": "Check in",
+            "prompt": "Finish with: \"How are you?\" — \"I'm happy!\"",
+            "icon": "say"
+          }
+        ],
+        "support_ladder": {
+          "steps": [
+            "Mirror the action",
+            "Touch nose!",
+            "Look at me! Touch your nose!"
+          ]
+        },
+        "qr_target": "teacher-sheet-L1-U3#L1-U3-12"
+      },
+      "teacher_sheet": {
+        "ipa_american": "/ˈlʊk æt miː/ · /tʌtʃ jʊr ɪrz/ · /haʊ ɑːr juː/",
+        "audio_ref": "audio/L1-U3-12.mp3",
+        "prop_tag_ar": "بدون أدوات — لعبة تقليد مباشرة",
+        "tpr_and_props": "تبادلا دور القائد في لعبة التقليد (Mirror Game)، واجعلي الطفل يقود الحركة ولو بإشارة وكلمة واحدة.",
+        "teaching_notes": "هذه البطاقة الختامية للوحدة الثالثة تربط أعضاء الجسم والحركة وضمائر المفعول والسؤال عن المشاعر في تفاعل تلقائي.",
+        "common_mistakes": "تجنبي احتكار دور القائد؛ عندما يقود الطفل اللعبة يرتفع دافعه للنطق بأضعاف."
+      }
+    }
+  ]
+}

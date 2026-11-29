@@ -12,6 +12,7 @@ import {
 import { BidiText, segmentBidiText } from "@/components/english/bidi-text";
 import EnglishTeacherSheetPage from "@/app/english/unit/[unitId]/teacher-sheet/page";
 import EnglishUnitPage from "@/app/english/unit/[unitId]/page";
+import EnglishLevelPage from "@/app/english/level/[levelId]/page";
 import EnglishPage from "@/app/english/page";
 import { GET as getEnglishPrintHtml } from "@/app/api/english-print-html/route";
 import { EnglishTeacherSheetPrintModal } from "@/components/english/EnglishTeacherSheetPrintModal";
@@ -387,7 +388,7 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
   });
 
   describe("Teacher Sheet Route & /english Hub Link", () => {
-    it("renders /english/unit/L1-U1/teacher-sheet with all 12 anchors and print trigger, and links to it from /english", async () => {
+    it("renders /english/unit/L1-U1/teacher-sheet with all 12 anchors and print trigger, and links through /english -> /english/level/L1 -> /english/unit/L1-U1", async () => {
       const pageEl = await EnglishTeacherSheetPage({
         params: Promise.resolve({ unitId: "L1-U1" }),
       });
@@ -409,7 +410,13 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       }
 
       const hubHtml = renderToStaticMarkup(React.createElement(EnglishPage));
-      expect(hubHtml).toContain(`href="/english/unit/L1-U1"`);
+      expect(hubHtml).toContain(`href="/english/level/L1"`);
+
+      const levelPageEl = await EnglishLevelPage({
+        params: Promise.resolve({ levelId: "L1" }),
+      });
+      const levelHtml = renderToStaticMarkup(levelPageEl);
+      expect(levelHtml).toContain(`href="/english/unit/L1-U1"`);
 
       const unitPageEl = await EnglishUnitPage({
         params: Promise.resolve({ unitId: "L1-U1" }),
