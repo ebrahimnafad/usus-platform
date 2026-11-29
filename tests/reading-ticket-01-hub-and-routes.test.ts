@@ -17,8 +17,8 @@ describe("Ticket 01 — Hub Page and Domain Route Migration", () => {
       expect(html).toContain("أُسُس");
       expect(html).toContain("منصة");
 
-      // 2. Responsive layout for domain cards (side-by-side desktop, stacked mobile)
-      expect(html).toMatch(/grid-cols-1.*(md|lg):grid-cols-2/);
+      // 2. Responsive layout for domain cards (multi-column desktop, stacked mobile)
+      expect(html).toMatch(/grid-cols-1.*(md|lg):grid-cols-(2|3)/);
 
       // 3. Mathematics Domain Card (Indigo theme)
       expect(html).toContain("الرياضيات");

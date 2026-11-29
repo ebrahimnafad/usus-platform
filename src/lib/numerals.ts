@@ -117,8 +117,10 @@ export function findWesternNumeralsInRenderedHtml(html: string): string[] {
   const withoutStyleOrScript = withoutStandardBadges
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ");
-  // Strip all HTML/SVG opening/closing tags and attributes
-  const visibleText = withoutStyleOrScript.replace(/<[^>]+>/g, " ");
+  // Strip all HTML/SVG opening/closing tags and numeric HTML entities (e.g. &#x27;)
+  const visibleText = withoutStyleOrScript
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#(?:x[0-9a-fA-F]+|\d+);/g, " ");
   // Also strip standalone canonical Standard codes in text if any
   const withoutInlineStandards = visibleText.replace(
     /\b(?:K|[1-5])\.[A-Z]{1,4}\.\d+(?:\.[a-z0-9]+)?\b/g,
