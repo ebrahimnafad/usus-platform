@@ -63,6 +63,7 @@ export function StudioCanvasRoute({
   };
 
   const dispatchCanvasNavigation = (action: StudioNavigationAction) => {
+    if (pending) return;
     const transition = resolveStudioNavigationTransition(
       currentSnapshot(),
       action,
@@ -76,6 +77,7 @@ export function StudioCanvasRoute({
   };
 
   const onViewModeChange = (nextViewMode: ViewMode) => {
+    if (pending) return;
     setViewMode(nextViewMode);
     if (typeof window === "undefined") return;
     dispatchCanvasNavigation({ type: "select-view", viewMode: nextViewMode });
@@ -86,6 +88,7 @@ export function StudioCanvasRoute({
   };
 
   const onSelectPrerequisite = (targetGrade: GradeId, lessonNumber: number) => {
+    if (pending) return;
     beginTuning();
     dispatchCanvasNavigation({
       type: "select-prerequisite",
@@ -97,6 +100,7 @@ export function StudioCanvasRoute({
   const onDifficultyChange = (
     difficultyLevel: import("@/domain/types").WorksheetDifficultyMode
   ) => {
+    if (pending) return;
     beginTuning();
     dispatchCanvasNavigation({
       type: "select-difficulty",
@@ -105,6 +109,7 @@ export function StudioCanvasRoute({
   };
 
   const onSeedChange = (seed: string) => {
+    if (pending) return;
     beginTuning();
     dispatchCanvasNavigation({
       type: "regenerate-seed",

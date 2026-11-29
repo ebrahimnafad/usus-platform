@@ -786,6 +786,87 @@ async function main() {
     console.log("✓ Rail and accordion apply instantly under reduced motion");
 
     await contextReduced.close();
+
+    // 16. In-flight panel navigation must not be clobbered by canvas actions
+    console.log("\nRunning In-Flight Panel vs Canvas Clobber E2E test...");
+    const contextClobber = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const pageClobber = await contextClobber.newPage();
+
+    await openStudio(
+      pageClobber,
+      "?lesson=1&seed=E2ECLOB1&difficulty=scaffolded&view=worksheet"
+    );
+
+    let rscInterceptCount = 0;
+    let releaseLesson5;
+    const lesson5Paused = new Promise((resolve) => {
+      releaseLesson5 = resolve;
+    });
+
+    await pageClobber.route("**/math/k*", async (route) => {
+      const req = route.request();
+      const headers = req.headers();
+      if (headers["rsc"] && req.url().includes("lesson=5")) {
+        rscInterceptCount += 1;
+        await lesson5Paused;
+      }
+      await route.continue();
+    });
+
+    await pageClobber.locator('[data-lesson-item="K-٥"]').click();
+    await pageClobber.waitForFunction(() => {
+      const canvas = document.querySelector('[data-studio-canvas="true"]');
+      return canvas && canvas.getAttribute("data-canvas-pending") === "true";
+    });
+    await pageClobber.waitForFunction(() => true);
+    assert(
+      rscInterceptCount >= 1,
+      `Expected RSC request for lesson=5 to be intercepted, got ${rscInterceptCount}`
+    );
+
+    // Trigger canvas view change while lesson=5 RSC navigation is still in flight
+    const toolbar = pageClobber.locator('[data-studio-canvas-toolbar="true"]');
+    assert(
+      (await toolbar.getAttribute("aria-disabled")) === "true",
+      "Expected canvas toolbar to be aria-disabled while pending"
+    );
+    await pageClobber
+      .locator('[data-view-tab="answer-key"]')
+      .click({ force: true });
+    await pageClobber.waitForTimeout(100);
+
+    releaseLesson5();
+    await waitForCanvasIdle(pageClobber);
+    await pageClobber.waitForTimeout(150);
+
+    const finalLesson = await readParam(pageClobber, "lesson");
+    assert(
+      finalLesson === "5",
+      `Expected lesson=5 to survive in-flight canvas click, got lesson=${finalLesson} (url=${pageClobber.url()})`
+    );
+    console.log(
+      "✓ In-flight lesson=5 survived canvas click during pending state"
+    );
+
+    // Reverse order: canvas click first, then panel click
+    await pageClobber.locator('[data-view-tab="answer-key"]').click();
+    await waitForParam(pageClobber, "view", "answer-key");
+    await waitForCanvasIdle(pageClobber);
+
+    await pageClobber.locator('[data-lesson-item="K-٦"]').click();
+    await waitForParam(pageClobber, "lesson", "6");
+    await waitForCanvasIdle(pageClobber);
+    assert(
+      (await readParam(pageClobber, "view")) === "answer-key",
+      `Expected view=answer-key to survive subsequent panel click, got ${await readParam(pageClobber, "view")}`
+    );
+    console.log(
+      "✓ Reverse order (canvas click then panel click) preserved view=answer-key"
+    );
+
+    await contextClobber.close();
     await browser.close();
 
     console.log("\n🎉 ALL PLAYWRIGHT E2E TESTS PASSED SUCCESSFULLY! 🎉");

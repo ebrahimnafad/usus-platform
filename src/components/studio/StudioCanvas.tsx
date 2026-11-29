@@ -91,7 +91,11 @@ export function StudioCanvas({
 
       <div
         data-studio-canvas-toolbar="true"
-        className="no-print sticky top-0 z-20 mx-auto mb-4 flex w-full max-w-[210mm] flex-wrap items-center justify-between gap-2 rounded-[22px] border border-white/80 bg-white/85 px-3 py-2 shadow-[0_12px_32px_-16px_rgba(30,60,100,0.28)] backdrop-blur-md"
+        aria-disabled={isPending ? "true" : undefined}
+        inert={isPending || undefined}
+        className={`no-print sticky top-0 z-20 mx-auto mb-4 flex w-full max-w-[210mm] flex-wrap items-center justify-between gap-2 rounded-[22px] border border-white/80 bg-white/85 px-3 py-2 shadow-[0_12px_32px_-16px_rgba(30,60,100,0.28)] backdrop-blur-md ${
+          isPending ? "pointer-events-none" : ""
+        }`}
       >
         <div
           className="inline-flex rounded-2xl bg-slate-900/5 p-1"
@@ -166,9 +170,10 @@ export function StudioCanvas({
 
       <div
         ref={containerRef}
+        inert={isPending || undefined}
         className={`mx-auto w-full max-w-[210mm] ${
           fitScale < 1 ? "overflow-x-hidden" : ""
-        }`}
+        } ${isPending ? "pointer-events-none" : ""}`}
       >
         <div
           className={`origin-top transition-opacity duration-150 motion-reduce:transition-none ${
