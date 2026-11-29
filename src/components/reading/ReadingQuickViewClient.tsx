@@ -11,6 +11,7 @@ import type { QuickViewTarget } from "@/lib/qr";
 import type { TashkeelMode } from "@/lib/reading-scaffold";
 import { toEasternArabicNumerals } from "@/lib/numerals";
 import { printHtmlInIframe } from "@/lib/print-html-iframe";
+import { fetchPrintHtml } from "@/lib/fetch-print-html";
 import { BLIND_SPOTS } from "@/components/reading/TeacherShieldDrawer";
 import { PrinterIcon } from "@/components/studio/icons";
 
@@ -46,23 +47,23 @@ export function ReadingQuickViewClient({
     setIsPrinting(true);
     try {
       const viewOption = isFreeReading ? "student" : "answer-key";
-      const params = new URLSearchParams({
-        level: level.id,
-        story: String(story.storyNumber),
-        scope: "story",
-        viewOption,
-        tashkeel: tashkeelMode,
-      });
-      const response = await fetch(
-        `/api/reading-print-html?${params.toString()}`
+      const { bodyHtml, title } = await fetchPrintHtml(
+        "/api/reading-print-html",
+        {
+          level: level.id,
+          story: String(story.storyNumber),
+          scope: "story",
+          viewOption,
+          tashkeel: tashkeelMode,
+        }
       );
-      if (!response.ok) return;
-      const data = (await response.json()) as { html: string; title: string };
       await printHtmlInIframe({
-        bodyHtml: data.html,
-        title: data.title,
+        bodyHtml,
+        title,
         colorMode: "color",
       });
+    } catch {
+      // Keep silent on failure to preserve existing behavior
     } finally {
       setIsPrinting(false);
     }

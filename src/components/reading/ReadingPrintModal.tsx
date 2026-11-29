@@ -6,12 +6,12 @@ import type { TashkeelMode } from "@/lib/reading-scaffold";
 import { toEasternArabicNumerals } from "@/lib/numerals";
 import {
   printHtmlInIframe,
-  renderHtmlToPdfFile,
   type ReadingPrintScope,
   type ReadingPrintViewOption,
 } from "@/lib/print-html-iframe";
-import { sharePrintPdfFile } from "@/lib/share-print";
+import { fetchPrintHtml } from "@/lib/fetch-print-html";
 import { usePrintPrefs } from "@/lib/use-print-prefs";
+import { usePrintShare } from "@/lib/use-print-share";
 import { PrintDialogShell } from "@/components/print/PrintDialogShell";
 import { PrintFontSelector } from "@/components/print/PrintFontSelector";
 import { PrintPreviewStrip } from "@/components/print/PrintPreviewStrip";
@@ -56,8 +56,6 @@ export function ReadingPrintModal({
   const [localIncludeStoryText, setLocalIncludeStoryText] =
     useState<boolean>(includeStoryText);
   const [isPrinting, setIsPrinting] = useState(false);
-  const [isSharing, setIsSharing] = useState(false);
-  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -75,12 +73,40 @@ export function ReadingPrintModal({
     viewOption,
   ]);
 
-  if (!isOpen) return null;
-
   const storyNumAr = toEasternArabicNumerals(story.storyNumber);
   const levelCountAr = toEasternArabicNumerals(level.stories.length);
   const disableAnswerKeyForSingleFreeReading =
     scope === "story" && isFreeReading;
+  const storyTitle = story.titleAr ?? story.title;
+
+  const resolvePrintablePayload = async (): Promise<{
+    bodyHtml: string;
+    title: string;
+  }> => {
+    const effectiveView = disableAnswerKeyForSingleFreeReading
+      ? "student"
+      : viewOption;
+    return fetchPrintHtml("/api/reading-print-html", {
+      level: level.id,
+      story: String(story.storyNumber),
+      scope,
+      viewOption: effectiveView,
+      tashkeel: localTashkeel,
+      includeStoryText: String(localIncludeStoryText),
+    });
+  };
+
+  const { isSharing, shareFeedback, showShareFeedback, handleShare } =
+    usePrintShare({
+      isOpen,
+      isPrinting,
+      resolvePayload: resolvePrintablePayload,
+      colorMode,
+      fontFamily,
+      shareText: `${level.titleAr}: «${storyTitle}»`,
+    });
+
+  if (!isOpen) return null;
 
   const handleTashkeelSelect = (mode: TashkeelMode) => {
     setLocalTashkeel(mode);
@@ -92,35 +118,8 @@ export function ReadingPrintModal({
     onIncludeStoryTextChange?.(next);
   };
 
-  const resolvePrintablePayload = async (): Promise<{
-    bodyHtml: string;
-    title: string;
-  }> => {
-    const effectiveView = disableAnswerKeyForSingleFreeReading
-      ? "student"
-      : viewOption;
-    const params = new URLSearchParams({
-      level: level.id,
-      story: String(story.storyNumber),
-      scope,
-      viewOption: effectiveView,
-      tashkeel: localTashkeel,
-      includeStoryText: String(localIncludeStoryText),
-    });
-    const response = await fetch(
-      `/api/reading-print-html?${params.toString()}`
-    );
-    if (!response.ok) {
-      throw new Error(`Print HTML request failed (${response.status})`);
-    }
-    const data = (await response.json()) as {
-      html: string;
-      title: string;
-    };
-    return { bodyHtml: data.html, title: data.title };
-  };
-
   const handlePrint = async () => {
+    if (isPrinting || isSharing) return;
     setIsPrinting(true);
     try {
       const { bodyHtml, title } = await resolvePrintablePayload();
@@ -131,40 +130,10 @@ export function ReadingPrintModal({
         fontFamily,
       });
       onClose();
+    } catch {
+      showShareFeedback("تعذّرت الطباعة");
     } finally {
       setIsPrinting(false);
-    }
-  };
-
-  const handleShare = async () => {
-    if (isSharing || typeof window === "undefined") return;
-    setIsSharing(true);
-    try {
-      const { bodyHtml, title } = await resolvePrintablePayload();
-      const pdfFile = await renderHtmlToPdfFile({
-        bodyHtml,
-        title,
-        colorMode,
-        fontFamily,
-      });
-      const storyTitle = story.titleAr ?? story.title;
-      const result = await sharePrintPdfFile({
-        title,
-        text: `${level.titleAr}: «${storyTitle}»`,
-        file: pdfFile,
-      });
-      if (result === "shared") {
-        setShareFeedback("تمت المشاركة ✓");
-        setTimeout(() => setShareFeedback(null), 2500);
-      } else if (result === "unsupported") {
-        setShareFeedback("المشاركة غير مدعومة هنا");
-        setTimeout(() => setShareFeedback(null), 3000);
-      }
-    } catch {
-      setShareFeedback("تعذّرت المشاركة");
-      setTimeout(() => setShareFeedback(null), 2500);
-    } finally {
-      setIsSharing(false);
     }
   };
 

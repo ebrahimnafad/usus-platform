@@ -10,12 +10,12 @@ import { formatEasternNumber } from "@/lib/numerals";
 import { mintNextStudioSeed } from "@/lib/studio-state";
 import {
   printHtmlInIframe,
-  renderHtmlToPdfFile,
   type PrintScope,
   type PrintViewOption,
 } from "@/lib/print-html-iframe";
-import { sharePrintPdfFile } from "@/lib/share-print";
+import { fetchPrintHtml } from "@/lib/fetch-print-html";
 import { usePrintPrefs } from "@/lib/use-print-prefs";
+import { usePrintShare } from "@/lib/use-print-share";
 import { PrintDialogShell } from "@/components/print/PrintDialogShell";
 import { PrintFontSelector } from "@/components/print/PrintFontSelector";
 import { PrintPreviewStrip } from "@/components/print/PrintPreviewStrip";
@@ -63,8 +63,6 @@ export function PrintModal({
   );
   const [seedInput, setSeedInput] = useState<string>(bundle.seed);
   const [isPrinting, setIsPrinting] = useState(false);
-  const [isSharing, setIsSharing] = useState(false);
-  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -73,30 +71,8 @@ export function PrintModal({
     setSeedInput(bundle.seed);
   }, [isOpen, activeViewMode, bundle.difficultyMode, bundle.seed]);
 
-  if (!isOpen) return null;
-
   const lessonAr = formatEasternNumber(bundle.lesson.lessonNumber);
   const unitAr = formatEasternNumber(bundle.unit.unitNumber);
-  const unitLessonCountAr = formatEasternNumber(bundle.unit.lessons.length);
-
-  const handleDifficultySelect = (next: WorksheetDifficultyMode) => {
-    setDifficulty(next);
-    onDifficultyChange?.(next);
-  };
-
-  const handleRerollSeed = () => {
-    const nextSeed = mintNextStudioSeed(seedInput || bundle.seed);
-    setSeedInput(nextSeed);
-    onSeedChange?.(nextSeed);
-  };
-
-  const handleSeedCommit = (raw: string) => {
-    const clean = raw.trim().toUpperCase();
-    setSeedInput(clean);
-    if (clean.length >= 4 && clean !== bundle.seed) {
-      onSeedChange?.(clean);
-    }
-  };
 
   const resolvePrintablePayload = async (): Promise<{
     bodyHtml: string;
@@ -120,7 +96,7 @@ export function PrintModal({
       }
     }
 
-    const params = new URLSearchParams({
+    return fetchPrintHtml("/api/print-html", {
       grade: bundle.grade.id,
       lesson: String(bundle.lesson.lessonNumber),
       seed: effectiveSeed,
@@ -128,10 +104,37 @@ export function PrintModal({
       scope,
       viewOption,
     });
-    const res = await fetch(`/api/print-html?${params.toString()}`);
-    if (!res.ok) throw new Error(`Print HTML API failed: ${res.status}`);
-    const data = (await res.json()) as { html: string; title: string };
-    return { bodyHtml: data.html, title: data.title };
+  };
+
+  const { isSharing, shareFeedback, handleShare } = usePrintShare({
+    isOpen,
+    isPrinting,
+    resolvePayload: resolvePrintablePayload,
+    colorMode,
+    fontFamily,
+    shareText: `${bundle.grade.labelAr} — الدرس ${lessonAr}: ${bundle.lesson.titleAr}`,
+  });
+
+  if (!isOpen) return null;
+  const unitLessonCountAr = formatEasternNumber(bundle.unit.lessons.length);
+
+  const handleDifficultySelect = (next: WorksheetDifficultyMode) => {
+    setDifficulty(next);
+    onDifficultyChange?.(next);
+  };
+
+  const handleRerollSeed = () => {
+    const nextSeed = mintNextStudioSeed(seedInput || bundle.seed);
+    setSeedInput(nextSeed);
+    onSeedChange?.(nextSeed);
+  };
+
+  const handleSeedCommit = (raw: string) => {
+    const clean = raw.trim().toUpperCase();
+    setSeedInput(clean);
+    if (clean.length >= 4 && clean !== bundle.seed) {
+      onSeedChange?.(clean);
+    }
   };
 
   const handlePrintNow = async () => {
@@ -150,37 +153,6 @@ export function PrintModal({
       window.print();
     } finally {
       setIsPrinting(false);
-    }
-  };
-
-  const handleShare = async () => {
-    if (isSharing || typeof window === "undefined") return;
-    setIsSharing(true);
-    try {
-      const { bodyHtml, title } = await resolvePrintablePayload();
-      const pdfFile = await renderHtmlToPdfFile({
-        bodyHtml,
-        title,
-        colorMode,
-        fontFamily,
-      });
-      const result = await sharePrintPdfFile({
-        title,
-        text: `${bundle.grade.labelAr} — الدرس ${lessonAr}: ${bundle.lesson.titleAr}`,
-        file: pdfFile,
-      });
-      if (result === "shared") {
-        setShareFeedback("تمت المشاركة ✓");
-        setTimeout(() => setShareFeedback(null), 2500);
-      } else if (result === "unsupported") {
-        setShareFeedback("المشاركة غير مدعومة هنا");
-        setTimeout(() => setShareFeedback(null), 3000);
-      }
-    } catch {
-      setShareFeedback("تعذّرت المشاركة");
-      setTimeout(() => setShareFeedback(null), 2500);
-    } finally {
-      setIsSharing(false);
     }
   };
 

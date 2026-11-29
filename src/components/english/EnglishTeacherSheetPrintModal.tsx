@@ -2,12 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import type { EnglishUnit } from "@/domain/english-types";
-import {
-  printHtmlInIframe,
-  renderHtmlToPdfFile,
-} from "@/lib/print-html-iframe";
-import { sharePrintPdfFile } from "@/lib/share-print";
+import { printHtmlInIframe } from "@/lib/print-html-iframe";
+import { fetchPrintHtml } from "@/lib/fetch-print-html";
 import { usePrintPrefs } from "@/lib/use-print-prefs";
+import { usePrintShare } from "@/lib/use-print-share";
 import { formatEasternNumber } from "@/lib/numerals";
 import { PrintDialogShell } from "@/components/print/PrintDialogShell";
 
@@ -82,21 +80,12 @@ export function EnglishTeacherSheetPrintModal({
   const [layout, setLayout] = useState<EnglishPrintLayout>(defaultLayout);
   const { colorMode, setColorMode } = usePrintPrefs();
   const [isPrinting, setIsPrinting] = useState(false);
-  const [isSharing, setIsSharing] = useState(false);
-  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setLayout(defaultLayout);
     }
   }, [isOpen, defaultLayout]);
-
-  if (!isOpen) return null;
-
-  const showShareFeedback = (message: string, durationMs = 2500) => {
-    setShareFeedback(message);
-    setTimeout(() => setShareFeedback(null), durationMs);
-  };
 
   const resolvePrintablePayload = async (): Promise<{
     bodyHtml: string;
@@ -109,15 +98,19 @@ export function EnglishTeacherSheetPrintModal({
     if (typeof window !== "undefined" && window.location?.origin) {
       params.set("origin", window.location.origin);
     }
-    const response = await fetch(
-      `/api/english-print-html?${params.toString()}`
-    );
-    if (!response.ok) {
-      throw new Error(`Print HTML request failed (${response.status})`);
-    }
-    const data = (await response.json()) as { html: string; title: string };
-    return { bodyHtml: data.html, title: data.title };
+    return fetchPrintHtml("/api/english-print-html", params);
   };
+
+  const { isSharing, shareFeedback, showShareFeedback, handleShare } =
+    usePrintShare({
+      isOpen,
+      isPrinting,
+      resolvePayload: resolvePrintablePayload,
+      colorMode,
+      shareText: LAYOUT_META_BY_ID[layout].shareText(unit),
+    });
+
+  if (!isOpen) return null;
 
   const handlePrint = async () => {
     if (isPrinting || isSharing) return;
@@ -134,34 +127,6 @@ export function EnglishTeacherSheetPrintModal({
       showShareFeedback("تعذّرت الطباعة");
     } finally {
       setIsPrinting(false);
-    }
-  };
-
-  const handleShare = async () => {
-    if (isSharing || typeof window === "undefined") return;
-    setIsSharing(true);
-    try {
-      const { bodyHtml, title } = await resolvePrintablePayload();
-      const pdfFile = await renderHtmlToPdfFile({
-        bodyHtml,
-        title,
-        colorMode,
-      });
-      const activeMeta = LAYOUT_META_BY_ID[layout];
-      const result = await sharePrintPdfFile({
-        title,
-        text: activeMeta.shareText(unit),
-        file: pdfFile,
-      });
-      if (result === "shared") {
-        showShareFeedback("تمت المشاركة ✓");
-      } else if (result === "unsupported") {
-        showShareFeedback("المشاركة غير مدعومة هنا", 3000);
-      }
-    } catch {
-      showShareFeedback("تعذّرت المشاركة");
-    } finally {
-      setIsSharing(false);
     }
   };
 
