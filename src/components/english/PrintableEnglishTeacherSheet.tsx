@@ -38,8 +38,8 @@ export interface PrintableEnglishTeacherSheetProps {
   renderCardAudio?: (card: TeachingCard) => React.ReactNode;
 }
 
-const PAGE_1_CARD_LIMIT = 2;
-const SUBSEQUENT_PAGE_CARD_LIMIT = 4;
+const PAGE_1_CARD_LIMIT = 0;
+const CARDS_PER_PAGE = 4;
 
 export interface TeacherSheetIndexedCard {
   card: TeachingCard;
@@ -53,8 +53,9 @@ export interface TeacherSheetPage {
 
 /**
  * Dynamically paginates a Unit's cards across A4 Teacher Sheet pages:
- * Page 1 holds up to 2 cards alongside the Unit header and pacing grid;
- * subsequent pages hold up to 4 cards each.
+ * Page 1 is a dedicated Unit Overview (Unit Header, Unit Pacing & Spiral
+ * Review, and Unit Prop Box, with 0 cards); starting from Page 2, each page
+ * holds 4 cards.
  */
 export function paginateTeacherSheetCards(
   cards: readonly TeachingCard[]
@@ -67,14 +68,10 @@ export function paginateTeacherSheetCards(
     },
   ];
 
-  for (
-    let i = PAGE_1_CARD_LIMIT;
-    i < indexed.length;
-    i += SUBSEQUENT_PAGE_CARD_LIMIT
-  ) {
+  for (let i = PAGE_1_CARD_LIMIT; i < indexed.length; i += CARDS_PER_PAGE) {
     pages.push({
       pageNumber: pages.length + 1,
-      cards: indexed.slice(i, i + SUBSEQUENT_PAGE_CARD_LIMIT),
+      cards: indexed.slice(i, i + CARDS_PER_PAGE),
     });
   }
 
@@ -198,7 +195,7 @@ function TeacherSheetUnitHeader({
   const cardCountAr = formatEasternNumber(unit.cards.length);
 
   return (
-    <header className="mb-2.5 border-b-2 border-[#B4782C] pb-2">
+    <header className="mb-4 border-b-2 border-[#B4782C] pb-3">
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
@@ -266,30 +263,30 @@ function UnitPropBoxCard({
   return (
     <div
       data-unit-prop-box="true"
-      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-1.5 text-[11px]"
+      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-3 text-xs"
     >
-      <div className="mb-1 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-0.5">
+      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-1.5">
         <span className="font-extrabold text-[#7A4E14]">
           صندوق وسائل الوحدة
         </span>
         <LtrIsolate
           lang="en"
-          className="rounded bg-[#8A5A19] px-1.5 py-0.5 text-[9.5px] font-extrabold text-white"
+          className="rounded bg-[#8A5A19] px-2 py-0.5 text-[10px] font-extrabold text-white"
         >
           Unit Prop Box
         </LtrIsolate>
       </div>
-      <ul className="space-y-0.5">
+      <ul className="space-y-1.5">
         {props.map((prop, idx) => (
           <li
             key={`${prop.label_en}-${idx}`}
-            className="flex items-center justify-between gap-1 text-[10.5px] leading-tight"
+            className="flex items-center justify-between gap-1.5 text-[11px] leading-snug"
           >
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5">
               <span
                 data-prop-checkbox="true"
                 aria-hidden="true"
-                className="inline-block size-2.5 shrink-0 rounded-[2px] border border-[#8A5A19] bg-white"
+                className="inline-block size-3 shrink-0 rounded-[2px] border border-[#8A5A19] bg-white"
               />
               <span aria-hidden="true">{prop.icon}</span>
               <span className="font-semibold">
@@ -298,7 +295,7 @@ function UnitPropBoxCard({
             </span>
             <LtrIsolate
               lang="en"
-              className="text-[9.5px] font-medium text-[#6E7781]"
+              className="text-[10px] font-medium text-[#6E7781]"
             >
               {prop.label_en}
             </LtrIsolate>
@@ -320,57 +317,54 @@ function TeacherSheetUnitPacing({
     <section
       data-unit-pacing="true"
       aria-labelledby="unit-pacing-heading"
-      className="mb-2.5 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-2.5"
+      className="break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-4"
     >
-      <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-1">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
         <h2
           id="unit-pacing-heading"
-          className="text-xs font-black tracking-tight"
+          className="text-sm font-black tracking-tight"
         >
           توزيع جلسات الوحدة والمراجعة الحلزونية (
           {formatEasternNumber(pacing.length)} جلسات)
         </h2>
-        <LtrIsolate
-          lang="en"
-          className="text-[10.5px] font-bold text-[#7A4E14]"
-        >
+        <LtrIsolate lang="en" className="text-xs font-bold text-[#7A4E14]">
           Unit Pacing &amp; Spiral Review
         </LtrIsolate>
       </div>
 
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3 print:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 print:grid-cols-3">
         {pacing.map((session) => (
           <div
             key={session.session}
-            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-1.5 text-[11px]"
+            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-3 text-xs"
           >
-            <div className="mb-0.5 flex items-center justify-between gap-1.5">
-              <span className="font-bold leading-tight">
+            <div className="mb-1 flex items-center justify-between gap-1.5">
+              <span className="font-bold leading-snug">
                 <BidiText text={session.title_ar} />
               </span>
-              <LtrIsolate className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-white">
+              <LtrIsolate className="rounded bg-[#B4782C] px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
                 S{session.session}
               </LtrIsolate>
             </div>
-            <div className="mb-1 text-left text-[10px] font-semibold leading-tight text-[#6E7781]">
+            <div className="mb-2 text-left text-[10.5px] font-semibold leading-snug text-[#6E7781]">
               <LtrIsolate lang="en">{session.title}</LtrIsolate>
             </div>
-            <div className="mb-0.5 flex flex-wrap items-center gap-1">
-              <span className="text-[9.5px] font-extrabold text-[#57606A]">
+            <div className="mb-1.5 flex flex-wrap items-center gap-1">
+              <span className="text-[10px] font-extrabold text-[#57606A]">
                 جديد:
               </span>
               {session.new_card_ids.map((id) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="rounded bg-[var(--english-ink)] px-1 py-0.5 font-mono text-[9.5px] font-bold leading-none text-white hover:bg-[#B4782C]"
+                  className="rounded bg-[var(--english-ink)] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white hover:bg-[#B4782C]"
                 >
                   <LtrIsolate>{id}</LtrIsolate>
                 </a>
               ))}
             </div>
-            <div className="mb-1 flex flex-wrap items-center gap-1">
-              <span className="text-[9.5px] font-extrabold text-[#8A5A19]">
+            <div className="mb-2 flex flex-wrap items-center gap-1">
+              <span className="text-[10px] font-extrabold text-[#8A5A19]">
                 مراجعة:
               </span>
               {session.review_card_ids.length > 0 ? (
@@ -378,16 +372,16 @@ function TeacherSheetUnitPacing({
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1 py-0.5 font-mono text-[9.5px] font-bold leading-none text-[#7A4E14] hover:bg-[#F5E6C4]"
+                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[#7A4E14] hover:bg-[#F5E6C4]"
                   >
                     <LtrIsolate>{id}</LtrIsolate>
                   </a>
                 ))
               ) : (
-                <span className="text-[9.5px] text-[#8C959F]">—</span>
+                <span className="text-[10px] text-[#8C959F]">—</span>
               )}
             </div>
-            <p className="text-right text-[10.5px] leading-tight text-[#4B525A]">
+            <p className="text-right text-[11px] leading-relaxed text-[#4B525A]">
               <BidiText text={session.focus_ar} />
             </p>
           </div>
@@ -679,19 +673,21 @@ export function PrintableEnglishTeacherSheet({
               />
             )}
 
-            <div className="space-y-1.5">
-              {page.cards.map(({ card, cardNumber }) => (
-                <TeacherSheetCardEntry
-                  key={card.card_id}
-                  card={card}
-                  cardNumber={cardNumber}
-                  unitId={unit.unit_id}
-                  qrOrigin={qrOrigin}
-                  thumbSrc={resolvedThumbMap[card.card_id]}
-                  renderCardAudio={renderCardAudio}
-                />
-              ))}
-            </div>
+            {page.cards.length > 0 && (
+              <div className="space-y-1.5">
+                {page.cards.map(({ card, cardNumber }) => (
+                  <TeacherSheetCardEntry
+                    key={card.card_id}
+                    card={card}
+                    cardNumber={cardNumber}
+                    unitId={unit.unit_id}
+                    qrOrigin={qrOrigin}
+                    thumbSrc={resolvedThumbMap[card.card_id]}
+                    renderCardAudio={renderCardAudio}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           <TeacherSheetRunningFooter

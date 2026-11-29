@@ -272,7 +272,7 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       );
     });
 
-    it("paginates 12-card Pilot Unit 1 into 4 balanced A4 pages (01-02, 03-06, 07-10, 11-12) with running headers/footers and break-inside-avoid", () => {
+    it("paginates 12-card Pilot Unit 1 into 4 balanced A4 pages (Page 1 overview with 0 cards, Pages 2-4 with 01-04, 05-08, 09-12) and scales in multiples of 4", () => {
       const paginated = paginateTeacherSheetCards(PILOT_UNIT_1.cards);
       expect(
         paginated.map((p) => ({
@@ -280,17 +280,30 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
           cardIds: p.cards.map((c) => c.card.card_id),
         }))
       ).toEqual([
-        { pageNumber: 1, cardIds: ["L1-U1-01", "L1-U1-02"] },
+        { pageNumber: 1, cardIds: [] },
         {
           pageNumber: 2,
-          cardIds: ["L1-U1-03", "L1-U1-04", "L1-U1-05", "L1-U1-06"],
+          cardIds: ["L1-U1-01", "L1-U1-02", "L1-U1-03", "L1-U1-04"],
         },
         {
           pageNumber: 3,
-          cardIds: ["L1-U1-07", "L1-U1-08", "L1-U1-09", "L1-U1-10"],
+          cardIds: ["L1-U1-05", "L1-U1-06", "L1-U1-07", "L1-U1-08"],
         },
-        { pageNumber: 4, cardIds: ["L1-U1-11", "L1-U1-12"] },
+        {
+          pageNumber: 4,
+          cardIds: ["L1-U1-09", "L1-U1-10", "L1-U1-11", "L1-U1-12"],
+        },
       ]);
+
+      // Scaling check: 16 cards -> 1 overview page + 4 card pages = 5 pages
+      const sixteenCards = [
+        ...PILOT_UNIT_1.cards,
+        ...PILOT_UNIT_1.cards.slice(0, 4),
+      ];
+      const scaled = paginateTeacherSheetCards(sixteenCards);
+      expect(scaled).toHaveLength(5);
+      expect(scaled[0].cards).toHaveLength(0);
+      expect(scaled.slice(1).every((p) => p.cards.length === 4)).toBe(true);
 
       const rawHtml = renderToStaticMarkup(
         React.createElement(PrintableEnglishTeacherSheet, {
@@ -314,20 +327,25 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
           (m) => m[1]
         );
 
-      expect(getCardIds(pageChunks[0])).toEqual(["L1-U1-01", "L1-U1-02"]);
+      expect(getCardIds(pageChunks[0])).toEqual([]);
       expect(getCardIds(pageChunks[1])).toEqual([
+        "L1-U1-01",
+        "L1-U1-02",
         "L1-U1-03",
         "L1-U1-04",
-        "L1-U1-05",
-        "L1-U1-06",
       ]);
       expect(getCardIds(pageChunks[2])).toEqual([
+        "L1-U1-05",
+        "L1-U1-06",
         "L1-U1-07",
         "L1-U1-08",
+      ]);
+      expect(getCardIds(pageChunks[3])).toEqual([
         "L1-U1-09",
         "L1-U1-10",
+        "L1-U1-11",
+        "L1-U1-12",
       ]);
-      expect(getCardIds(pageChunks[3])).toEqual(["L1-U1-11", "L1-U1-12"]);
 
       // Page 1 has pacing; Pages 2-4 have running headers; all cards have break-inside-avoid and no overflow-hidden clipping
       expect(pageChunks[0]).toContain('data-unit-pacing="true"');
