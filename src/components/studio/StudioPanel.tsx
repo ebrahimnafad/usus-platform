@@ -122,6 +122,10 @@ export function StudioPanel({
         ? grade.units.map((unit) => unit.unitNumber)
         : [currentUnit?.unitNumber ?? 1]
   );
+  const [pendingLesson, setPendingLesson] = useState<{
+    grade: GradeId;
+    lessonNumber: number;
+  } | null>(null);
   const [pendingDifficulty, setPendingDifficulty] =
     useState<WorksheetDifficultyMode | null>(null);
   const [pendingSeed, setPendingSeed] = useState<string | null>(null);
@@ -148,11 +152,23 @@ export function StudioPanel({
     null
   );
 
+  const shownGradeId = pendingLesson?.grade ?? selectedGradeId;
+  const shownLessonNumber = pendingLesson?.lessonNumber ?? lessonNumber;
   const shownDifficulty = pendingDifficulty ?? difficultyMode;
   const shownSeed = pendingSeed ?? seed;
   const selectedDifficulty =
     DIFFICULTY_OPTIONS.find((option) => option.value === shownDifficulty) ??
     DIFFICULTY_OPTIONS[0];
+
+  useEffect(() => {
+    if (
+      pendingLesson !== null &&
+      pendingLesson.grade === selectedGradeId &&
+      pendingLesson.lessonNumber === lessonNumber
+    ) {
+      setPendingLesson(null);
+    }
+  }, [lessonNumber, pendingLesson, selectedGradeId]);
 
   useEffect(() => {
     if (pendingDifficulty !== null && pendingDifficulty === difficultyMode) {
@@ -324,6 +340,13 @@ export function StudioPanel({
   };
 
   const selectLesson = (targetGrade: GradeId, targetLesson: number) => {
+    if (targetGrade === shownGradeId && targetLesson === shownLessonNumber) {
+      if (sheetOpen) {
+        closeSheet({ restoreFocus: false, syncHistory: false });
+      }
+      return;
+    }
+    setPendingLesson({ grade: targetGrade, lessonNumber: targetLesson });
     onSelectLesson(targetGrade, targetLesson);
     if (sheetOpen) {
       closeSheet({ restoreFocus: false, syncHistory: false });
