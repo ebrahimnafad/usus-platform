@@ -708,3 +708,121 @@ export function validateEnglishCatalog(
   validateUnitMap(unitMap, taxonomy, units, itemIds, levelIds, errors);
   return { valid: errors.length === 0, errors };
 }
+
+export interface UnitSpiralReviewGroup {
+  sourceUnitId: string;
+  sourceTitle: string;
+  items: TaxonomyItem[];
+}
+
+export interface UnitOverviewSummary {
+  cardShortLabels: Record<string, string>;
+  spiralReviewGroups: UnitSpiralReviewGroup[];
+  vocabulary: string[];
+  patterns: string[];
+  cardTypeCounts: Array<{
+    type: EnglishCardType;
+    label: string;
+    count: number;
+  }>;
+}
+
+/**
+ * Derives human-readable card labels, cross-unit Spiral Review groups, and
+ * language snapshot data for a Unit's dedicated Page 1 Teacher Sheet overview.
+ */
+export function getUnitOverviewSummary(
+  unit: EnglishUnit,
+  taxonomy: MasterCurriculumTaxonomy = MASTER_TAXONOMY,
+  unitMap: CurriculumUnitMap = CURRICULUM_UNIT_MAP
+): UnitOverviewSummary {
+  const cardShortLabels: Record<string, string> = {};
+  const vocabSet = new Set<string>();
+  const patternSet = new Set<string>();
+  const typeCounts = new Map<EnglishCardType, number>();
+  const unitTaxonomyRefs = new Set<string>();
+
+  for (const card of unit.cards) {
+    const shortVocab = card.back.target_vocabulary.slice(0, 2).join(" / ");
+    const fallbackPattern = card.back.pattern_chips?.[0]?.pattern ?? "";
+    cardShortLabels[card.card_id] =
+      shortVocab || fallbackPattern || card.card_id;
+
+    for (const word of card.back.target_vocabulary) {
+      vocabSet.add(word);
+    }
+    for (const chip of card.back.pattern_chips ?? []) {
+      patternSet.add(chip.pattern);
+    }
+    for (const ref of card.taxonomy_refs) {
+      unitTaxonomyRefs.add(ref);
+    }
+    typeCounts.set(card.card_type, (typeCounts.get(card.card_type) ?? 0) + 1);
+  }
+
+  // Fallback to language_structure taxonomy labels if a unit has few pattern_chips
+  const localItemById = new Map(taxonomy.items.map((item) => [item.id, item]));
+  if (patternSet.size === 0) {
+    for (const ref of unitTaxonomyRefs) {
+      const item = localItemById.get(ref);
+      if (item?.library === "language_structure") {
+        patternSet.add(item.label);
+      }
+    }
+  }
+
+  // Compute cross-unit Spiral Review: items used in this unit whose first
+  // appearance in CURRICULUM_UNIT_MAP was in an earlier unit.
+  const firstUnitForRef = new Map<string, CurriculumUnitMapEntry>();
+  const currentIdx = unitMap.units.findIndex((u) => u.unit_id === unit.unit_id);
+  const priorUnits = currentIdx > 0 ? unitMap.units.slice(0, currentIdx) : [];
+
+  for (const prior of priorUnits) {
+    for (const ref of prior.taxonomy_refs) {
+      if (!firstUnitForRef.has(ref)) {
+        firstUnitForRef.set(ref, prior);
+      }
+    }
+  }
+
+  const groupedBySource = new Map<string, UnitSpiralReviewGroup>();
+  for (const ref of unitTaxonomyRefs) {
+    const sourceEntry = firstUnitForRef.get(ref);
+    const item = localItemById.get(ref);
+    if (!sourceEntry || !item) continue;
+
+    let group = groupedBySource.get(sourceEntry.unit_id);
+    if (!group) {
+      group = {
+        sourceUnitId: sourceEntry.unit_id,
+        sourceTitle: sourceEntry.title,
+        items: [],
+      };
+      groupedBySource.set(sourceEntry.unit_id, group);
+    }
+    group.items.push(item);
+  }
+
+  const orderedCardTypes: EnglishCardType[] = [
+    "vocabulary",
+    "action_concept",
+    "grammar_pattern",
+    "situation",
+    "conversation",
+  ];
+  const cardTypeCounts = orderedCardTypes
+    .map((type) => ({
+      type,
+      label: CARD_TYPE_LABELS[type],
+      count: typeCounts.get(type) ?? 0,
+    }))
+    .filter((entry) => entry.count > 0);
+
+  return {
+    cardShortLabels,
+    spiralReviewGroups: [...groupedBySource.values()],
+    vocabulary: [...vocabSet],
+    patterns: [...patternSet],
+    cardTypeCounts,
+  };
+}

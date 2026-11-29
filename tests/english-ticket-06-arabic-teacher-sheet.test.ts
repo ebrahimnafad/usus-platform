@@ -6,6 +6,7 @@ import {
   MASTER_TAXONOMY,
   ENGLISH_UNITS,
   PILOT_UNIT_1,
+  UNIT_L1_U5,
   getTaxonomyItem,
   validateEnglishCatalog,
   resolveCardTaxonomyLinks,
@@ -431,6 +432,27 @@ describe("English Ticket 06 — Arabic Teacher Sheet Guidance, Unit Pacing & Tax
       const data = (await res.json()) as { html: string };
       expect(data.html).toContain('data-unit-pacing="true"');
       expect(data.html).toContain('data-card-taxonomy-links="L1-U1-11"');
+    });
+
+    it("renders all 5 Page 1 Unit Overview upgrades including human-readable session pills and cross-unit Spiral Review for L1-U5", () => {
+      const rawHtml = renderToStaticMarkup(
+        React.createElement(PrintableEnglishTeacherSheet, {
+          unit: UNIT_L1_U5,
+        })
+      );
+      const plainText = stripHtmlTags(rawHtml);
+
+      expect(rawHtml).toContain('data-session-rhythm="true"');
+      expect(rawHtml).toContain('data-cross-unit-spiral="true"');
+      expect(rawHtml).toContain('data-unit-language-snapshot="true"');
+      expect(rawHtml).toContain('data-session-tracker="true"');
+
+      // Human-readable session pills resolve vocabulary instead of raw IDs
+      expect(plainText).toContain("١ · bread / milk");
+      // Cross-unit Spiral Review surfaces earlier-unit sources (e.g. L1-U1, L1-U2)
+      expect(plainText).toContain("L1-U1");
+      expect(plainText).toContain("L1-U2");
+      expect(plainText).toContain("cup / spoon");
     });
   });
 });

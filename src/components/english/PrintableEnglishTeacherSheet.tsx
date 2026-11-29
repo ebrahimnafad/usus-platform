@@ -3,7 +3,10 @@ import {
   CARD_TYPE_LABELS,
   MASTER_TAXONOMY,
   getAcquisitionLevel,
+  getUnitOverviewSummary,
   resolveCardTaxonomyLinks,
+  type UnitOverviewSummary,
+  type UnitSpiralReviewGroup,
 } from "@/curriculum/english-catalog";
 import type {
   EnglishUnit,
@@ -195,7 +198,7 @@ function TeacherSheetUnitHeader({
   const cardCountAr = formatEasternNumber(unit.cards.length);
 
   return (
-    <header className="mb-4 border-b-2 border-[#B4782C] pb-3">
+    <header className="mb-2.5 border-b-2 border-[#B4782C] pb-2">
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
@@ -263,30 +266,30 @@ function UnitPropBoxCard({
   return (
     <div
       data-unit-prop-box="true"
-      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-3 text-xs"
+      className="rounded-lg border border-[#DFC99B] bg-[#FBF6E6] p-2 text-[11px]"
     >
-      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-1.5">
+      <div className="mb-1 flex items-center justify-between gap-2 border-b border-[#E8DCB8] pb-1">
         <span className="font-extrabold text-[#7A4E14]">
           صندوق وسائل الوحدة
         </span>
         <LtrIsolate
           lang="en"
-          className="rounded bg-[#8A5A19] px-2 py-0.5 text-[10px] font-extrabold text-white"
+          className="rounded bg-[#8A5A19] px-1.5 py-0.5 text-[9.5px] font-extrabold text-white"
         >
           Unit Prop Box
         </LtrIsolate>
       </div>
-      <ul className="space-y-1.5">
+      <ul className="space-y-0.5">
         {props.map((prop, idx) => (
           <li
             key={`${prop.label_en}-${idx}`}
-            className="flex items-center justify-between gap-1.5 text-[11px] leading-snug"
+            className="flex items-center justify-between gap-1 text-[10px] leading-tight"
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1">
               <span
                 data-prop-checkbox="true"
                 aria-hidden="true"
-                className="inline-block size-3 shrink-0 rounded-[2px] border border-[#8A5A19] bg-white"
+                className="inline-block size-2.5 shrink-0 rounded-[2px] border border-[#8A5A19] bg-white"
               />
               <span aria-hidden="true">{prop.icon}</span>
               <span className="font-semibold">
@@ -295,7 +298,7 @@ function UnitPropBoxCard({
             </span>
             <LtrIsolate
               lang="en"
-              className="text-[10px] font-medium text-[#6E7781]"
+              className="text-[9.5px] font-medium text-[#6E7781]"
             >
               {prop.label_en}
             </LtrIsolate>
@@ -306,65 +309,158 @@ function UnitPropBoxCard({
   );
 }
 
+function formatShortCardPill(
+  cardId: string,
+  cardShortLabels: Record<string, string>
+): string {
+  const rawNum = Number(cardId.split("-").pop());
+  const numLabel = Number.isFinite(rawNum)
+    ? formatEasternNumber(rawNum)
+    : cardId;
+  const shortLabel = cardShortLabels[cardId];
+  return shortLabel && shortLabel !== cardId
+    ? `${numLabel} · ${shortLabel}`
+    : numLabel;
+}
+
+const SESSION_RHYTHM_STEPS: ReadonlyArray<{
+  step: string;
+  titleAr: string;
+  durationAr: string;
+  detailAr: string;
+}> = [
+  {
+    step: "١",
+    titleAr: "مراجعة حلزونية",
+    durationAr: "٢ د",
+    detailAr: "استرجاع سريع بالحركة",
+  },
+  {
+    step: "٢",
+    titleAr: "عرض + TPR",
+    durationAr: "٤ د",
+    detailAr: "البطاقة + النموذج الصوتي",
+  },
+  {
+    step: "٣",
+    titleAr: "لعب وترديد",
+    durationAr: "٥ د",
+    detailAr: "تطبيق خطوات اللعب",
+  },
+  {
+    step: "٤",
+    titleAr: "سُلّم الدعم",
+    durationAr: "٢–٤ د",
+    detailAr: "إشارة ← كلمة ← جملة",
+  },
+];
+
+function TeacherSheetSessionRhythmBar(): React.ReactElement {
+  return (
+    <section
+      data-session-rhythm="true"
+      aria-label="إيقاع الجلسة"
+      className="mb-2 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] px-2.5 py-1.5"
+    >
+      <div className="mb-1 flex items-center justify-between">
+        <span className="text-[11px] font-black text-[#7A4E14]">
+          إيقاع الجلسة اليومية (١٠–١٥ دقيقة)
+        </span>
+        <LtrIsolate lang="en" className="text-[10px] font-bold text-[#8A5A19]">
+          10–15 Min Session Rhythm
+        </LtrIsolate>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 print:grid-cols-4">
+        {SESSION_RHYTHM_STEPS.map((item) => (
+          <div
+            key={item.step}
+            className="flex items-start gap-1.5 rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] px-2 py-1"
+          >
+            <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#B4782C] text-[10px] font-black text-white">
+              {item.step}
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1 text-[10px] font-extrabold leading-tight">
+                <span>{item.titleAr}</span>
+                <span className="text-[9.5px] font-bold text-[#8A5A19]">
+                  ({item.durationAr})
+                </span>
+              </div>
+              <div className="text-[9.5px] leading-tight text-[#57606A]">
+                {item.detailAr}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function TeacherSheetUnitPacing({
   pacing,
   unitProps,
+  cardShortLabels,
 }: {
   pacing: readonly UnitPacingSession[];
   unitProps?: readonly UnitPropItem[];
+  cardShortLabels: Record<string, string>;
 }): React.ReactElement {
   return (
     <section
       data-unit-pacing="true"
       aria-labelledby="unit-pacing-heading"
-      className="break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-4"
+      className="mb-2 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[#FAF6E8] p-2.5"
     >
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
+      <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-1">
         <h2
           id="unit-pacing-heading"
-          className="text-sm font-black tracking-tight"
+          className="text-xs font-black tracking-tight"
         >
           توزيع جلسات الوحدة والمراجعة الحلزونية (
           {formatEasternNumber(pacing.length)} جلسات)
         </h2>
-        <LtrIsolate lang="en" className="text-xs font-bold text-[#7A4E14]">
+        <LtrIsolate lang="en" className="text-[11px] font-bold text-[#7A4E14]">
           Unit Pacing &amp; Spiral Review
         </LtrIsolate>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 print:grid-cols-3">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3 print:grid-cols-3">
         {pacing.map((session) => (
           <div
             key={session.session}
-            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-3 text-xs"
+            className="rounded-lg border border-[#E5DEC9] bg-[var(--english-paper)] p-1.5 text-[11px]"
           >
-            <div className="mb-1 flex items-center justify-between gap-1.5">
-              <span className="font-bold leading-snug">
+            <div className="mb-0.5 flex items-center justify-between gap-1.5">
+              <span className="font-bold leading-tight">
                 <BidiText text={session.title_ar} />
               </span>
-              <LtrIsolate className="rounded bg-[#B4782C] px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
+              <LtrIsolate className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-white">
                 S{session.session}
               </LtrIsolate>
             </div>
-            <div className="mb-2 text-left text-[10.5px] font-semibold leading-snug text-[#6E7781]">
+            <div className="mb-1 text-left text-[10px] font-semibold leading-tight text-[#6E7781]">
               <LtrIsolate lang="en">{session.title}</LtrIsolate>
             </div>
-            <div className="mb-1.5 flex flex-wrap items-center gap-1">
-              <span className="text-[10px] font-extrabold text-[#57606A]">
+            <div className="mb-0.5 flex flex-wrap items-center gap-1">
+              <span className="text-[9.5px] font-extrabold text-[#57606A]">
                 جديد:
               </span>
               {session.new_card_ids.map((id) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="rounded bg-[var(--english-ink)] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white hover:bg-[#B4782C]"
+                  title={id}
+                  className="rounded bg-[var(--english-ink)] px-1.5 py-0.5 text-[9.5px] font-bold leading-none text-white hover:bg-[#B4782C]"
                 >
-                  <LtrIsolate>{id}</LtrIsolate>
+                  <LtrIsolate>
+                    {formatShortCardPill(id, cardShortLabels)}
+                  </LtrIsolate>
                 </a>
               ))}
             </div>
-            <div className="mb-2 flex flex-wrap items-center gap-1">
-              <span className="text-[10px] font-extrabold text-[#8A5A19]">
+            <div className="mb-1 flex flex-wrap items-center gap-1">
+              <span className="text-[9.5px] font-extrabold text-[#8A5A19]">
                 مراجعة:
               </span>
               {session.review_card_ids.length > 0 ? (
@@ -372,16 +468,19 @@ function TeacherSheetUnitPacing({
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[#7A4E14] hover:bg-[#F5E6C4]"
+                    title={id}
+                    className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 text-[9.5px] font-bold leading-none text-[#7A4E14] hover:bg-[#F5E6C4]"
                   >
-                    <LtrIsolate>{id}</LtrIsolate>
+                    <LtrIsolate>
+                      {formatShortCardPill(id, cardShortLabels)}
+                    </LtrIsolate>
                   </a>
                 ))
               ) : (
-                <span className="text-[10px] text-[#8C959F]">—</span>
+                <span className="text-[9.5px] text-[#8C959F]">—</span>
               )}
             </div>
-            <p className="text-right text-[11px] leading-relaxed text-[#4B525A]">
+            <p className="text-right text-[10px] leading-snug text-[#4B525A]">
               <BidiText text={session.focus_ar} />
             </p>
           </div>
@@ -390,6 +489,187 @@ function TeacherSheetUnitPacing({
         {unitProps && unitProps.length > 0 && (
           <UnitPropBoxCard props={unitProps} />
         )}
+      </div>
+    </section>
+  );
+}
+
+function TeacherSheetSpiralReviewStrip({
+  groups,
+}: {
+  groups: readonly UnitSpiralReviewGroup[];
+}): React.ReactElement {
+  return (
+    <section
+      data-cross-unit-spiral="true"
+      aria-label="المراجعة الحلزونية من الوحدات السابقة"
+      className="mb-2 break-inside-avoid rounded-xl border border-[#DFC99B] bg-[#FBF6E6] px-2.5 py-1.5"
+    >
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] font-black text-[#7A4E14]">
+          المراجعة الحلزونية من الوحدات السابقة
+        </span>
+        <LtrIsolate lang="en" className="text-[10px] font-bold text-[#8A5A19]">
+          Cross-Unit Spiral Review
+        </LtrIsolate>
+      </div>
+      {groups.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {groups.map((group) => (
+            <div
+              key={group.sourceUnitId}
+              className="flex flex-wrap items-center gap-1 rounded-lg border border-[#E5D3B3] bg-white px-2 py-0.5 text-[10px]"
+            >
+              <LtrIsolate className="rounded bg-[#8A5A19] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-white">
+                {group.sourceUnitId}
+              </LtrIsolate>
+              {group.items.map((item) => (
+                <LtrIsolate
+                  key={item.id}
+                  lang="en"
+                  className="rounded border border-[#E5DEC9] bg-[#FAF6E8] px-1.5 py-0.5 font-semibold text-[#4B525A]"
+                >
+                  {item.label}
+                </LtrIsolate>
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-[10.5px] leading-snug text-[#57606A]">
+          الوحدة التأسيسية الأولى — لا توجد مفردات مسترجعة من وحدات سابقة؛ تُبنى
+          المراجعة الحلزونية داخلياً عبر الجلسات الخمس.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function TeacherSheetLanguageSnapshot({
+  summary,
+}: {
+  summary: UnitOverviewSummary;
+}): React.ReactElement {
+  return (
+    <section
+      data-unit-language-snapshot="true"
+      aria-label="خريطة لغة الوحدة"
+      className="mb-2 break-inside-avoid rounded-xl border border-[#E2D6B8] bg-[var(--english-paper)] px-2.5 py-1.5"
+    >
+      <div className="mb-1 flex items-center justify-between border-b border-[#E5DEC9] pb-1">
+        <span className="text-[11px] font-black text-[var(--english-ink)]">
+          خريطة لغة الوحدة السريعة
+        </span>
+        <LtrIsolate lang="en" className="text-[10px] font-bold text-[#7A4E14]">
+          Unit Language Snapshot
+        </LtrIsolate>
+      </div>
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3 print:grid-cols-3">
+        <div className="rounded-lg border border-[#E5DEC9] bg-[#FAF6E8] p-1.5">
+          <div className="mb-1 text-[10px] font-extrabold text-[#57606A]">
+            المفردات المستهدفة ({formatEasternNumber(summary.vocabulary.length)}
+            )
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {summary.vocabulary.map((word) => (
+              <LtrIsolate
+                key={word}
+                lang="en"
+                className="rounded border border-[#DDD6C1] bg-white px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--english-ink)]"
+              >
+                {word}
+              </LtrIsolate>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#E5DEC9] bg-[#FAF6E8] p-1.5">
+          <div className="mb-1 text-[10px] font-extrabold text-[#57606A]">
+            التراكيب والأنماط ({formatEasternNumber(summary.patterns.length)})
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {summary.patterns.map((pattern) => (
+              <LtrIsolate
+                key={pattern}
+                lang="en"
+                className="rounded border border-[#DFC99B] bg-[#FBF2DF] px-1.5 py-0.5 text-[9.5px] font-bold text-[#7A4E14]"
+              >
+                {pattern}
+              </LtrIsolate>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#E5DEC9] bg-[#FAF6E8] p-1.5">
+          <div className="mb-1 text-[10px] font-extrabold text-[#57606A]">
+            توزيع أنواع البطاقات
+          </div>
+          <ul className="space-y-0.5 text-[9.5px]">
+            {summary.cardTypeCounts.map((entry) => (
+              <li
+                key={entry.type}
+                className="flex items-center justify-between gap-1.5"
+              >
+                <LtrIsolate lang="en" className="font-semibold text-[#4B525A]">
+                  {entry.label}
+                </LtrIsolate>
+                <span className="rounded bg-white px-1.5 py-0.5 font-bold text-[#7A4E14]">
+                  {formatEasternNumber(entry.count)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TeacherSheetSessionTracker({
+  pacing,
+}: {
+  pacing: readonly UnitPacingSession[];
+}): React.ReactElement {
+  return (
+    <section
+      data-session-tracker="true"
+      aria-label="سجل متابعة الجلسات"
+      className="break-inside-avoid rounded-xl border border-[#DDD6C1] bg-[#F9F6EC] px-2.5 py-1.5"
+    >
+      <div className="mb-1 flex items-center justify-between">
+        <span className="text-[11px] font-black text-[var(--english-ink)]">
+          سجل متابعة الجلسات والملاحظة الصفية
+        </span>
+        <LtrIsolate lang="en" className="text-[10px] font-bold text-[#6E7781]">
+          Session Check-Off &amp; Support Ladder Pulse
+        </LtrIsolate>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5 print:grid-cols-5">
+        {pacing.map((session) => (
+          <div
+            key={session.session}
+            className="rounded-lg border border-[#DDD6C1] bg-white p-1.5 text-[9.5px]"
+          >
+            <div className="mb-0.5 flex items-center justify-between">
+              <LtrIsolate className="rounded bg-[#B4782C] px-1.5 py-0.5 font-mono font-extrabold text-white">
+                S{session.session}
+              </LtrIsolate>
+              <span className="flex items-center gap-1 font-bold text-[#4B525A]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block size-2.5 rounded-[2px] border border-[#8A5A19] bg-white"
+                />
+                أُنجزت
+              </span>
+            </div>
+            <div className="mb-0.5 text-[#6E7781]">التاريخ: ____/____</div>
+            <div className="flex items-center justify-between text-[9px] font-semibold text-[#57606A]">
+              <span>○ إشارة</span>
+              <span>○ كلمة</span>
+              <span>○ جملة</span>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -617,6 +897,7 @@ export function PrintableEnglishTeacherSheet({
 }: PrintableEnglishTeacherSheetProps): React.ReactElement {
   const resolvedThumbMap =
     cardThumbMap ?? getAvailableEnglishCardThumbMap(unit.cards);
+  const overviewSummary = getUnitOverviewSummary(unit);
   const pages = paginateTeacherSheetCards(unit.cards);
   const totalPages = pages.length;
 
@@ -658,11 +939,20 @@ export function PrintableEnglishTeacherSheet({
             {page.pageNumber === 1 ? (
               <>
                 <TeacherSheetUnitHeader unit={unit} />
+                <TeacherSheetSessionRhythmBar />
                 {unit.pacing && unit.pacing.length > 0 && (
                   <TeacherSheetUnitPacing
                     pacing={unit.pacing}
                     unitProps={unit.unit_props}
+                    cardShortLabels={overviewSummary.cardShortLabels}
                   />
+                )}
+                <TeacherSheetSpiralReviewStrip
+                  groups={overviewSummary.spiralReviewGroups}
+                />
+                <TeacherSheetLanguageSnapshot summary={overviewSummary} />
+                {unit.pacing && unit.pacing.length > 0 && (
+                  <TeacherSheetSessionTracker pacing={unit.pacing} />
                 )}
               </>
             ) : (
