@@ -867,6 +867,143 @@ async function main() {
     );
 
     await contextClobber.close();
+
+    // 17. Pending recovery checks (a-d) & 18. Focus check
+    console.log("\nRunning Pending Recovery (a-d) & Focus E2E checks...");
+    const contextRecovery = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const pageRecovery = await contextRecovery.newPage();
+
+    // (a) Click ALREADY-selected lesson (lesson=1)
+    await openStudio(
+      pageRecovery,
+      "?lesson=1&seed=RECOV001&difficulty=scaffolded&view=worksheet"
+    );
+    await pageRecovery.locator('[data-lesson-item="K-١"]').click();
+    await pageRecovery.waitForTimeout(800);
+    const pendingAfterSameLesson = await pageRecovery
+      .locator('[data-studio-canvas="true"]')
+      .getAttribute("data-canvas-pending");
+    console.log(
+      `Scenario (a) same-lesson click: data-canvas-pending after 800ms = ${pendingAfterSameLesson}`
+    );
+
+    // (b) Click ALREADY-selected difficulty (scaffolded)
+    await openStudio(
+      pageRecovery,
+      "?lesson=1&seed=RECOV001&difficulty=scaffolded&view=worksheet"
+    );
+    await pageRecovery.locator('[data-difficulty-option="scaffolded"]').click();
+    await pageRecovery.waitForTimeout(300);
+    const pendingAfterSameDiff = await pageRecovery
+      .locator('[data-studio-canvas="true"]')
+      .getAttribute("data-canvas-pending");
+    assert(
+      pendingAfterSameDiff === "false",
+      `Scenario (b) same-difficulty click left pending=${pendingAfterSameDiff}`
+    );
+    console.log("✓ Scenario (b) same-difficulty click stayed interactive");
+
+    // (c) Regenerate seed twice quickly
+    await openStudio(
+      pageRecovery,
+      "?lesson=1&seed=RECOV001&difficulty=scaffolded&view=worksheet"
+    );
+    await pageRecovery.locator('[data-regenerate-seed="true"]').click();
+    await pageRecovery.locator('[data-regenerate-seed="true"]').click();
+    await waitForCanvasIdle(pageRecovery);
+    const toolbarDisabledAfterDoubleSeed = await pageRecovery
+      .locator('[data-studio-canvas-toolbar="true"]')
+      .getAttribute("aria-disabled");
+    assert(
+      toolbarDisabledAfterDoubleSeed === null,
+      `Scenario (c) double seed regen left toolbar aria-disabled=${toolbarDisabledAfterDoubleSeed}`
+    );
+    console.log(
+      "✓ Scenario (c) double seed regenerate settled and canvas is interactive"
+    );
+
+    // (d) Panel navigation whose RSC request aborts
+    await openStudio(
+      pageRecovery,
+      "?lesson=1&seed=RECOV001&difficulty=scaffolded&view=worksheet"
+    );
+    let abortedCount = 0;
+    await pageRecovery.route("**/math/k*", async (route) => {
+      const req = route.request();
+      if (req.headers()["rsc"] && req.url().includes("lesson=5")) {
+        abortedCount += 1;
+        await route.abort();
+        return;
+      }
+      await route.continue();
+    });
+    await pageRecovery.locator('[data-lesson-item="K-٥"]').click();
+    await pageRecovery.waitForTimeout(1000);
+    const pendingAfterAbort1s = await pageRecovery
+      .locator('[data-studio-canvas="true"]')
+      .getAttribute("data-canvas-pending");
+    console.log(
+      `Scenario (d) aborted RSC (aborted=${abortedCount}): data-canvas-pending at 1s = ${pendingAfterAbort1s}, url=${pageRecovery.url()}`
+    );
+    await pageRecovery.unroute("**/math/k*");
+    await pageRecovery.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-studio-canvas="true"]')
+          ?.getAttribute("data-canvas-pending") === "false",
+      null,
+      { timeout: 12000 }
+    );
+    console.log(
+      "✓ Scenario (d) canvas recovered to interactive after timeout/fallback"
+    );
+
+    // Task 3: Focus check when inert is applied during pending
+    await openStudio(
+      pageRecovery,
+      "?lesson=1&seed=FOCUS001&difficulty=scaffolded&view=worksheet"
+    );
+    let releaseFocusNav;
+    const focusNavPaused = new Promise((r) => {
+      releaseFocusNav = r;
+    });
+    await pageRecovery.route("**/math/k*", async (route) => {
+      const req = route.request();
+      if (req.headers()["rsc"] && req.url().includes("lesson=5")) {
+        await focusNavPaused;
+      }
+      await route.continue();
+    });
+    await pageRecovery.locator('[data-view-tab="answer-key"]').focus();
+    const activeBefore = await pageRecovery.evaluate(
+      () =>
+        document.activeElement?.getAttribute("data-view-tab") ??
+        document.activeElement?.tagName
+    );
+    await pageRecovery.evaluate(() => {
+      document.querySelector('[data-lesson-item="K-٥"]')?.click();
+    });
+    await pageRecovery.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-studio-canvas="true"]')
+          ?.getAttribute("data-canvas-pending") === "true"
+    );
+    const activeDuringPending = await pageRecovery.evaluate(
+      () => document.activeElement?.tagName
+    );
+    releaseFocusNav();
+    await waitForCanvasIdle(pageRecovery);
+    const activeAfterSettle = await pageRecovery.evaluate(
+      () => document.activeElement?.tagName
+    );
+    console.log(
+      `Task 3 focus check: before=${activeBefore}, duringPending=${activeDuringPending}, afterSettle=${activeAfterSettle}`
+    );
+
+    await contextRecovery.close();
     await browser.close();
 
     console.log("\n🎉 ALL PLAYWRIGHT E2E TESTS PASSED SUCCESSFULLY! 🎉");
