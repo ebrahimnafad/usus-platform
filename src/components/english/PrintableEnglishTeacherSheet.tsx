@@ -751,10 +751,10 @@ function TeacherSheetCardEntry({
       id={card.card_id}
       data-teacher-card-id={card.card_id}
       aria-labelledby={`heading-${card.card_id}`}
-      className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] px-2.5 py-2"
+      className="break-inside-avoid scroll-mt-20 rounded-xl border border-[#DFD7C2] bg-[#FFFDF8] px-2.5 py-1.5"
     >
       {/* ── Anchor Row: 3:4 Thumbnail + Identity + Target + IPA + Audio QR ── */}
-      <div className="mb-1 flex items-center justify-between gap-2.5 border-b border-[#EEE8D6] pb-1">
+      <div className="mb-0.5 flex items-center justify-between gap-2 border-b border-[#EEE8D6] pb-0.5">
         <div className="flex min-w-0 items-center gap-2">
           <CardThumbnail
             cardId={card.card_id}
@@ -808,7 +808,7 @@ function TeacherSheetCardEntry({
       {/* ── Elevated TPR & Props Action Strip ── */}
       <div
         data-tpr-strip={card.card_id}
-        className="mb-1 rounded-lg border border-[#E6DFC8] bg-[#F7F3E3] px-2.5 py-1 text-[11px] leading-tight"
+        className="mb-0.5 rounded-lg border border-[#E6DFC8] bg-[#F7F3E3] px-2 py-0.5 text-[11px] leading-tight"
       >
         <div className="mb-0.5 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] font-extrabold tracking-wide text-[#8A5A19]">
@@ -829,11 +829,11 @@ function TeacherSheetCardEntry({
       </div>
 
       {/* ── Unified 2-Column RTL Pedagogy Block ── */}
-      <div className="grid grid-cols-1 gap-1.5 text-[11px] leading-tight sm:grid-cols-2 print:grid-cols-2">
+      <div className="grid grid-cols-1 gap-1 text-[11px] leading-tight sm:grid-cols-2 print:grid-cols-2">
         {PEDAGOGY_COLUMN_GROUPS.map((field) => (
           <div
             key={field.key}
-            className={`rounded-lg px-2.5 py-1 ${field.boxClass}`}
+            className={`rounded-lg px-2 py-0.5 ${field.boxClass}`}
           >
             <div
               className={`text-[10px] font-extrabold tracking-wide ${field.labelClass}`}
@@ -851,7 +851,7 @@ function TeacherSheetCardEntry({
       {hasTaxonomyLinks && (
         <div
           data-card-taxonomy-links={card.card_id}
-          className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 border-t border-[#EEE8D6] pt-1 text-[10px]"
+          className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 border-t border-[#EEE8D6] pt-0.5 text-[10px]"
         >
           {TAXONOMY_LINK_GROUPS.map((group) => {
             const items: TaxonomyItem[] = taxonomyLinks[group.key];
@@ -964,7 +964,7 @@ export function PrintableEnglishTeacherSheet({
             )}
 
             {page.cards.length > 0 && (
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {page.cards.map(({ card, cardNumber }) => (
                   <TeacherSheetCardEntry
                     key={card.card_id}

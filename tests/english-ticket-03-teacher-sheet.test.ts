@@ -507,79 +507,87 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
       expect(html).toContain("L1-U1");
     });
 
-    it("prints and slices L1-U1 Teacher Sheet into exactly 4 A4 pages (never 7) in headless Edge and computeSmartPageSlices", async () => {
+    it("prints and slices L1-U1 and L1-U5 Teacher Sheets into exactly 4 A4 pages (never 5 or 7) in headless Edge and computeSmartPageSlices", async () => {
       const { countPdfPages, PDF_OPTS } =
         await import("../scripts/lib/print-measure.mjs");
 
-      const apiReq = new NextRequest(
-        "http://localhost:3000/api/english-print-html?unit=L1-U1&layout=teacher-sheet"
-      );
-      const apiRes = await getEnglishPrintHtml(apiReq);
-      const { html } = (await apiRes.json()) as { html: string; title: string };
+      for (const unitId of ["L1-U1", "L1-U5"]) {
+        const apiReq = new NextRequest(
+          `http://localhost:3000/api/english-print-html?unit=${unitId}&layout=teacher-sheet`
+        );
+        const apiRes = await getEnglishPrintHtml(apiReq);
+        const { html } = (await apiRes.json()) as {
+          html: string;
+          title: string;
+        };
 
-      await withHeadlessEdgePage(
-        { width: 794, height: 1123 },
-        async (page, compiledCss) => {
-          const fullDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><style>html,body{margin:0;padding:0;background:#fff;}${compiledCss}</style></head><body>${html}</body></html>`;
-          await page.setContent(fullDoc, { waitUntil: "load" });
+        await withHeadlessEdgePage(
+          { width: 794, height: 1123 },
+          async (page, compiledCss) => {
+            const fullDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8" /><style>html,body{margin:0;padding:0;background:#fff;}${compiledCss}</style></head><body>${html}</body></html>`;
+            await page.setContent(fullDoc, { waitUntil: "load" });
 
-          // 1. Verify offscreen PDF capture geometry (718px width, 1039px A4 slice budget)
-          const sheetMeasurements = await page.evaluate(() => {
-            const sheets = Array.from(
-              document.querySelectorAll<HTMLElement>(
-                "[data-teacher-sheet-page]"
-              )
-            );
-            return sheets.map((sheet) => {
-              sheet.style.width = "718px";
-              sheet.style.minHeight = "0";
-              sheet.style.padding = "0";
-              sheet.style.margin = "0";
-              sheet.style.border = "0";
-              const rect = sheet.getBoundingClientRect();
-              const blocks = Array.from(
-                sheet.querySelectorAll<HTMLElement>(
-                  ".break-inside-avoid, header, footer"
+            // 1. Verify offscreen PDF capture geometry (718px width, 1039px A4 slice budget)
+            const sheetMeasurements = await page.evaluate(() => {
+              const sheets = Array.from(
+                document.querySelectorAll<HTMLElement>(
+                  "[data-teacher-sheet-page]"
                 )
-              ).map((el) => {
-                const r = el.getBoundingClientRect();
+              );
+              return sheets.map((sheet) => {
+                sheet.style.width = "718px";
+                sheet.style.minHeight = "0";
+                sheet.style.padding = "0";
+                sheet.style.margin = "0";
+                sheet.style.border = "0";
+                const rect = sheet.getBoundingClientRect();
+                const blocks = Array.from(
+                  sheet.querySelectorAll<HTMLElement>(
+                    ".break-inside-avoid, header, footer"
+                  )
+                ).map((el) => {
+                  const r = el.getBoundingClientRect();
+                  return {
+                    top: (r.top - rect.top) * 2,
+                    bottom: (r.bottom - rect.top) * 2,
+                  };
+                });
                 return {
-                  top: (r.top - rect.top) * 2,
-                  bottom: (r.bottom - rect.top) * 2,
+                  page: Number(sheet.getAttribute("data-teacher-sheet-page")),
+                  heightPx: Math.round(rect.height),
+                  canvasWidth: Math.round(rect.width * 2),
+                  canvasHeight: Math.round(rect.height * 2),
+                  blocks,
                 };
               });
-              return {
-                page: Number(sheet.getAttribute("data-teacher-sheet-page")),
-                heightPx: Math.round(rect.height),
-                canvasWidth: Math.round(rect.width * 2),
-                canvasHeight: Math.round(rect.height * 2),
-                blocks,
-              };
             });
-          });
 
-          expect(sheetMeasurements).toHaveLength(4);
-          const contentRatio = 275 / 190;
-          for (const m of sheetMeasurements) {
-            const maxSliceHeightPx = Math.round(m.canvasWidth * contentRatio);
-            const slices = computeSmartPageSlices(
-              m.canvasHeight,
-              maxSliceHeightPx,
-              m.blocks
-            );
+            expect(sheetMeasurements).toHaveLength(4);
+            const contentRatio = 275 / 190;
+            for (const m of sheetMeasurements) {
+              const maxSliceHeightPx = Math.round(m.canvasWidth * contentRatio);
+              const slices = computeSmartPageSlices(
+                m.canvasHeight,
+                maxSliceHeightPx,
+                m.blocks
+              );
+              expect(
+                slices,
+                `${unitId} Teacher Sheet page ${m.page} (height ${m.heightPx}px) spilled into ${slices.length} PDF slices`
+              ).toHaveLength(1);
+            }
+
+            // 2. Verify native browser @media print produces exactly 4 physical A4 pages
+            await page.setContent(fullDoc, { waitUntil: "load" });
+            await page.emulateMedia({ media: "print" });
+            const pdfBuffer = await page.pdf(PDF_OPTS);
             expect(
-              slices,
-              `Teacher Sheet page ${m.page} (height ${m.heightPx}px) spilled into ${slices.length} PDF slices`
-            ).toHaveLength(1);
+              countPdfPages(pdfBuffer),
+              `${unitId} printed to wrong number of A4 pages`
+            ).toBe(4);
           }
-
-          // 2. Verify native browser @media print produces exactly 4 physical A4 pages
-          await page.setContent(fullDoc, { waitUntil: "load" });
-          await page.emulateMedia({ media: "print" });
-          const pdfBuffer = await page.pdf(PDF_OPTS);
-          expect(countPdfPages(pdfBuffer)).toBe(4);
-        }
-      );
+        );
+      }
     }, 60_000);
   });
 });
