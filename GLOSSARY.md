@@ -359,3 +359,23 @@ _Avoid_: Grade, Reading Level, stage
 **Support Ladder**:
 The three-rung child-response progression (`① GESTURE` → `② WORD` → `③ PHRASE`) on a Teaching Card back (`GROW THE LANGUAGE`) that guides the teacher in accepting any valid communicative attempt from a pre-literacy child and recasting one step up toward the target phrase.
 _Avoid_: Grading rubric, assessment scale, response cues
+
+**English Unit**:
+A thematic 12-card, 5-session instructional sequence within an Acquisition Level (such as `L1-U1` _Me & My World_), pairing printable Teaching Cards with a Unit Prop Box and a companion Teacher Sheet.
+_Avoid_: Lesson, module, chapter
+
+**Curriculum Unit Map**:
+The master L1–L3 roadmap defining every English Unit's ID, Acquisition Level, theme, authoring status (`authored` or `planned`), and target Master Curriculum Taxonomy items across all three libraries.
+_Avoid_: Syllabus, pacing calendar, scope and sequence
+
+**Level Hub**:
+The intermediate screen at `/english` presenting the three `Acquisition Level`s (`L1`, `L2`, `L3`) as a card grid, serving as the entry point into each level's dedicated units page.
+_Avoid_: Level selector, level picker, unit directory
+
+**Spiral Review**:
+Reusing Master Curriculum Taxonomy items introduced in an earlier English Unit or lower Acquisition Level (`item.level <= unit.level`) inside a later unit to reinforce comprehension and oral production across contexts.
+_Avoid_: Backfill, regression review, level mixing
+
+**Audio Model**:
+The American English MP3 recording of a Teaching Card's Main Dialogue, linked from its Teacher Sheet (`audio_ref`) so teachers can model natural linking, stress, and intonation before class.
+_Avoid_: Voiceover, sound file, audio track

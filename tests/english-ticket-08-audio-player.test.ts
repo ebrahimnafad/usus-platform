@@ -3,7 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PILOT_UNIT_1 } from "@/curriculum/english-catalog";
+import {
+  CURRICULUM_UNIT_MAP,
+  ENGLISH_UNITS,
+  PILOT_UNIT_1,
+} from "@/curriculum/english-catalog";
 import {
   getEnglishAudioFilePath,
   resolveEnglishAudioUrl,
@@ -37,6 +41,58 @@ describe("English Ticket 08 — Teacher Sheet Audio Player & Pilot Dialogue Clip
           `Missing pilot audio file at ${path.relative(process.cwd(), diskPath)}`
         ).toBe(true);
         expect(fs.statSync(diskPath).size).toBeGreaterThan(1000);
+      }
+    });
+
+    it("verifies every authored unit card has a valid non-empty MP3 Audio Model on disk", () => {
+      const authoredUnitIds = CURRICULUM_UNIT_MAP.units
+        .filter((entry) => entry.status === "authored")
+        .map((entry) => entry.unit_id);
+
+      const unitsById = new Map(ENGLISH_UNITS.map((u) => [u.unit_id, u]));
+
+      for (const unitId of authoredUnitIds) {
+        const unit = unitsById.get(unitId);
+        expect(
+          unit,
+          `Missing authored unit ${unitId} in ENGLISH_UNITS`
+        ).toBeDefined();
+        if (!unit) continue;
+
+        for (const card of unit.cards) {
+          const resolvedUrl = resolveEnglishAudioUrl(
+            card.teacher_sheet.audio_ref
+          );
+          expect(resolvedUrl).toBe(`/audio/english/${card.card_id}.mp3`);
+
+          const diskPath = getEnglishAudioFilePath(
+            card.teacher_sheet.audio_ref
+          );
+          expect(
+            fs.existsSync(diskPath),
+            `Missing Audio Model MP3 at ${path.relative(process.cwd(), diskPath)}`
+          ).toBe(true);
+
+          const stat = fs.statSync(diskPath);
+          expect(
+            stat.size,
+            `Audio Model MP3 too small for ${card.card_id}`
+          ).toBeGreaterThan(1000);
+
+          const header = Buffer.alloc(3);
+          const fd = fs.openSync(diskPath, "r");
+          try {
+            fs.readSync(fd, header, 0, 3, 0);
+          } finally {
+            fs.closeSync(fd);
+          }
+          const isMp3Sync = header[0] === 0xff && (header[1] & 0xe0) === 0xe0;
+          const isId3 = header.toString("ascii") === "ID3";
+          expect(
+            isMp3Sync || isId3,
+            `Invalid MP3 header for ${card.card_id}: ${header.toString("hex")}`
+          ).toBe(true);
+        }
       }
     });
   });
