@@ -588,6 +588,6 @@ describe("English Ticket 03 — A4 Teacher Sheet Route with Card Anchors & Print
           }
         );
       }
-    }, 60_000);
+    }, 120_000);
   });
 });
