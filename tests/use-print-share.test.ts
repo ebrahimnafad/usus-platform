@@ -101,9 +101,16 @@ vi.mock("@/lib/print-html-iframe", async () => {
   };
 });
 
-vi.mock("@/lib/share-print", () => ({
-  sharePrintPdfFile: sharePrintPdfFileMock,
-}));
+vi.mock("@/lib/share-print", async () => {
+  const actual =
+    await vi.importActual<typeof import("@/lib/share-print")>(
+      "@/lib/share-print"
+    );
+  return {
+    ...actual,
+    sharePrintPdfFile: sharePrintPdfFileMock,
+  };
+});
 
 import {
   usePrintShare,
@@ -139,6 +146,18 @@ function unmountHook(): void {
   }
 }
 
+const PDF = () =>
+  new File(["pdf"], "worksheet.pdf", { type: "application/pdf" });
+
+const baseOpts: UsePrintShareOptions = {
+  isOpen: true,
+  isPrinting: false,
+  resolvePayload: async () => ({ bodyHtml: "<p>sheet</p>", title: "ورقة" }),
+  colorMode: "color",
+  shareText: "الصف الأول — الدرس ١",
+  shareKey: "sheet-a",
+};
+
 describe("usePrintShare", () => {
   beforeEach(() => {
     hookStates.length = 0;
@@ -147,6 +166,7 @@ describe("usePrintShare", () => {
     hookEffects.length = 0;
     vi.useFakeTimers();
     vi.stubGlobal("window", {});
+    vi.stubGlobal("navigator", { share: vi.fn(), canShare: () => true });
     renderHtmlToPdfFileMock.mockReset();
     sharePrintPdfFileMock.mockReset();
   });
@@ -156,40 +176,34 @@ describe("usePrintShare", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shares PDF with colorMode, fontFamily, and shareText and clears 'تمت المشاركة ✓' after 2500ms", async () => {
-    const pdfFile = new File(["pdf"], "worksheet.pdf", {
-      type: "application/pdf",
-    });
+  it("prepares the PDF on the first tap, then shares the prepared file without regenerating", async () => {
+    const pdfFile = PDF();
     renderHtmlToPdfFileMock.mockResolvedValue(pdfFile);
     sharePrintPdfFileMock.mockResolvedValue("shared");
 
-    const baseOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => ({ bodyHtml: "<p>sheet</p>", title: "ورقة" }),
-      colorMode: "bw",
-      fontFamily: "amiri",
-      shareText: "الصف الأول — الدرس ١",
-    };
-
-    const hook = renderHook(baseOpts);
-    await hook.handleShare();
+    await renderHook(baseOpts).handleShare();
 
     expect(renderHtmlToPdfFileMock).toHaveBeenCalledWith({
       bodyHtml: "<p>sheet</p>",
       title: "ورقة",
-      colorMode: "bw",
-      fontFamily: "amiri",
+      colorMode: "color",
+      fontFamily: undefined,
     });
+    expect(sharePrintPdfFileMock).not.toHaveBeenCalled();
+    expect(renderHook(baseOpts).shareFeedback).toBe(
+      "الملف جاهز — اضغط «مشاركة»"
+    );
+
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(1);
     expect(sharePrintPdfFileMock).toHaveBeenCalledWith({
       title: "ورقة",
       text: "الصف الأول — الدرس ١",
       file: pdfFile,
     });
-
-    const afterShare = renderHook(baseOpts);
-    expect(afterShare.isSharing).toBe(false);
-    expect(afterShare.shareFeedback).toBe("تمت المشاركة ✓");
+    expect(renderHook(baseOpts).isSharing).toBe(false);
+    expect(renderHook(baseOpts).shareFeedback).toBe("تمت المشاركة ✓");
 
     vi.advanceTimersByTime(2499);
     expect(renderHook(baseOpts).shareFeedback).toBe("تمت المشاركة ✓");
@@ -198,21 +212,67 @@ describe("usePrintShare", () => {
     expect(renderHook(baseOpts).shareFeedback).toBeNull();
   });
 
-  it("shows 'المشاركة غير مدعومة هنا' for 3000ms when result is unsupported", async () => {
-    renderHtmlToPdfFileMock.mockResolvedValue(
-      new File(["pdf"], "sheet.pdf", { type: "application/pdf" })
-    );
-    sharePrintPdfFileMock.mockResolvedValue("unsupported");
-
-    const baseOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => ({ bodyHtml: "<p>sheet</p>", title: "ورقة" }),
-      colorMode: "color",
-      shareText: "نص المشاركة",
-    };
+  it("reuses the prepared PDF for a second tap after a cancelled share", async () => {
+    const pdfFile = PDF();
+    renderHtmlToPdfFileMock.mockResolvedValue(pdfFile);
+    sharePrintPdfFileMock.mockResolvedValue("cancelled");
 
     await renderHook(baseOpts).handleShare();
+    await renderHook(baseOpts).handleShare();
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(1);
+    expect(sharePrintPdfFileMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("regenerates the PDF when the share key changes", async () => {
+    const firstPdf = PDF();
+    const secondPdf = new File(["pdf2"], "worksheet-2.pdf", {
+      type: "application/pdf",
+    });
+    renderHtmlToPdfFileMock
+      .mockResolvedValueOnce(firstPdf)
+      .mockResolvedValueOnce(secondPdf);
+    sharePrintPdfFileMock.mockResolvedValue("shared");
+
+    await renderHook(baseOpts).handleShare();
+    const changedOpts = { ...baseOpts, shareKey: "sheet-b" };
+    await renderHook(changedOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(2);
+    expect(sharePrintPdfFileMock).not.toHaveBeenCalled();
+
+    await renderHook(changedOpts).handleShare();
+    expect(sharePrintPdfFileMock).toHaveBeenCalledWith(
+      expect.objectContaining({ file: secondPdf })
+    );
+  });
+
+  it("regenerates the PDF when the colour mode changes", async () => {
+    const colourPdf = PDF();
+    const bwPdf = new File(["bw"], "worksheet-bw.pdf", {
+      type: "application/pdf",
+    });
+    renderHtmlToPdfFileMock
+      .mockResolvedValueOnce(colourPdf)
+      .mockResolvedValueOnce(bwPdf);
+
+    await renderHook(baseOpts).handleShare();
+    const bwOpts = { ...baseOpts, colorMode: "bw" as const };
+    await renderHook(bwOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(2);
+    expect(renderHtmlToPdfFileMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ colorMode: "bw" })
+    );
+  });
+
+  it("reports unsupported instantly without rendering a PDF", async () => {
+    vi.stubGlobal("navigator", {});
+
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).not.toHaveBeenCalled();
     expect(renderHook(baseOpts).shareFeedback).toBe("المشاركة غير مدعومة هنا");
 
     vi.advanceTimersByTime(2999);
@@ -222,80 +282,84 @@ describe("usePrintShare", () => {
     expect(renderHook(baseOpts).shareFeedback).toBeNull();
   });
 
-  it("shows 'تعذّرت المشاركة' and resets isSharing to false on failure", async () => {
-    const baseOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => {
-        throw new Error("API error");
-      },
-      colorMode: "color",
-      shareText: "نص المشاركة",
-    };
+  it("shows 'المشاركة غير مدعومة هنا' when the prepared file is rejected by canShare", async () => {
+    renderHtmlToPdfFileMock.mockResolvedValue(PDF());
+    sharePrintPdfFileMock.mockResolvedValue("unsupported");
 
     await renderHook(baseOpts).handleShare();
-    const afterError = renderHook(baseOpts);
-    expect(afterError.isSharing).toBe(false);
-    expect(afterError.shareFeedback).toBe("تعذّرت المشاركة");
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHook(baseOpts).shareFeedback).toBe("المشاركة غير مدعومة هنا");
+  });
+
+  it("shows 'تعذّرت المشاركة' when the share call fails for a reason other than cancellation", async () => {
+    renderHtmlToPdfFileMock.mockResolvedValue(PDF());
+    sharePrintPdfFileMock.mockResolvedValue("failed");
+
+    await renderHook(baseOpts).handleShare();
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHook(baseOpts).isSharing).toBe(false);
+    expect(renderHook(baseOpts).shareFeedback).toBe("تعذّرت المشاركة");
 
     vi.advanceTimersByTime(2500);
     expect(renderHook(baseOpts).shareFeedback).toBeNull();
   });
 
+  it("shows 'تعذّر تجهيز المشاركة' when preparing the PDF fails", async () => {
+    const failingOpts: UsePrintShareOptions = {
+      ...baseOpts,
+      resolvePayload: async () => {
+        throw new Error("API error");
+      },
+    };
+
+    await renderHook(failingOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).not.toHaveBeenCalled();
+    expect(renderHook(failingOpts).isPreparingShare).toBe(false);
+    expect(renderHook(failingOpts).shareFeedback).toBe("تعذّر تجهيز المشاركة");
+
+    vi.advanceTimersByTime(3000);
+    expect(renderHook(failingOpts).shareFeedback).toBeNull();
+  });
+
   it("prevents execution when isPrinting === true or isSharing === true", async () => {
     const resolvePayload = vi.fn();
+    renderHtmlToPdfFileMock.mockResolvedValue(PDF());
+    sharePrintPdfFileMock.mockResolvedValue("shared");
 
     // 1. Blocked when isPrinting === true
     await renderHook({
-      isOpen: true,
+      ...baseOpts,
       isPrinting: true,
       resolvePayload,
-      colorMode: "color",
-      shareText: "نص",
     }).handleShare();
     expect(resolvePayload).not.toHaveBeenCalled();
 
     // 2. Blocked when isSharing === true
-    let resolveDeferred!: (val: { bodyHtml: string; title: string }) => void;
-    const deferredResolvePayload = vi.fn(
-      () =>
-        new Promise<{ bodyHtml: string; title: string }>((resolve) => {
-          resolveDeferred = resolve;
-        })
-    );
-    renderHtmlToPdfFileMock.mockResolvedValue(
-      new File(["pdf"], "sheet.pdf", { type: "application/pdf" })
-    );
-    sharePrintPdfFileMock.mockResolvedValue("shared");
+    await renderHook(baseOpts).handleShare();
 
-    const opts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: deferredResolvePayload,
-      colorMode: "color",
-      shareText: "نص",
-    };
-    const firstPromise = renderHook(opts).handleShare();
+    let resolveShare!: (value: "shared") => void;
+    sharePrintPdfFileMock.mockReturnValue(
+      new Promise<"shared">((resolve) => {
+        resolveShare = resolve;
+      })
+    );
 
-    const whileSharing = renderHook(opts);
+    const firstPromise = renderHook(baseOpts).handleShare();
+    const whileSharing = renderHook(baseOpts);
     expect(whileSharing.isSharing).toBe(true);
-    await whileSharing.handleShare();
-    expect(deferredResolvePayload).toHaveBeenCalledTimes(1);
 
-    resolveDeferred({ bodyHtml: "<p>ok</p>", title: "t" });
+    await whileSharing.handleShare();
+    expect(sharePrintPdfFileMock).toHaveBeenCalledTimes(1);
+
+    resolveShare("shared");
     await firstPromise;
-    expect(renderHook(opts).isSharing).toBe(false);
+    expect(renderHook(baseOpts).isSharing).toBe(false);
   });
 
   it("cancels an earlier timer when showShareFeedback is called again before expiry", () => {
-    const baseOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => ({ bodyHtml: "", title: "" }),
-      colorMode: "color",
-      shareText: "نص",
-    };
-
     const hook = renderHook(baseOpts);
     hook.showShareFeedback("رسالة أولى", 2500);
     expect(renderHook(baseOpts).shareFeedback).toBe("رسالة أولى");
@@ -314,35 +378,33 @@ describe("usePrintShare", () => {
   });
 
   it("clears feedback and cancels pending timer when isOpen becomes false", () => {
-    const openOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => ({ bodyHtml: "", title: "" }),
-      colorMode: "color",
-      shareText: "نص",
-    };
-
-    const hook = renderHook(openOpts);
+    const hook = renderHook(baseOpts);
     hook.showShareFeedback("تمت المشاركة ✓", 2500);
-    expect(renderHook(openOpts).shareFeedback).toBe("تمت المشاركة ✓");
+    expect(renderHook(baseOpts).shareFeedback).toBe("تمت المشاركة ✓");
     expect(vi.getTimerCount()).toBe(1);
 
-    renderHook({ ...openOpts, isOpen: false });
-    const afterEffectRerender = renderHook({ ...openOpts, isOpen: false });
+    renderHook({ ...baseOpts, isOpen: false });
+    const afterEffectRerender = renderHook({ ...baseOpts, isOpen: false });
     expect(afterEffectRerender.shareFeedback).toBeNull();
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("clears pending timer on unmount", () => {
-    const openOpts: UsePrintShareOptions = {
-      isOpen: true,
-      isPrinting: false,
-      resolvePayload: async () => ({ bodyHtml: "", title: "" }),
-      colorMode: "color",
-      shareText: "نص",
-    };
+  it("discards the prepared PDF when the dialog closes", async () => {
+    renderHtmlToPdfFileMock.mockResolvedValue(PDF());
+    sharePrintPdfFileMock.mockResolvedValue("shared");
 
-    const hook = renderHook(openOpts);
+    await renderHook(baseOpts).handleShare();
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(1);
+
+    renderHook({ ...baseOpts, isOpen: false });
+    await renderHook(baseOpts).handleShare();
+
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(2);
+    expect(sharePrintPdfFileMock).not.toHaveBeenCalled();
+  });
+
+  it("clears pending timer on unmount", () => {
+    const hook = renderHook(baseOpts);
     hook.showShareFeedback("تمت المشاركة ✓", 2500);
     expect(vi.getTimerCount()).toBe(1);
 

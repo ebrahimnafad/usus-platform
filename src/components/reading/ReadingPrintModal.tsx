@@ -78,14 +78,14 @@ export function ReadingPrintModal({
   const disableAnswerKeyForSingleFreeReading =
     scope === "story" && isFreeReading;
   const storyTitle = story.titleAr ?? story.title;
+  const effectiveView = disableAnswerKeyForSingleFreeReading
+    ? "student"
+    : viewOption;
 
   const resolvePrintablePayload = async (): Promise<{
     bodyHtml: string;
     title: string;
   }> => {
-    const effectiveView = disableAnswerKeyForSingleFreeReading
-      ? "student"
-      : viewOption;
     return fetchPrintHtml("/api/reading-print-html", {
       level: level.id,
       story: String(story.storyNumber),
@@ -96,15 +96,21 @@ export function ReadingPrintModal({
     });
   };
 
-  const { isSharing, shareFeedback, showShareFeedback, handleShare } =
-    usePrintShare({
-      isOpen,
-      isPrinting,
-      resolvePayload: resolvePrintablePayload,
-      colorMode,
-      fontFamily,
-      shareText: `${level.titleAr}: «${storyTitle}»`,
-    });
+  const {
+    isSharing,
+    isPreparingShare,
+    shareFeedback,
+    showShareFeedback,
+    handleShare,
+  } = usePrintShare({
+    isOpen,
+    isPrinting,
+    resolvePayload: resolvePrintablePayload,
+    colorMode,
+    fontFamily,
+    shareText: `${level.titleAr}: «${storyTitle}»`,
+    shareKey: `${scope}|${effectiveView}|${localTashkeel}|${localIncludeStoryText}`,
+  });
 
   if (!isOpen) return null;
 
@@ -149,6 +155,7 @@ export function ReadingPrintModal({
       onConfirm={handlePrint}
       onShare={handleShare}
       isSharing={isSharing}
+      isPreparingShare={isPreparingShare}
       shareFeedbackAr={shareFeedback}
       confirmDataAttr="data-reading-print-confirm"
       shareDataAttr="data-reading-print-share"

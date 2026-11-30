@@ -73,12 +73,12 @@ export function PrintModal({
 
   const lessonAr = formatEasternNumber(bundle.lesson.lessonNumber);
   const unitAr = formatEasternNumber(bundle.unit.unitNumber);
+  const effectiveSeed = seedInput.trim().toUpperCase() || bundle.seed;
 
   const resolvePrintablePayload = async (): Promise<{
     bodyHtml: string;
     title: string;
   }> => {
-    const effectiveSeed = seedInput.trim().toUpperCase() || bundle.seed;
     const canUseLiveDom =
       scope === "lesson" &&
       viewOption !== "both" &&
@@ -106,14 +106,16 @@ export function PrintModal({
     });
   };
 
-  const { isSharing, shareFeedback, handleShare } = usePrintShare({
-    isOpen,
-    isPrinting,
-    resolvePayload: resolvePrintablePayload,
-    colorMode,
-    fontFamily,
-    shareText: `${bundle.grade.labelAr} — الدرس ${lessonAr}: ${bundle.lesson.titleAr}`,
-  });
+  const { isSharing, isPreparingShare, shareFeedback, handleShare } =
+    usePrintShare({
+      isOpen,
+      isPrinting,
+      resolvePayload: resolvePrintablePayload,
+      colorMode,
+      fontFamily,
+      shareText: `${bundle.grade.labelAr} — الدرس ${lessonAr}: ${bundle.lesson.titleAr}`,
+      shareKey: `${scope}|${viewOption}|${difficulty}|${effectiveSeed}|${activeViewMode}`,
+    });
 
   if (!isOpen) return null;
   const unitLessonCountAr = formatEasternNumber(bundle.unit.lessons.length);
@@ -168,6 +170,7 @@ export function PrintModal({
       onConfirm={handlePrintNow}
       onShare={handleShare}
       isSharing={isSharing}
+      isPreparingShare={isPreparingShare}
       shareFeedbackAr={shareFeedback}
       dialogDataAttr="data-print-modal"
       confirmDataAttr="data-print-confirm"

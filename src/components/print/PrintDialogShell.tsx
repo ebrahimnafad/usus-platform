@@ -16,6 +16,7 @@ export interface PrintDialogShellProps {
   onConfirm: () => void;
   onShare?: () => void;
   isSharing?: boolean;
+  isPreparingShare?: boolean;
   shareFeedbackAr?: string | null;
   dialogDataAttr?: string;
   confirmDataAttr?: string;
@@ -39,6 +40,7 @@ export function PrintDialogShell({
   onConfirm,
   onShare,
   isSharing = false,
+  isPreparingShare = false,
   shareFeedbackAr = null,
   dialogDataAttr,
   confirmDataAttr,
@@ -120,14 +122,18 @@ export function PrintDialogShell({
               <button
                 type="button"
                 {...shareProps}
-                disabled={isPrinting || isSharing}
+                disabled={isPrinting || isSharing || isPreparingShare}
                 onClick={onShare}
                 className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50 sm:min-h-0"
               >
                 <ShareIcon size={15} />
                 <span>
                   {shareFeedbackAr ??
-                    (isSharing ? "جارٍ تجهيز PDF..." : "مشاركة PDF")}
+                    (isPreparingShare
+                      ? "جارٍ تجهيز PDF..."
+                      : isSharing
+                        ? "جارٍ المشاركة..."
+                        : "مشاركة PDF")}
                 </span>
               </button>
             )}

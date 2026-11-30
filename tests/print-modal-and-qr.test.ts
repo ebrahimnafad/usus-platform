@@ -5,7 +5,11 @@ import { renderWorksheetSurface } from "@/lib/render-worksheet-surface";
 import { buildQuickViewUrl, generateQrSvgPath } from "@/lib/qr";
 import { GET as printHtmlGet } from "@/app/api/print-html/route";
 import { sanitizePrintFilenameTitle } from "@/lib/print-html-iframe";
-import { sharePrintContent, sharePrintPdfFile } from "@/lib/share-print";
+import {
+  isPdfFileShareSupported,
+  sharePrintContent,
+  sharePrintPdfFile,
+} from "@/lib/share-print";
 import { PrintModal } from "@/components/studio/PrintModal";
 import { generateWorksheet } from "@/engine/worksheet-engine";
 import "@/registry/bootstrap";
@@ -192,6 +196,57 @@ describe("QR codes, Quick View URLs, and Print HTML API", () => {
         file: pdfFile,
       });
       expect(unsupportedResult).toBe("unsupported");
+    });
+
+    it("reports a failed share separately from an unsupported browser", async () => {
+      const pdfFile = new File(["%PDF-1.4"], "worksheet.pdf", {
+        type: "application/pdf",
+      });
+      const notAllowed = new DOMException(
+        "Must be handling a user gesture to perform a share request.",
+        "NotAllowedError"
+      );
+      const shareSpy = vi.fn().mockRejectedValue(notAllowed);
+      vi.stubGlobal("navigator", {
+        share: shareSpy,
+        canShare: () => true,
+      });
+
+      const result = await sharePrintPdfFile({
+        title: "ورقة عمل",
+        text: "الدرس ١",
+        file: pdfFile,
+      });
+
+      expect(result).toBe("failed");
+
+      // A user cancel is not a failure.
+      shareSpy.mockRejectedValue(
+        new DOMException("Share failed", "AbortError")
+      );
+      const cancelled = await sharePrintPdfFile({
+        title: "ورقة عمل",
+        text: "الدرس ١",
+        file: pdfFile,
+      });
+      expect(cancelled).toBe("cancelled");
+    });
+
+    it("detects PDF file sharing support without rendering a PDF", () => {
+      vi.stubGlobal("navigator", {
+        share: vi.fn(),
+        canShare: () => true,
+      });
+      expect(isPdfFileShareSupported()).toBe(true);
+
+      vi.stubGlobal("navigator", {
+        share: vi.fn(),
+        canShare: () => false,
+      });
+      expect(isPdfFileShareSupported()).toBe(false);
+
+      vi.stubGlobal("navigator", {});
+      expect(isPdfFileShareSupported()).toBe(false);
     });
   });
 });

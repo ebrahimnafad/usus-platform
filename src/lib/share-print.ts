@@ -13,7 +13,45 @@ export interface SharePrintPdfFileOptions {
   file: File;
 }
 
-export type SharePrintPdfResult = "shared" | "cancelled" | "unsupported";
+export type SharePrintPdfResult =
+  "shared" | "cancelled" | "unsupported" | "failed";
+
+const PDF_MIME = "application/pdf";
+
+function canShareFiles(file: File): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (
+    typeof navigator.share !== "function" ||
+    typeof navigator.canShare !== "function"
+  ) {
+    return false;
+  }
+  try {
+    return navigator.canShare({ files: [file] });
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cheap capability probe used to avoid rendering a PDF on devices that can
+ * never share it. Mirrors the check `sharePrintPdfFile` performs with the real
+ * file, but with a throwaway probe file.
+ */
+export function isPdfFileShareSupported(): boolean {
+  try {
+    const probe = new File(
+      [new Uint8Array([0x25, 0x50, 0x44, 0x46])],
+      "probe.pdf",
+      {
+        type: PDF_MIME,
+      }
+    );
+    return canShareFiles(probe);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Share a printable worksheet/story link via the native Web Share API on
@@ -58,19 +96,17 @@ export async function sharePrintContent({
 /**
  * Share a generated PDF `File` exclusively via the native Web Share API
  * (`navigator.share({ files })`). Never falls back to downloading to local storage.
+ *
+ * `navigator.share` requires transient user activation, so callers must invoke
+ * this synchronously from the click/tap handler with a file that is already
+ * prepared — awaiting PDF generation first exhausts the activation window.
  */
 export async function sharePrintPdfFile({
   title,
   text,
   file,
 }: SharePrintPdfFileOptions): Promise<SharePrintPdfResult> {
-  const canShareFiles =
-    typeof navigator !== "undefined" &&
-    typeof navigator.share === "function" &&
-    typeof navigator.canShare === "function" &&
-    navigator.canShare({ files: [file] });
-
-  if (!canShareFiles) {
+  if (!canShareFiles(file)) {
     return "unsupported";
   }
 
@@ -81,6 +117,9 @@ export async function sharePrintPdfFile({
     if (err instanceof Error && err.name === "AbortError") {
       return "cancelled";
     }
-    return "unsupported";
+    // A real failure (lost user activation, oversized payload, OS refusal) is
+    // not the same as "this browser cannot share files" and must not be
+    // reported as such.
+    return "failed";
   }
 }

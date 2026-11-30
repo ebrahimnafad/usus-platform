@@ -101,14 +101,20 @@ export function EnglishTeacherSheetPrintModal({
     return fetchPrintHtml("/api/english-print-html", params);
   };
 
-  const { isSharing, shareFeedback, showShareFeedback, handleShare } =
-    usePrintShare({
-      isOpen,
-      isPrinting,
-      resolvePayload: resolvePrintablePayload,
-      colorMode,
-      shareText: LAYOUT_META_BY_ID[layout].shareText(unit),
-    });
+  const {
+    isSharing,
+    isPreparingShare,
+    shareFeedback,
+    showShareFeedback,
+    handleShare,
+  } = usePrintShare({
+    isOpen,
+    isPrinting,
+    resolvePayload: resolvePrintablePayload,
+    colorMode,
+    shareText: LAYOUT_META_BY_ID[layout].shareText(unit),
+    shareKey: layout,
+  });
 
   if (!isOpen) return null;
 
@@ -145,6 +151,7 @@ export function EnglishTeacherSheetPrintModal({
       onConfirm={handlePrint}
       onShare={handleShare}
       isSharing={isSharing}
+      isPreparingShare={isPreparingShare}
       shareFeedbackAr={shareFeedback}
       dialogDataAttr="data-english-print-modal"
       confirmDataAttr="data-english-print-confirm"

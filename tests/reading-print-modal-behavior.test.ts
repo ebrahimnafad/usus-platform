@@ -67,9 +67,16 @@ vi.mock("@/lib/print-html-iframe", async () => {
   };
 });
 
-vi.mock("@/lib/share-print", () => ({
-  sharePrintPdfFile: sharePrintPdfFileMock,
-}));
+vi.mock("@/lib/share-print", async () => {
+  const actual =
+    await vi.importActual<typeof import("@/lib/share-print")>(
+      "@/lib/share-print"
+    );
+  return {
+    ...actual,
+    sharePrintPdfFile: sharePrintPdfFileMock,
+  };
+});
 
 import { ReadingPrintModal } from "@/components/reading/ReadingPrintModal";
 
@@ -107,6 +114,7 @@ describe("ReadingPrintModal handlePrint behavior", () => {
     hookStateRef.refCursor = 0;
     hookStateRef.callbackCursor = 0;
     vi.useFakeTimers();
+    vi.stubGlobal("navigator", { share: vi.fn(), canShare: () => true });
     printHtmlInIframeMock.mockReset();
     renderHtmlToPdfFileMock.mockReset();
     sharePrintPdfFileMock.mockReset();
@@ -170,7 +178,28 @@ describe("ReadingPrintModal handlePrint behavior", () => {
 
     const onClose = vi.fn();
     const initial = renderModal(onClose);
-    const sharePromise = initial.onShare();
+    // First tap prepares the PDF; it cannot be shared until the file exists.
+    const preparePromise = initial.onShare();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sharePrintPdfFileMock).not.toHaveBeenCalled();
+
+    resolveFetch(
+      new Response(JSON.stringify({ html: "<p>ok</p>", title: "t" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    await preparePromise;
+
+    let resolveShare!: (value: "shared") => void;
+    sharePrintPdfFileMock.mockReturnValue(
+      new Promise<"shared">((resolve) => {
+        resolveShare = resolve;
+      })
+    );
+
+    const ready = renderModal(onClose);
+    const sharePromise = ready.onShare();
 
     const whileSharing = renderModal(onClose);
     expect(whileSharing.isSharing).toBe(true);
@@ -180,16 +209,39 @@ describe("ReadingPrintModal handlePrint behavior", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(printHtmlInIframeMock).not.toHaveBeenCalled();
 
-    resolveFetch(
+    resolveShare("shared");
+    await sharePromise;
+
+    const afterShare = renderModal(onClose);
+    expect(afterShare.isSharing).toBe(false);
+  });
+
+  it("shares the prepared PDF without refetching on the second tap", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ html: "<p>ok</p>", title: "t" }), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       })
     );
-    await sharePromise;
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("window", {});
+    const pdfFile = new File(["pdf"], "sheet.pdf", {
+      type: "application/pdf",
+    });
+    renderHtmlToPdfFileMock.mockResolvedValue(pdfFile);
+    sharePrintPdfFileMock.mockResolvedValue("shared");
 
-    const afterShare = renderModal(onClose);
-    expect(afterShare.isSharing).toBe(false);
+    const initial = renderModal(vi.fn());
+    await initial.onShare();
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await renderModal(vi.fn()).onShare();
+    expect(renderHtmlToPdfFileMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sharePrintPdfFileMock).toHaveBeenCalledWith(
+      expect.objectContaining({ file: pdfFile })
+    );
   });
 
   it("shows 'تعذّرت الطباعة', keeps modal open, resets isPrinting, and never calls window.print on failure", async () => {
