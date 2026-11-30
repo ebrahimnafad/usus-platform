@@ -273,3 +273,92 @@ describe("captureTargetCanvas — cross-origin stylesheet SecurityError fallback
     expect(calls).toEqual([{ skipFonts: undefined }, { skipFonts: true }]);
   });
 });
+
+describe("print-page-profiles — domain geometry & capture parity CSS", () => {
+  it("computes captureWidthPx from content width (718px for 190mm, 794px for 210mm)", async () => {
+    const {
+      PRINT_PAGE_PROFILES,
+      getCaptureWidthPx,
+      getContentHeightMm,
+      getContentWidthMm,
+      getEffectiveMarginsMm,
+    } = await import("@/lib/print-page-profiles");
+
+    const mathMargins = getEffectiveMarginsMm(
+      PRINT_PAGE_PROFILES["math-a4"],
+      0
+    );
+    expect(getContentWidthMm(mathMargins)).toBe(190);
+    expect(getContentHeightMm(mathMargins)).toBe(275);
+    expect(getCaptureWidthPx(mathMargins)).toBe(718);
+
+    const readingP1 = getEffectiveMarginsMm(
+      PRINT_PAGE_PROFILES["reading-a4"],
+      0
+    );
+    const readingP2 = getEffectiveMarginsMm(
+      PRINT_PAGE_PROFILES["reading-a4"],
+      1
+    );
+    expect(getContentWidthMm(readingP1)).toBe(210);
+    expect(getContentHeightMm(readingP1)).toBe(297);
+    expect(getCaptureWidthPx(readingP1)).toBe(794);
+    expect(getContentHeightMm(readingP2)).toBe(286);
+
+    const englishMargins = getEffectiveMarginsMm(
+      PRINT_PAGE_PROFILES["english-a4"],
+      0
+    );
+    expect(getContentWidthMm(englishMargins)).toBe(190);
+    expect(getContentHeightMm(englishMargins)).toBe(281);
+    expect(getCaptureWidthPx(englishMargins)).toBe(718);
+
+    const a6Margins = getEffectiveMarginsMm(
+      PRINT_PAGE_PROFILES["english-a6-grid"],
+      0
+    );
+    expect(getContentWidthMm(a6Margins)).toBe(210);
+    expect(getContentHeightMm(a6Margins)).toBe(297);
+    expect(getCaptureWidthPx(a6Margins)).toBe(794);
+  });
+
+  it("resolves profiles by selector and preserves padding for Reading & A6 grids in capture CSS", async () => {
+    const {
+      buildCaptureParityCss,
+      formatEasternArabicDigits,
+      resolvePageProfileForElement,
+    } = await import("@/lib/print-page-profiles");
+
+    expect(
+      resolvePageProfileForElement({
+        matches: (sel: string) => sel.includes("reading-a4-sheet"),
+      }).id
+    ).toBe("reading-a4");
+
+    expect(
+      resolvePageProfileForElement({
+        matches: (sel: string) => sel.includes("english-a6-fold-sheet"),
+      }).id
+    ).toBe("english-a6-grid");
+
+    const css = buildCaptureParityCss();
+    expect(css).toContain("width: 718px !important;");
+    expect(css).toContain("width: 794px !important;");
+    expect(formatEasternArabicDigits(12)).toBe("١٢");
+  });
+
+  it("supports asymmetric first-page vs continuation-page slice heights", async () => {
+    const { computeSmartPageSlices } = await import("@/lib/print-html-iframe");
+
+    const slices = computeSmartPageSlices(2400, 1123, [], {
+      continuationMaxPageHeightPx: 1081,
+      fitTolerance: 1.0,
+    });
+
+    expect(slices).toEqual([
+      { startY: 0, endY: 1123 },
+      { startY: 1123, endY: 2204 },
+      { startY: 2204, endY: 2400 },
+    ]);
+  });
+});

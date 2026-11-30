@@ -11,6 +11,10 @@ import {
   type TashkeelMode,
 } from "@/lib/reading-scaffold";
 import { ReadingHeaderQrCode } from "@/components/worksheet/WorksheetHeaderQrCodes";
+import {
+  PRINT_PAGE_PROFILES,
+  formatPageMarginCss,
+} from "@/lib/print-page-profiles";
 
 const QAR_TIER_CONFIG: Record<QARTier, { label: string; lines: number }> = {
   direct: { label: "مباشر", lines: 1 },
@@ -62,11 +66,14 @@ export default function PrintableReadingSheet({
   const isAnswerKey = viewMode === "answer-key";
   const renderedStoryText = transformTashkeel(story.text, effectiveTashkeel);
   const typographyClass = getStoryTypographyClass(level.levelNumber);
+  const readingProfile = PRINT_PAGE_PROFILES["reading-a4"];
+  const runningHeaderAr = `أُسُس | ${level.titleAr} | «${story.titleAr ?? story.title}» | الاسم: __________`;
 
   return (
     <article
       data-reading-sheet="true"
       data-reading-view={viewMode}
+      data-running-header={runningHeaderAr}
       className={`a4-sheet reading-a4-sheet bg-white text-slate-900 mx-auto box-border px-6 py-2.5 ${
         alwaysVisible ? "block" : "hidden print:block"
       }`}
@@ -77,11 +84,11 @@ export default function PrintableReadingSheet({
     >
       {/* Scoped CSS for native A4 margin box continuation headers on page 2+ */}
       <style>{`
-        @page reading-page {
+        @page ${readingProfile.pageName} {
           size: A4 portrait;
-          margin: 7mm 0 4mm 0;
+          margin: ${formatPageMarginCss(readingProfile.marginsMm)};
           @top-center {
-            content: "أُسُس | ${level.titleAr} | «${story.titleAr ?? story.title}» | الاسم: __________ | صفحة " counter(page, arabic-indic);
+            content: "${runningHeaderAr} | صفحة " counter(page, arabic-indic);
             font-family: "Cairo", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
             font-size: 8pt;
             font-weight: 700;
@@ -91,8 +98,8 @@ export default function PrintableReadingSheet({
             vertical-align: middle;
           }
         }
-        @page reading-page:first {
-          margin: 0;
+        @page ${readingProfile.pageName}:first {
+          margin: ${formatPageMarginCss(readingProfile.firstPageMarginsMm ?? readingProfile.marginsMm)};
           @top-center {
             content: none !important;
           }

@@ -1,4 +1,14 @@
 import printFontsConfig from "@/config/print-fonts.json";
+import {
+  buildCaptureParityCss,
+  formatEasternArabicDigits,
+  getContentHeightMm,
+  getContentWidthMm,
+  getEffectiveMarginsMm,
+  resolvePageProfileForElement,
+  type PageMarginsMm,
+  type PrintPageProfile,
+} from "@/lib/print-page-profiles";
 
 export type PrintColorMode = "color" | "bw";
 export type PrintFontId = "cairo" | "amiri" | "noto-naskh" | "aref-ruqaa";
@@ -149,33 +159,7 @@ const MULTI_SHEET_BREAK_CSS = `
 }
 `;
 
-/**
- * Mirror the `@media print` rules from WorksheetSurface / globals.css when
- * capturing an off-screen DOM sheet into a PDF so the shared PDF matches the
- * browser's Print output 1:1.
- */
-const CAPTURE_PRINT_PARITY_CSS = `
-.no-print {
-  display: none !important;
-}
-${A4_SHEET_ROOT_SELECTORS.join(",\n")} {
-  width: 718px !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-.a4-sheet[data-worksheet-surface="true"] > [data-worksheet-footer="true"] {
-  display: none !important;
-}
-.a4-sheet[data-worksheet-surface="true"] [data-section-id] {
-  border: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-`;
+const CAPTURE_PRINT_PARITY_CSS = buildCaptureParityCss();
 
 export interface PageBreakBlock {
   top: number;
@@ -188,6 +172,13 @@ export interface PageSliceRange {
   endY: number;
 }
 
+export interface ComputeSmartPageSlicesOptions {
+  /** Max slice height for page 2+ when page 1 has different margins (e.g. Reading). */
+  continuationMaxPageHeightPx?: number;
+  /** Single-page tolerance multiplier (default 1.0 per ADR-0013). */
+  fitTolerance?: number;
+}
+
 /**
  * Partition a tall rendered sheet into A4-height slices without cutting through
  * indivisible blocks (`break-inside: avoid`) or orphaning section headers.
@@ -195,20 +186,32 @@ export interface PageSliceRange {
 export function computeSmartPageSlices(
   totalHeightPx: number,
   maxPageHeightPx: number,
-  blocks: readonly PageBreakBlock[]
+  blocks: readonly PageBreakBlock[],
+  options?: ComputeSmartPageSlicesOptions
 ): PageSliceRange[] {
-  if (totalHeightPx <= 0 || maxPageHeightPx <= 0) {
+  const continuationMaxHeightPx =
+    options?.continuationMaxPageHeightPx ?? maxPageHeightPx;
+  const fitTolerance = options?.fitTolerance ?? 1.02;
+
+  if (
+    totalHeightPx <= 0 ||
+    maxPageHeightPx <= 0 ||
+    continuationMaxHeightPx <= 0
+  ) {
     return [];
   }
-  if (totalHeightPx <= maxPageHeightPx * 1.02) {
+  if (totalHeightPx <= maxPageHeightPx * fitTolerance) {
     return [{ startY: 0, endY: totalHeightPx }];
   }
 
   const slices: PageSliceRange[] = [];
   let startY = 0;
+  let pageIndex = 0;
 
   while (startY < totalHeightPx) {
-    const idealEnd = startY + maxPageHeightPx;
+    const pageBudgetPx =
+      pageIndex === 0 ? maxPageHeightPx : continuationMaxHeightPx;
+    const idealEnd = startY + pageBudgetPx;
     if (idealEnd >= totalHeightPx) {
       slices.push({ startY, endY: totalHeightPx });
       break;
@@ -239,6 +242,7 @@ export function computeSmartPageSlices(
 
     slices.push({ startY, endY: cutY });
     startY = cutY;
+    pageIndex += 1;
   }
 
   return slices;
@@ -486,6 +490,150 @@ export async function captureTargetCanvas(
 }
 
 /**
+ * Render an RTL Arabic running header/footer strip onto an offscreen canvas so
+ * `jsPDF` embeds properly shaped Arabic text in margin bands without overlapping content.
+ */
+function renderRunningChromeStripDataUrl(
+  text: string,
+  widthMm: number,
+  heightMm: number,
+  fontStack: string
+): string | null {
+  if (typeof document === "undefined" || !text.trim()) return null;
+  const pxPerMm = (96 / 25.4) * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(widthMm * pxPerMm));
+  canvas.height = Math.max(1, Math.round(heightMm * pxPerMm));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#475569";
+  ctx.font = `700 ${Math.round(10.5 * 2)}px ${fontStack}`;
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  return canvas.toDataURL("image/png");
+}
+
+function stampRunningChromeOnPdfPage(params: {
+  pdf: {
+    addImage: (
+      imageData: string,
+      format: string,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      alias?: string,
+      compression?: "NONE" | "FAST" | "MEDIUM" | "SLOW"
+    ) => unknown;
+  };
+  profile: PrintPageProfile;
+  pageMargins: PageMarginsMm;
+  pageIndex: number;
+  totalPages: number;
+  runningHeaderText: string | null;
+  fontStack: string;
+}): void {
+  const {
+    pdf,
+    profile,
+    pageMargins,
+    pageIndex,
+    totalPages,
+    runningHeaderText,
+    fontStack,
+  } = params;
+  const contentWidthMm = getContentWidthMm(pageMargins);
+
+  if (profile.runningChrome === "math-header-and-footer") {
+    if (pageIndex > 0 && runningHeaderText && pageMargins.top >= 6) {
+      const bandHeightMm = 5;
+      const yMm = Math.max(1, (pageMargins.top - bandHeightMm) / 2);
+      const topStrip = renderRunningChromeStripDataUrl(
+        runningHeaderText,
+        contentWidthMm,
+        bandHeightMm,
+        fontStack
+      );
+      if (topStrip) {
+        pdf.addImage(
+          topStrip,
+          "PNG",
+          pageMargins.left,
+          yMm,
+          contentWidthMm,
+          bandHeightMm,
+          undefined,
+          "FAST"
+        );
+      }
+    }
+
+    if (pageMargins.bottom >= 6) {
+      const bandHeightMm = 5;
+      const yMm =
+        297 - pageMargins.bottom + (pageMargins.bottom - bandHeightMm) / 2;
+      const footerText = `صفحة ${formatEasternArabicDigits(
+        pageIndex + 1
+      )} من ${formatEasternArabicDigits(totalPages)}`;
+      const bottomStrip = renderRunningChromeStripDataUrl(
+        footerText,
+        contentWidthMm,
+        bandHeightMm,
+        fontStack
+      );
+      if (bottomStrip) {
+        pdf.addImage(
+          bottomStrip,
+          "PNG",
+          pageMargins.left,
+          yMm,
+          contentWidthMm,
+          bandHeightMm,
+          undefined,
+          "FAST"
+        );
+      }
+    }
+    return;
+  }
+
+  if (
+    profile.runningChrome === "reading-continuation-header" &&
+    pageIndex > 0 &&
+    runningHeaderText &&
+    pageMargins.top >= 5
+  ) {
+    const bandHeightMm = 4.5;
+    const yMm = Math.max(1, (pageMargins.top - bandHeightMm) / 2);
+    const headerText = `${runningHeaderText} | صفحة ${formatEasternArabicDigits(
+      pageIndex + 1
+    )}`;
+    const topStrip = renderRunningChromeStripDataUrl(
+      headerText,
+      contentWidthMm,
+      bandHeightMm,
+      fontStack
+    );
+    if (topStrip) {
+      pdf.addImage(
+        topStrip,
+        "PNG",
+        pageMargins.left,
+        yMm,
+        contentWidthMm,
+        bandHeightMm,
+        undefined,
+        "FAST"
+      );
+    }
+  }
+}
+
+/**
  * Render printable A4 HTML client-side into a real PDF `File` object so the
  * Share button can attach an actual `.pdf` via the Web Share API (`files`).
  */
@@ -511,6 +659,7 @@ export async function renderHtmlToPdfFile(
       doc.querySelectorAll<HTMLElement>(PRINTABLE_SHEET_ROOT_SELECTOR)
     );
     const targets = sheetNodes.length > 0 ? sheetNodes : [doc.body];
+    const fontStack = resolvePrintFontStack(options.fontFamily);
 
     const pdf = new jsPDF({
       orientation: "portrait",
@@ -519,18 +668,18 @@ export async function renderHtmlToPdfFile(
       compress: true,
     });
 
-    const pageWidthMm = 210;
-    const pageHeightMm = 297;
-    const marginXMm = 10;
-    const marginTopMm = 10;
-    const marginBottomMm = 12;
-    const contentWidthMm = pageWidthMm - marginXMm * 2;
-    const contentHeightMm = pageHeightMm - marginTopMm - marginBottomMm;
-    const contentRatio = contentHeightMm / contentWidthMm;
     const pixelRatio = 2;
     let isFirstPdfPage = true;
 
     for (const target of targets) {
+      const profile = resolvePageProfileForElement(target);
+      const firstMargins = getEffectiveMarginsMm(profile, 0);
+      const contMargins = getEffectiveMarginsMm(profile, 1);
+      const firstContentRatio =
+        getContentHeightMm(firstMargins) / getContentWidthMm(firstMargins);
+      const contContentRatio =
+        getContentHeightMm(contMargins) / getContentWidthMm(contMargins);
+
       const targetRect = target.getBoundingClientRect();
       const blocks: PageBreakBlock[] = Array.from(
         target.querySelectorAll<HTMLElement>(
@@ -547,16 +696,30 @@ export async function renderHtmlToPdfFile(
 
       const canvas = await captureTargetCanvas(toCanvas, target, pixelRatio);
 
-      const maxSliceHeightPx = Math.round(canvas.width * contentRatio);
+      const firstMaxSliceHeightPx = Math.round(
+        canvas.width * firstContentRatio
+      );
+      const contMaxSliceHeightPx = Math.round(canvas.width * contContentRatio);
       const slices = computeSmartPageSlices(
         canvas.height,
-        maxSliceHeightPx,
-        blocks
+        firstMaxSliceHeightPx,
+        blocks,
+        {
+          continuationMaxPageHeightPx: contMaxSliceHeightPx,
+          fitTolerance: profile.fitTolerance,
+        }
       );
 
-      for (const slice of slices) {
-        if (!isFirstPdfPage) pdf.addPage("a4", "portrait");
+      const runningHeaderText = target.getAttribute("data-running-header");
+
+      for (let sliceIdx = 0; sliceIdx < slices.length; sliceIdx += 1) {
+        const slice = slices[sliceIdx];
+        if (!isFirstPdfPage) pdf.addPage(profile.format, profile.orientation);
         isFirstPdfPage = false;
+
+        const pageMargins = getEffectiveMarginsMm(profile, sliceIdx);
+        const contentWidthMm = getContentWidthMm(pageMargins);
+        const contentHeightMm = getContentHeightMm(pageMargins);
 
         const sliceHeight = slice.endY - slice.startY;
         const pageCanvas = document.createElement("canvas");
@@ -586,13 +749,23 @@ export async function renderHtmlToPdfFile(
         pdf.addImage(
           sliceDataUrl,
           "JPEG",
-          marginXMm,
-          marginTopMm,
+          pageMargins.left,
+          pageMargins.top,
           contentWidthMm,
           sliceHeightMm,
           undefined,
           "FAST"
         );
+
+        stampRunningChromeOnPdfPage({
+          pdf,
+          profile,
+          pageMargins,
+          pageIndex: sliceIdx,
+          totalPages: slices.length,
+          runningHeaderText,
+          fontStack,
+        });
       }
     }
 

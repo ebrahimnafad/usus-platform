@@ -21,6 +21,10 @@ import { QrCodeSvg } from "@/components/worksheet/WorksheetHeaderQrCodes";
 import { getAvailableEnglishCardThumbMap } from "@/lib/english-card-art";
 import { formatEasternNumber } from "@/lib/numerals";
 import { buildEnglishTeacherSheetQrUrl } from "@/lib/qr";
+import {
+  PRINT_PAGE_PROFILES,
+  formatPageMarginCss,
+} from "@/lib/print-page-profiles";
 
 export interface PrintableEnglishTeacherSheetProps {
   unit: EnglishUnit;
@@ -909,9 +913,9 @@ export function PrintableEnglishTeacherSheet({
       className="space-y-6 print:space-y-0"
     >
       <style>{`
-        @page english-teacher-sheet {
+        @page ${PRINT_PAGE_PROFILES["english-a4"].pageName} {
           size: A4 portrait;
-          margin: 8mm 10mm 8mm 10mm;
+          margin: ${formatPageMarginCss(PRINT_PAGE_PROFILES["english-a4"].marginsMm)};
         }
         @media print {
           .english-a4-sheet {

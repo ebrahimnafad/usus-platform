@@ -6,6 +6,10 @@ import {
 } from "@/components/english/TeachingCardFaces";
 import type { CardFaceSide } from "@/components/english/TeachingCardFaces";
 import { getAvailableEnglishCardArtMap } from "@/lib/english-card-art";
+import {
+  PRINT_PAGE_PROFILES,
+  formatPageMarginCss,
+} from "@/lib/print-page-profiles";
 
 export interface DuplexA6Page {
   sheetNumber: number;
@@ -81,7 +85,7 @@ export function PrintableEnglishCardDeck({
       <style>{`
         @page english-a6-duplex {
           size: A4 portrait;
-          margin: 0;
+          margin: ${formatPageMarginCss(PRINT_PAGE_PROFILES["english-a6-grid"].marginsMm)};
         }
         .english-a6-duplex-sheet {
           page: english-a6-duplex;
@@ -197,7 +201,7 @@ export function PrintableEnglishFoldDeck({
       <style>{`
         @page english-a6-fold {
           size: A4 portrait;
-          margin: 0;
+          margin: ${formatPageMarginCss(PRINT_PAGE_PROFILES["english-a6-grid"].marginsMm)};
         }
         .english-a6-fold-sheet {
           page: english-a6-fold;

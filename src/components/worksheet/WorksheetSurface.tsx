@@ -17,6 +17,10 @@ import {
   formatLessonCodeAr,
   toEasternArabicNumerals,
 } from "@/lib/numerals";
+import {
+  PRINT_PAGE_PROFILES,
+  formatPageMarginCss,
+} from "@/lib/print-page-profiles";
 
 const SECTION_STYLES: Record<
   SectionId,
@@ -271,10 +275,11 @@ export function WorksheetSurface({
     header.gradeLabelAr
   } • الدرس ${header.lessonNumberAr} • ${worksheet.seedBadgeAr}`;
 
+  const mathProfile = PRINT_PAGE_PROFILES["math-a4"];
   const worksheetPrintCss = `
-@page worksheet-page {
+@page ${mathProfile.pageName} {
   size: A4 portrait;
-  margin: 10mm 10mm 14mm;
+  margin: ${formatPageMarginCss(mathProfile.marginsMm)};
   @top-center {
     content: "${escapeCssString(runningHeaderAr)}";
     font-family: "Cairo", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
@@ -293,12 +298,12 @@ export function WorksheetSurface({
     direction: rtl;
   }
 }
-@page worksheet-page:first {
+@page ${mathProfile.pageName}:first {
   @top-center { content: none !important; }
 }
 @media print {
   .a4-sheet[data-worksheet-surface="true"] {
-    page: worksheet-page;
+    page: ${mathProfile.pageName};
     display: block !important;
     width: auto !important;
     min-height: 0 !important;
@@ -312,11 +317,6 @@ export function WorksheetSurface({
     display: none !important;
   }
 
-  .a4-sheet[data-worksheet-surface="true"] [data-section-id],
-  .a4-sheet[data-worksheet-surface="true"] [data-section-id] > div {
-    display: block !important;
-  }
-
   .a4-sheet[data-worksheet-surface="true"] [data-section-id] {
     border: 0 !important;
     padding: 0 !important;
@@ -326,13 +326,11 @@ export function WorksheetSurface({
 
   .a4-sheet[data-worksheet-surface="true"]
     [data-section-id] > div:first-child {
-    display: flex !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
 
   .a4-sheet[data-worksheet-surface="true"] [data-exercise-id] {
-    display: block !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -351,6 +349,7 @@ export function WorksheetSurface({
       data-view-mode={viewMode}
       data-lesson-id={toEasternArabicNumerals(worksheet.lessonId)}
       data-worksheet-surface="true"
+      data-running-header={runningHeaderAr}
     >
       <style>{worksheetPrintCss}</style>
       <div className="space-y-1">
