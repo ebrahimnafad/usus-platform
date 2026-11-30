@@ -929,11 +929,7 @@ export function PrintableEnglishTeacherSheet({
         <article
           key={page.pageNumber}
           data-teacher-sheet-page={page.pageNumber}
-          className="print-unit-sheet a4-sheet english-a4-sheet mx-auto box-border flex flex-col justify-between border border-[#E5DEC9] px-6 py-4 text-right shadow-sm print:border-0 print:px-0 print:py-0 print:shadow-none"
-          style={{
-            width: "210mm",
-            minHeight: "297mm",
-          }}
+          className="print-unit-sheet a4-sheet english-a4-sheet mx-auto box-border flex w-full max-w-[210mm] flex-col justify-between border border-[#E5DEC9] px-6 py-4 text-right shadow-sm max-sm:min-h-0 print:min-h-[297mm] print:w-[210mm] print:border-0 print:px-0 print:py-0 print:shadow-none"
         >
           <div>
             {page.pageNumber === 1 ? (
