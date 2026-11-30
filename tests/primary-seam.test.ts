@@ -113,12 +113,11 @@ describe("Primary Seam — Seeded Worksheet Generation & Determinism (Lesson K-1
       "تحدٍّ وتقييم",
     ]);
 
-    // Lesson K-1 exercises use ConnectMatch and Everyday Object SVG Bank visual models
+    // Lesson K-1 exercises use ConnectMatch (plus odd-one-out ClassifyAndCount in Challenge)
     const allExercises = runA1.worksheet.sections.flatMap((s) => s.exercises);
     expect(allExercises.length).toBeGreaterThanOrEqual(4);
     for (const ex of allExercises) {
-      expect(ex.archetype).toBe("ConnectMatch");
-      expect(ex.data.kind).toBe("ConnectMatch");
+      expect(["ConnectMatch", "ClassifyAndCount"]).toContain(ex.archetype);
       if (ex.data.kind === "ConnectMatch") {
         expect(ex.data.rightItems.length).toBeGreaterThanOrEqual(3);
         expect(ex.data.leftItems.length).toBe(ex.data.rightItems.length);
@@ -175,8 +174,7 @@ describe("Primary Seam — Difficulty Level Progression, Clamping & Prerequisite
       challenge.exercises.every(
         (e) =>
           e.difficultyLevel === "Advanced" &&
-          e.data.kind === "ConnectMatch" &&
-          e.data.rightItems.length === 5
+          (e.data.kind !== "ConnectMatch" || e.data.rightItems.length === 5)
       )
     ).toBe(true);
 

@@ -100,7 +100,7 @@ A Perceive or Group exercise never opens with `عدّ`. A Count exercise may ope
 
 5.1 Every Worksheet has the illustrated header (Grade, Unit, Lesson number and Arabic title, Standard pills, الاسم, التاريخ, كيف كان أدائي؟, plus two compact header QR codes linking to the Answer Key and Teacher Notes), the three Sections in order (تهيئة, تدرّب, تحدٍّ وتقييم), and a footer carrying the Seed. **[test]**
 
-5.2 Section sizes: Warm-Up 1–2, Practice 2–4, Challenge & Assessment 1–2 Exercises. **[test]**
+5.2 Section sizes: Warm-Up 1–2, Practice 2–4, Challenge & Assessment 1–3 Exercises. **[test]**
 
 5.3 Warm-Up draws `Easy` Exercises from the lesson's first authored **Prerequisite** (primary path before `○`), falling back to the lesson's own `Easy` tier. **[test]**
 
@@ -202,3 +202,4 @@ A batch closes when all of these hold:
 - 2026-11-25: For Grade K Unit 10 (Numbers to 50 & 100): §3.4 adds Ten-Frame Grid (`660 × 160 px`) canonical size per §3.5 and §10.1.
 - 2026-11-25: For Grade K Unit 10 (Egyptian Money): §3.4 adds Money Card (`212 × 160 px`) canonical size per §3.5 and §10.1.
 - 2026-11-25: §2.4 amended to use client-side clean print iframe (`PRINT_CLEAN_A4_CSS`) and remove the Download PDF button (ADR-0017, superseding ADR-0011); §5.1 updated to include the two compact Worksheet header QR codes (Answer Key and Teacher Notes).
+- 2026-11-30: §5.2 amended to expand Challenge & Assessment from 1–2 to 1–3 Exercises so lessons can pair Brain Builder and Problem of the Day tasks with deeper conceptual extensions where warranted.

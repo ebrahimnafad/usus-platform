@@ -10,13 +10,20 @@ import type {
   VisualSize,
 } from "@/domain/types";
 import {
+  COIN_CATALOG,
   SHAPE_2D_CATALOG,
   SOLID_3D_CATALOG,
+  createCoinSpec,
   createShape2DSpec,
   createSolid3DSpec,
+  getCoinByDenomination,
   getShape2DById,
   getSolid3DById,
 } from "@/visual-models/shapes-solids-coins";
+import {
+  EVERYDAY_OBJECT_CATALOG,
+  createEverydayObjectSpec,
+} from "@/visual-models/everyday-objects";
 import { VisualModelView } from "@/visual-models/registry";
 import {
   type ArchetypeGeneratorContext,
@@ -27,15 +34,24 @@ import { AnswerLine, AnswerSlot } from "@/components/worksheet/AnswerSlot";
 import { ExerciseColumns } from "@/components/worksheet/ExerciseColumns";
 
 export type ClassifyDomainMode =
-  "shapes-2d" | "solids-3d" | "mixed-shapes-solids";
+  | "shapes-2d"
+  | "solids-3d"
+  | "mixed-shapes-solids"
+  | "everyday-objects"
+  | "coins";
 
 export type ClassifyVariationMode =
   "color-group" | "vary-size" | "vary-orientation";
 
+export type ClassifyTaskMode = "classify-and-count" | "odd-one-out";
+
 export interface ClassifyAndCountBlueprintParams {
+  taskMode?: ClassifyTaskMode;
   domainMode?: ClassifyDomainMode;
   variationMode?: ClassifyVariationMode;
   groupCount?: number;
+  rowCount?: number;
+  showBelongCountSlot?: boolean;
   partCountRange?: [number, number];
   candidateShapeIds?: Shape2DId[];
   candidateSolidIds?: Solid3DId[];
@@ -60,8 +76,19 @@ export interface ClassifyAndCountItem {
   model: VisualModelSpec;
 }
 
+export interface OddOneOutRow {
+  id: string;
+  matchingGroupId: string;
+  matchingGroupLabelAr: string;
+  matchingCount: number;
+  oddItemId: string;
+  oddLabelAr: string;
+  items: ClassifyAndCountItem[];
+}
+
 export interface ClassifyAndCountData extends GenericArchetypeData {
   kind: "ClassifyAndCount";
+  taskMode?: ClassifyTaskMode;
   domainMode: ClassifyDomainMode;
   variationMode: ClassifyVariationMode;
   targetGroupId: string;
@@ -71,6 +98,8 @@ export interface ClassifyAndCountData extends GenericArchetypeData {
   totalCount: number;
   comparisonPromptAr: string;
   comparisonAnswerAr: string;
+  oddOneOutRows?: OddOneOutRow[];
+  showBelongCountSlot?: boolean;
 }
 
 const GROUP_COLOR_THEMES: ColorThemeId[] = [
@@ -200,13 +229,204 @@ function generateClassifyAndCountExercise(
     };
   });
 
+  const objectDescriptors: CategoryDescriptor[] = EVERYDAY_OBJECT_CATALOG.map(
+    (obj) => ({
+      groupId: `obj-${obj.id}`,
+      labelAr: obj.labelAr,
+      attributeNoteAr: obj.category,
+      buildSpec: (overrides) => createEverydayObjectSpec(obj, overrides),
+    })
+  );
+
+  const coinDescriptors: CategoryDescriptor[] = COIN_CATALOG.map((coin) => {
+    const def = getCoinByDenomination(coin.denomination);
+    return {
+      groupId: `coin-${def.denomination}`,
+      labelAr: def.nameAr,
+      attributeNoteAr: def.metalNameAr,
+      buildSpec: (overrides) => createCoinSpec(def.denomination, overrides),
+    };
+  });
+
   let descriptorPool: CategoryDescriptor[] = [];
   if (domainMode === "shapes-2d") {
     descriptorPool = shapeDescriptors;
   } else if (domainMode === "solids-3d") {
     descriptorPool = solidDescriptors;
+  } else if (domainMode === "everyday-objects") {
+    descriptorPool = objectDescriptors;
+  } else if (domainMode === "coins") {
+    descriptorPool = coinDescriptors;
   } else {
     descriptorPool = [...shapeDescriptors, ...solidDescriptors];
+  }
+
+  const taskMode: ClassifyTaskMode = params.taskMode ?? "classify-and-count";
+
+  if (taskMode === "odd-one-out") {
+    const rowCount = Math.max(1, Math.min(3, params.rowCount ?? 2));
+    const showBelongCountSlot = params.showBelongCountSlot ?? false;
+    const oddOneOutRows: OddOneOutRow[] = [];
+    const allItems: ClassifyAndCountItem[] = [];
+    const groupCounts = new Map<
+      string,
+      {
+        descriptor: CategoryDescriptor;
+        colorTheme: ColorThemeId;
+        count: number;
+      }
+    >();
+
+    for (let r = 0; r < rowCount; r++) {
+      const pair = ctx.rng.pickN(descriptorPool, 2);
+      const mainDesc = pair[0];
+      const oddDesc = pair[1] ?? pair[0];
+      const mainTheme = GROUP_COLOR_THEMES[r % GROUP_COLOR_THEMES.length];
+      const oddTheme = GROUP_COLOR_THEMES[(r + 3) % GROUP_COLOR_THEMES.length];
+
+      const rowItems: ClassifyAndCountItem[] = [];
+      for (let i = 0; i < 3; i++) {
+        const size: VisualSize =
+          variationMode === "vary-size"
+            ? SIZES_CYCLE[i % SIZES_CYCLE.length]
+            : "medium";
+        const rotationDeg =
+          variationMode === "vary-orientation"
+            ? ROTATION_ANGLES_CYCLE[(i + r) % ROTATION_ANGLES_CYCLE.length]
+            : 0;
+        const itemTheme =
+          domainMode === "shapes-2d" && variationMode === "color-group"
+            ? GROUP_COLOR_THEMES[(i + r) % GROUP_COLOR_THEMES.length]
+            : mainTheme;
+        rowItems.push({
+          id: `odd-r${r + 1}-m${i + 1}`,
+          groupId: mainDesc.groupId,
+          groupLabelAr: mainDesc.labelAr,
+          isTargetGroup: true,
+          model: mainDesc.buildSpec({
+            size,
+            rotationDeg,
+            colorTheme: itemTheme,
+          }),
+        });
+      }
+
+      const oddItemId = `odd-r${r + 1}-x`;
+      const oddItem: ClassifyAndCountItem = {
+        id: oddItemId,
+        groupId: oddDesc.groupId,
+        groupLabelAr: oddDesc.labelAr,
+        isTargetGroup: false,
+        model: oddDesc.buildSpec({
+          size: variationMode === "vary-size" ? "medium" : "medium",
+          rotationDeg:
+            variationMode === "vary-orientation"
+              ? ROTATION_ANGLES_CYCLE[(r + 1) % ROTATION_ANGLES_CYCLE.length]
+              : 0,
+          colorTheme: oddTheme,
+        }),
+      };
+      rowItems.push(oddItem);
+
+      const shuffledRow = ctx.rng.shuffle(rowItems);
+      oddOneOutRows.push({
+        id: `odd-row-${r + 1}`,
+        matchingGroupId: mainDesc.groupId,
+        matchingGroupLabelAr: mainDesc.labelAr,
+        matchingCount: 3,
+        oddItemId,
+        oddLabelAr: oddDesc.labelAr,
+        items: shuffledRow,
+      });
+
+      allItems.push(...shuffledRow);
+
+      const prevMain = groupCounts.get(mainDesc.groupId);
+      groupCounts.set(mainDesc.groupId, {
+        descriptor: mainDesc,
+        colorTheme: mainTheme,
+        count: (prevMain?.count ?? 0) + 3,
+      });
+      const prevOdd = groupCounts.get(oddDesc.groupId);
+      groupCounts.set(oddDesc.groupId, {
+        descriptor: oddDesc,
+        colorTheme: oddTheme,
+        count: (prevOdd?.count ?? 0) + 1,
+      });
+    }
+
+    const groups: ClassifyAndCountGroup[] = Array.from(
+      groupCounts.values()
+    ).map((entry) => ({
+      groupId: entry.descriptor.groupId,
+      labelAr: entry.descriptor.labelAr,
+      colorTheme: entry.colorTheme,
+      count: entry.count,
+      sampleModel: entry.descriptor.buildSpec({
+        size: "small",
+        colorTheme: entry.colorTheme,
+      }),
+      attributeNoteAr: entry.descriptor.attributeNoteAr,
+    }));
+
+    const domainNounAr =
+      domainMode === "everyday-objects"
+        ? "الشيء المختلف"
+        : domainMode === "coins"
+          ? "العملة المختلفة"
+          : domainMode === "solids-3d"
+            ? "المجسّم المختلف"
+            : "الشكل المختلف";
+
+    const defaultPromptAr = showBelongCountSlot
+      ? `انظر إلى كل صفّ: اشطب (✕) على ${domainNounAr} الذي لا ينتمي إلى المجموعة، ثم اكتب عدد المتشابهات:`
+      : `انظر إلى كل صفّ، ثم اشطب (✕) على ${domainNounAr} الذي لا ينتمي إلى الصفّ:`;
+
+    const rowSummaryAr = oddOneOutRows
+      .map(
+        (row, idx) =>
+          `الصف ${formatEasternNumber(idx + 1)}: نشطب «${row.oddLabelAr}» لأنه يختلف عن مجموعة «${row.matchingGroupLabelAr}»`
+      )
+      .join("؛ ");
+
+    const defaultStrategyHintAr =
+      variationMode === "vary-size"
+        ? `تغيّر الحجم لا يغيّر نوع الشكل؛ ${rowSummaryAr}.`
+        : variationMode === "vary-orientation"
+          ? `تغيّر الاتجاه والدوران لا يغيّر نوع الشكل؛ ${rowSummaryAr}.`
+          : `ابحث في كل صفّ عن الصفة المشتركة بين الثلاثة المتشابهة؛ ${rowSummaryAr}.`;
+
+    const data: ClassifyAndCountData = {
+      kind: "ClassifyAndCount",
+      taskMode: "odd-one-out",
+      domainMode,
+      variationMode,
+      targetGroupId: oddOneOutRows[0].matchingGroupId,
+      targetGroupLabelAr: oddOneOutRows[0].matchingGroupLabelAr,
+      groups,
+      items: allItems,
+      totalCount: allItems.length,
+      comparisonPromptAr: params.comparisonPromptAr ?? "",
+      comparisonAnswerAr: params.comparisonAnswerAr ?? "",
+      oddOneOutRows,
+      showBelongCountSlot,
+    };
+
+    return {
+      id: `${ctx.lesson.id}-${ctx.sectionId}-ex-${ctx.exerciseNumber}`,
+      exerciseNumber: ctx.exerciseNumber,
+      sectionId: ctx.sectionId,
+      archetype: "ClassifyAndCount",
+      difficultyLevel: ctx.difficultyLevel,
+      sourceLessonId: ctx.sourceLessonId,
+      titleAr: showBelongCountSlot
+        ? "ما الذي لا ينتمي؟ (تصنيف وعدّ)"
+        : "ما المختلف؟ (اشطب المختلف)",
+      promptAr: ctx.spec.promptAr ?? defaultPromptAr,
+      strategyHintAr: ctx.spec.strategyHintAr ?? defaultStrategyHintAr,
+      visualModels: allItems.map((item) => item.model),
+      data,
+    };
   }
 
   const selectedDescriptors = ctx.rng.pickN(descriptorPool, groupCount);
@@ -404,6 +624,81 @@ function renderClassifyAndCountExercise({
 }: ArchetypeRenderProps): React.ReactElement {
   const data = exercise.data as ClassifyAndCountData;
   const isAnswerKey = mode === "answer-key";
+
+  if (data.taskMode === "odd-one-out" && data.oddOneOutRows) {
+    return (
+      <div
+        className="space-y-1"
+        data-archetype="ClassifyAndCount"
+        data-classify-mode="odd-one-out"
+      >
+        <ExerciseColumns columns={1}>
+          {data.oddOneOutRows.map((row, rowIdx) => (
+            <div
+              key={row.id}
+              className="flex items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-gradient-to-b from-white to-indigo-50/30 px-2 py-1 shadow-2xs"
+              data-odd-one-out-row={formatEasternNumber(rowIdx + 1)}
+            >
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[13px] font-extrabold leading-none text-white">
+                {formatEasternNumber(rowIdx + 1)}
+              </span>
+
+              <div className="grid flex-1 grid-cols-4 gap-2">
+                {row.items.map((item) => {
+                  const isOdd = item.id === row.oddItemId;
+                  const showCrossed = isAnswerKey && isOdd;
+                  const showMatched = isAnswerKey && !isOdd;
+                  return (
+                    <div
+                      key={item.id}
+                      className={`relative flex flex-col items-center justify-center rounded-xl border-2 p-1 transition ${
+                        showCrossed
+                          ? "border-rose-400 bg-rose-50/80 shadow-2xs"
+                          : showMatched
+                            ? "border-emerald-300 bg-emerald-50/50"
+                            : "border-slate-200 bg-white"
+                      }`}
+                      data-odd-item-id={toEasternArabicNumerals(item.id)}
+                      {...(showCrossed ? { "data-crossed-off": "true" } : {})}
+                    >
+                      <VisualModelView
+                        model={item.model}
+                        solved={isAnswerKey}
+                      />
+                      {showCrossed && (
+                        <span className="mt-0.5 rounded-full bg-rose-600 px-1.5 py-0.5 text-[12px] font-extrabold leading-none text-white">
+                          ✕ مختلف
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {data.showBelongCountSlot && (
+                <div className="flex shrink-0 flex-col items-center gap-0.5">
+                  <span className="text-[12px] font-bold leading-none text-slate-600">
+                    المتشابهة
+                  </span>
+                  <AnswerSlot
+                    solved={isAnswerKey}
+                    answer={formatEasternNumber(row.matchingCount)}
+                    ariaLabel="مربع كتابة عدد المتشابهات"
+                    tone="indigo"
+                    solvedDataAttributes={{
+                      "data-solved-belong-count": formatEasternNumber(
+                        row.matchingCount
+                      ),
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
+        </ExerciseColumns>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-0.5" data-archetype="ClassifyAndCount">

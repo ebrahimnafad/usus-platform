@@ -170,6 +170,17 @@ export const lessonK2Blueprint: LessonBlueprint = {
               "المربع له أضلاع أكثر (٤ أضلاع)، والمثلث له أضلاع أقل (٣ أضلاع)",
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            candidateShapeIds: ["circle", "triangle", "square", "rectangle"],
+            rowCount: 2,
+            showBelongCountSlot: false,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -234,6 +245,16 @@ export const lessonK2Blueprint: LessonBlueprint = {
               "نعم، الخماسي له أضلاع أقل بـ ١ من السداسي (٥ أقل من ٦)",
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: false,
+          },
+        },
       ],
     },
     Advanced: {
@@ -296,6 +317,16 @@ export const lessonK2Blueprint: LessonBlueprint = {
               "أي شكل له ٦ أضلاع و٦ زوايا؟ وبكم يزيد عدد أضلاعه على المربع؟",
             comparisonAnswerAr:
               "الشكل السداسي له ٦ أضلاع و٦ زوايا، ويزيد على المربع بضلعين (٢)",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -378,6 +409,16 @@ export const lessonK3Blueprint: LessonBlueprint = {
               "الأسطوانة تشبه علبة الحساء، والمخروط يشبه قمع المثلجات",
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            candidateSolidIds: ["sphere", "cone", "cylinder", "cube"],
+            rowCount: 2,
+            showBelongCountSlot: false,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -439,6 +480,15 @@ export const lessonK3Blueprint: LessonBlueprint = {
               "أي مجسّم يشبه مكعب الثلج؟ وأي مجسّم يشبه صندوق الهدايا؟",
             comparisonAnswerAr:
               "المكعب يشبه مكعب الثلج، ومتوازي المستطيلات يشبه صندوق الهدايا",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -503,6 +553,15 @@ export const lessonK3Blueprint: LessonBlueprint = {
               "أي مجسّم يشبه الكرة ويتدحرج دون أي وجه مسطّح؟ وأي مجسّم له قاعدة دائرية ورأس مدبّب؟",
             comparisonAnswerAr:
               "مجسّم الكرة يتدحرج بلا أوجه مسطّحة، والمخروط له قاعدة دائرية ورأس مدبّب واحد",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -585,6 +644,15 @@ export const lessonK4Blueprint: LessonBlueprint = {
             comparisonAnswerAr: "عملة ١ نحاسية وليست فضية، وهي الأصغر حجماً",
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "coins",
+            rowCount: 2,
+            showBelongCountSlot: false,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -646,6 +714,15 @@ export const lessonK4Blueprint: LessonBlueprint = {
               "أيهما أكبر حجماً: عملة ٥ أم عملة ١؟ وأيهما أصغر حجماً: عملة ١ أم عملة ١٠؟",
             comparisonAnswerAr:
               "عملة ٥ أكبر حجماً من عملة ١، وعملة ١ أصغر حجماً من عملة ١٠",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "coins",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -710,6 +787,15 @@ export const lessonK4Blueprint: LessonBlueprint = {
               "أي عملة هي الأكبر حجماً بين العملات الخمس؟ وأي عملتين لونهما فضي؟",
             comparisonAnswerAr:
               "عملة ٥٠ الذهبية هي الأكبر حجماً، والعملتان الفضيتان هما ٥ و١٠",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "coins",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -777,6 +863,16 @@ export const lessonK5Blueprint: LessonBlueprint = {
             candidateShapeIds: ["square", "hexagon"],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -824,6 +920,16 @@ export const lessonK5Blueprint: LessonBlueprint = {
             partCountRange: [2, 3],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Advanced: {
@@ -868,6 +974,16 @@ export const lessonK5Blueprint: LessonBlueprint = {
             variationMode: "color-group",
             groupCount: 3,
             partCountRange: [2, 4],
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
           },
         },
       ],
@@ -935,6 +1051,16 @@ export const lessonK6Blueprint: LessonBlueprint = {
             candidateSolidIds: ["cube", "pyramid"],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -981,6 +1107,16 @@ export const lessonK6Blueprint: LessonBlueprint = {
             partCountRange: [2, 3],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Advanced: {
@@ -1025,6 +1161,16 @@ export const lessonK6Blueprint: LessonBlueprint = {
             variationMode: "color-group",
             groupCount: 3,
             partCountRange: [2, 4],
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            variationMode: "color-group",
+            rowCount: 2,
+            showBelongCountSlot: true,
           },
         },
       ],
@@ -1092,6 +1238,16 @@ export const lessonK7Blueprint: LessonBlueprint = {
             candidateShapeIds: ["triangle", "pentagon", "hexagon"],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "shapes-2d",
+            variationMode: "vary-size",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -1138,6 +1294,16 @@ export const lessonK7Blueprint: LessonBlueprint = {
             partCountRange: [2, 3],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "mixed-shapes-solids",
+            variationMode: "vary-size",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Advanced: {
@@ -1180,6 +1346,16 @@ export const lessonK7Blueprint: LessonBlueprint = {
             variationMode: "vary-size",
             groupCount: 3,
             partCountRange: [2, 4],
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "mixed-shapes-solids",
+            variationMode: "vary-size",
+            rowCount: 2,
+            showBelongCountSlot: true,
           },
         },
       ],
@@ -1247,6 +1423,16 @@ export const lessonK8Blueprint: LessonBlueprint = {
             candidateSolidIds: ["cone", "pyramid"],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "solids-3d",
+            variationMode: "vary-orientation",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -1298,6 +1484,16 @@ export const lessonK8Blueprint: LessonBlueprint = {
             partCountRange: [2, 3],
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "mixed-shapes-solids",
+            variationMode: "vary-orientation",
+            rowCount: 2,
+            showBelongCountSlot: true,
+          },
+        },
       ],
     },
     Advanced: {
@@ -1340,6 +1536,16 @@ export const lessonK8Blueprint: LessonBlueprint = {
             variationMode: "vary-orientation",
             groupCount: 3,
             partCountRange: [2, 4],
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "mixed-shapes-solids",
+            variationMode: "vary-orientation",
+            rowCount: 2,
+            showBelongCountSlot: true,
           },
         },
       ],

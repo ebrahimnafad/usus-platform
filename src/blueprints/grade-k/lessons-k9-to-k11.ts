@@ -93,6 +93,22 @@ export const lessonK9Blueprint: LessonBlueprint = {
               "للمثلث ٣ أضلاع و٣ زوايا، وللمربع ٤ أضلاع و٤ زوايا",
           },
         },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "AB",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 3,
+            domainMode: "shapes-2d",
+            candidateShapeIds: ["circle", "triangle", "square", "hexagon"],
+            choiceCount: 3,
+            attributePromptAr:
+              "انظر إلى الشكلين قبل الخانة (٤) وبعدها: كيف تأكّدت من الشكل المفقود؟",
+            attributeAnswerAr:
+              "لأن النمط الثنائي يكرّر (أ، ب)، والخانة (٤) تقع بعد (أ) وقبل (أ) فتكون (ب)",
+          },
+        },
       ],
     },
     Intermediate: {
@@ -181,6 +197,28 @@ export const lessonK9Blueprint: LessonBlueprint = {
               "المثلث له ٣ أضلاع و٣ زوايا، والمربع له ٤ أضلاع و٤ زوايا (المربع أكثر بـ ١)",
           },
         },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "AB",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 3,
+            domainMode: "shapes-2d",
+            candidateShapeIds: [
+              "circle",
+              "triangle",
+              "square",
+              "pentagon",
+              "hexagon",
+            ],
+            choiceCount: 4,
+            attributePromptAr:
+              "في النمط الثنائي (أ، ب، أ، ؟، أ، ب)، أي خانات أخرى تطابق الخانة (٤)؟",
+            attributeAnswerAr:
+              "الخانة (٢) والخانة (٦) تطابقان الخانة (٤) تماماً",
+          },
+        },
       ],
     },
     Advanced: {
@@ -261,6 +299,22 @@ export const lessonK9Blueprint: LessonBlueprint = {
               "كم ضلعاً وكم زاوية للمثلث؟ وكم ضلعاً وكم زاوية للمربع؟ وكم مجموع أضلاع مثلث ومربع معاً؟",
             attributeAnswerAr:
               "للمثلث ٣ أضلاع و٣ زوايا، وللمربع ٤ أضلاع و٤ زوايا، ومجموع أضلاعهما معاً ٧ أضلاع",
+          },
+        },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "AB",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 3,
+            domainMode: "shapes-2d",
+            candidateShapeIds: ["triangle", "square", "pentagon", "hexagon"],
+            choiceCount: 4,
+            attributePromptAr:
+              "كم ضلعاً للشكل المفقود في الخانة (٤)؟ وكم زاوية له؟",
+            attributeAnswerAr:
+              "عدد زوايا المضلّع يساوي عدد أضلاعه، وتطابق الخانتين (٢) و(٦)",
           },
         },
       ],
@@ -357,6 +411,22 @@ export const lessonK10Blueprint: LessonBlueprint = {
               "للمكعب ٦ أوجه مسطّحة و٨ رؤوس، وللكرة ٠ أوجه مسطّحة و٠ رؤوس",
           },
         },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "ABC",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 4,
+            domainMode: "solids-3d",
+            candidateSolidIds: ["sphere", "cone", "cylinder", "cube"],
+            choiceCount: 3,
+            attributePromptAr:
+              "في النمط الثلاثي (أ، ب، ج، أ، ؟، ج)، أي خانة مكتملة تطابق الخانة (٥)؟",
+            attributeAnswerAr:
+              "الخانة (٢) في الثلاثية الأولى تطابق الخانة (٥) تماماً",
+          },
+        },
       ],
     },
     Intermediate: {
@@ -437,6 +507,28 @@ export const lessonK10Blueprint: LessonBlueprint = {
               "كم وجهاً مسطّحاً وكم رأساً للمكعب؟ وأي مجسّم ليس له أي أوجه مسطّحة ولا رؤوس؟",
             attributeAnswerAr:
               "للمكعب ٦ أوجه مسطّحة و٨ رؤوس، والكرة لها ٠ أوجه مسطّحة و٠ رؤوس",
+          },
+        },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "ABC",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 4,
+            domainMode: "solids-3d",
+            candidateSolidIds: [
+              "sphere",
+              "cone",
+              "cylinder",
+              "cube",
+              "pyramid",
+            ],
+            choiceCount: 4,
+            attributePromptAr:
+              "انظر إلى الثلاثية الأولى والثانية: كيف عرفت المجسّم المفقود في الخانة (٥)؟",
+            attributeAnswerAr:
+              "لأن الخانة (٥) هي الوسطى في الثلاثية الثانية وتطابق الخانة (٢)",
           },
         },
       ],
@@ -537,6 +629,28 @@ export const lessonK10Blueprint: LessonBlueprint = {
               "قارن بين المكعب والمخروط والكرة من حيث عدد الأوجه المسطّحة وعدد الرؤوس:",
             attributeAnswerAr:
               "المكعب له ٦ أوجه مسطّحة و٨ رؤوس، والمخروط له وجه مسطّح ١ ورأس ١، والكرة لها ٠ أوجه مسطّحة و٠ رؤوس",
+          },
+        },
+        {
+          archetype: "PatternComplete",
+          params: {
+            unitRule: "ABC",
+            direction: "forward",
+            sequenceLength: 6,
+            missingIndex: 4,
+            domainMode: "solids-3d",
+            candidateSolidIds: [
+              "sphere",
+              "cone",
+              "cylinder",
+              "cube",
+              "pyramid",
+            ],
+            choiceCount: 4,
+            attributePromptAr:
+              "كيف تتحقّق من صحة المجسّم الذي اخترته للخانة (٥)؟",
+            attributeAnswerAr:
+              "نقارنه بالخانة (٢) ونتأكّد من تكرار الثلاثية (أ، ب، ج) مرتين بانتظام",
           },
         },
       ],

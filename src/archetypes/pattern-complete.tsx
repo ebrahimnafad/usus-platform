@@ -40,6 +40,7 @@ export interface PatternCompleteBlueprintParams {
   unitRule?: PatternUnitRule;
   direction?: PatternDirection;
   sequenceLength?: number;
+  missingIndex?: number;
   domainMode?: PatternDomainMode;
   candidateObjectIds?: EverydayObjectId[];
   candidateShapeIds?: Shape2DId[];
@@ -227,9 +228,13 @@ function generatePatternCompleteExercise(
   const domainMode: PatternDomainMode = params.domainMode ?? "everyday-objects";
   const sequenceLength = params.sequenceLength ?? 6;
 
-  // In forward mode (K-9, K-10), the last slot is missing.
-  // In backward mode (K-11), the first/starting slot is missing.
-  const missingIndex = direction === "backward" ? 0 : sequenceLength - 1;
+  // In forward mode (K-9, K-10), default to the last slot unless an internal missingIndex is specified.
+  // In backward mode (K-11), default to the first/starting slot.
+  const defaultMissingIndex = direction === "backward" ? 0 : sequenceLength - 1;
+  const missingIndex =
+    params.missingIndex !== undefined
+      ? Math.max(0, Math.min(sequenceLength - 1, params.missingIndex))
+      : defaultMissingIndex;
 
   const candidatePool = buildCandidatePool(params);
   const fullPool = buildFullDomainDistractorPool(domainMode);
@@ -307,19 +312,29 @@ function generatePatternCompleteExercise(
     missingItem
   );
 
+  const isInternalMissing =
+    missingIndex > 0 && missingIndex < sequenceLength - 1;
+  const missingPosAr = formatEasternNumber(missingIndex + 1);
+
   const defaultPromptAr =
     direction === "backward"
       ? `العنصر الأول في بداية النمط مفقود! ابدأ من نهاية النمط وارجع للخلف خطوة بخطوة لتحدّد الشكل الأول المفقود وتحوّطه:`
-      : unitRule === "AB"
-        ? `تتبّع النمط الثنائي (أ، ب، أ، ب، أ، ب) من اليمين إلى اليسار، ثم حوّط العنصر الأخير المفقود لإكمال النمط:`
-        : `تتبّع النمط الثلاثي (أ، ب، ج، أ، ب، ج) من اليمين إلى اليسار، ثم حوّط العنصر الأخير المفقود لإكمال النمط:`;
+      : isInternalMissing
+        ? unitRule === "AB"
+          ? `اكتشف قاعدة النمط الثنائي من اليمين إلى اليسار، ثم حوّط الشكل المفقود في الخانة (${missingPosAr}):`
+          : `اكتشف قاعدة النمط الثلاثي من اليمين إلى اليسار، ثم حوّط المجسّم المفقود في الخانة (${missingPosAr}):`
+        : unitRule === "AB"
+          ? `تتبّع النمط الثنائي (أ، ب، أ، ب، أ، ب) من اليمين إلى اليسار، ثم حوّط العنصر الأخير المفقود لإكمال النمط:`
+          : `تتبّع النمط الثلاثي (أ، ب، ج، أ، ب، ج) من اليمين إلى اليسار، ثم حوّط العنصر الأخير المفقود لإكمال النمط:`;
 
   const defaultStrategyHintAr =
     direction === "backward"
       ? `عندما تكون بداية النمط غير معروفة، ابدأ من النهاية (يسار الشريط) وارجع للخلف نحو اليمين (${reverseUnitNamesAr}) لتكتشف أن العنصر الأول المفقود هو «${missingItem.labelAr}».`
-      : unitRule === "AB"
-        ? `اقرأ النمط من اليمين إلى اليسار (${unitNamesAr}) ولاحظ تكرار العنصرين بالتناوب (أ، ب، أ، ب، أ، ب)؛ إذن العنصر السادس والأخير هو «${missingItem.labelAr}».`
-        : `اقرأ النمط من اليمين إلى اليسار (${unitNamesAr}) وحدّد الثلاثية المتكررة (أ، ب، ج، أ، ب، ج)؛ إذن العنصر السادس والأخير هو «${missingItem.labelAr}».`;
+      : isInternalMissing
+        ? `اقرأ النمط من اليمين إلى اليسار (${unitNamesAr}) وانظر إلى ما قبل الخانة (${missingPosAr}) وما بعدها؛ لذا فالمفقود هو «${missingItem.labelAr}».`
+        : unitRule === "AB"
+          ? `اقرأ النمط من اليمين إلى اليسار (${unitNamesAr}) ولاحظ تكرار العنصرين بالتناوب (أ، ب، أ، ب، أ، ب)؛ إذن العنصر السادس والأخير هو «${missingItem.labelAr}».`
+          : `اقرأ النمط من اليمين إلى اليسار (${unitNamesAr}) وحدّد الثلاثية المتكررة (أ، ب، ج، أ، ب، ج)؛ إذن العنصر السادس والأخير هو «${missingItem.labelAr}».`;
 
   const data: PatternCompleteData = {
     kind: "PatternComplete",
@@ -436,7 +451,9 @@ function renderPatternCompleteExercise({
                         <span className="text-center text-xs font-extrabold leading-tight text-amber-900">
                           {data.direction === "backward"
                             ? "البداية المفقودة"
-                            : "النهاية المفقودة"}
+                            : data.missingIndex < data.sequenceLength - 1
+                              ? "الخانة المفقودة"
+                              : "النهاية المفقودة"}
                         </span>
                       </div>
                     )}

@@ -67,6 +67,15 @@ export const lessonK1Blueprint = defineLessonBlueprint({
               "نعم، كل عنصر يقابله عنصر واحد تماماً (٣ مقابل ٣)",
           },
         },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "everyday-objects",
+            rowCount: 2,
+            showBelongCountSlot: false,
+          },
+        },
       ],
     },
     Intermediate: {
@@ -128,6 +137,15 @@ export const lessonK1Blueprint = defineLessonBlueprint({
             comparisonPromptAr: "كيف عرفت أن الصورتين متطابقتان؟",
             comparisonAnswerAr:
               "لأنهما متماثلتان في الشكل واللون والتفاصيل (تقابل ١ إلى ١)",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "everyday-objects",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],
@@ -192,6 +210,15 @@ export const lessonK1Blueprint = defineLessonBlueprint({
               "إذا اتصِلْ كل عنصر في اليمين بعنصر واحد في اليسار ولم يتبقَّ أي عنصر، فهل المجموعتان متساويتان؟",
             comparisonAnswerAr:
               "نعم، المجموعتان متساويتان بالتقابل الأحادي (٥ مقابل ٥)",
+          },
+        },
+        {
+          archetype: "ClassifyAndCount",
+          params: {
+            taskMode: "odd-one-out",
+            domainMode: "everyday-objects",
+            rowCount: 2,
+            showBelongCountSlot: false,
           },
         },
       ],

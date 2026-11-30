@@ -32,7 +32,10 @@ describe("Ticket 03 — Lesson K-9: Identify Patterns working Forward with 2 Obj
         expect(ex.data.unitRule).toBe("AB");
         expect(ex.data.direction).toBe("forward");
         expect(ex.data.sequenceLength).toBe(6);
-        expect(ex.data.missingIndex).toBe(5); // Last slot missing (0-based index 5)
+        // Last-slot exercises miss index 5; the second Challenge exercise misses
+        // an internal slot (index 3) so students use surrounding context.
+        const missingIndex = ex.data.missingIndex as number;
+        expect([3, 5]).toContain(missingIndex);
 
         const slots = ex.data.slots as Array<{
           slotIndex: number;
@@ -41,7 +44,7 @@ describe("Ticket 03 — Lesson K-9: Identify Patterns working Forward with 2 Obj
         }>;
         expect(slots).toHaveLength(6);
         expect(slots.filter((s) => s.isMissing)).toHaveLength(1);
-        expect(slots[5].isMissing).toBe(true);
+        expect(slots[missingIndex].isMissing).toBe(true);
 
         // Verify ABABAB repeating structure: slot[0]=A, slot[1]=B, slot[2]=A, slot[3]=B, slot[4]=A, slot[5]=B
         expect(slots[0].item.id).toBe(slots[2].item.id);
@@ -59,9 +62,20 @@ describe("Ticket 03 — Lesson K-9: Identify Patterns working Forward with 2 Obj
         expect(choices.length).toBeGreaterThanOrEqual(3);
         const correctChoices = choices.filter((c) => c.isCorrect);
         expect(correctChoices).toHaveLength(1);
-        expect(correctChoices[0].item.id).toBe(slots[5].item.id);
+        expect(correctChoices[0].item.id).toBe(slots[missingIndex].item.id);
       }
     }
+
+    // Challenge carries two distinct tasks: one with the last slot missing
+    // (index 5) and one with an internal slot missing (index 3).
+    const k9ChallengeExercises = k9.worksheet.sections[2].exercises.filter(
+      (e) => e.data.kind === "PatternComplete"
+    );
+    const k9MissingIndices = k9ChallengeExercises.map(
+      (e) => (e.data as unknown as { missingIndex: number }).missingIndex
+    );
+    expect(k9MissingIndices).toContain(5);
+    expect(k9MissingIndices).toContain(3);
 
     // K-9 uses both everyday objects and 2D Shapes (circles, triangles, squares, pentagons, hexagons)
     const k9CoreModels = coreExercises.flatMap((e) => e.visualModels);
@@ -149,7 +163,10 @@ describe("Ticket 03 — Lesson K-10: Identify Patterns working Forward with 3 Ob
         expect(ex.data.unitRule).toBe("ABC");
         expect(ex.data.direction).toBe("forward");
         expect(ex.data.sequenceLength).toBe(6);
-        expect(ex.data.missingIndex).toBe(5); // Last slot missing (0-based index 5)
+        // Last-slot exercises miss index 5; the second Challenge exercise misses
+        // an internal slot (index 4) so students use surrounding context.
+        const missingIndex = ex.data.missingIndex as number;
+        expect([4, 5]).toContain(missingIndex);
 
         const slots = ex.data.slots as Array<{
           slotIndex: number;
@@ -158,7 +175,7 @@ describe("Ticket 03 — Lesson K-10: Identify Patterns working Forward with 3 Ob
         }>;
         expect(slots).toHaveLength(6);
         expect(slots.filter((s) => s.isMissing)).toHaveLength(1);
-        expect(slots[5].isMissing).toBe(true);
+        expect(slots[missingIndex].isMissing).toBe(true);
 
         // Verify ABCABC repeating structure: slot[0]=A=slot[3], slot[1]=B=slot[4], slot[2]=C=slot[5]
         expect(slots[0].item.id).toBe(slots[3].item.id);
@@ -176,9 +193,20 @@ describe("Ticket 03 — Lesson K-10: Identify Patterns working Forward with 3 Ob
         expect(choices.length).toBeGreaterThanOrEqual(3);
         const correctChoices = choices.filter((c) => c.isCorrect);
         expect(correctChoices).toHaveLength(1);
-        expect(correctChoices[0].item.id).toBe(slots[5].item.id);
+        expect(correctChoices[0].item.id).toBe(slots[missingIndex].item.id);
       }
     }
+
+    // Challenge carries two distinct tasks: one with the last slot missing
+    // (index 5) and one with an internal slot missing (index 4).
+    const k10ChallengeExercises = k10.worksheet.sections[2].exercises.filter(
+      (e) => e.data.kind === "PatternComplete"
+    );
+    const k10MissingIndices = k10ChallengeExercises.map(
+      (e) => (e.data as unknown as { missingIndex: number }).missingIndex
+    );
+    expect(k10MissingIndices).toContain(5);
+    expect(k10MissingIndices).toContain(4);
 
     // K-10 uses both everyday objects and 3D Solids (spheres, cones, cylinders, cubes, pyramids)
     const k10CoreModels = coreExercises.flatMap((e) => e.visualModels);

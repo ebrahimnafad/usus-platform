@@ -116,7 +116,7 @@ interface BuildWorksheetSectionInput {
 const SECTION_MAX_EXERCISES: Record<SectionId, number> = {
   "warm-up": 2,
   practice: 4,
-  challenge: 2,
+  challenge: 3,
 };
 
 function buildWorksheetSection(input: BuildWorksheetSectionInput): {
